@@ -34,6 +34,7 @@ package com.google.protobuf.api
   *   Api. This is similar to Field and EnumValue.
   */
 @SerialVersionUID(0L)
+@scala.annotation.nowarn("cat=deprecation")
 final case class Method(
     name: _root_.scala.Predef.String = "",
     requestTypeUrl: _root_.scala.Predef.String = "",
@@ -329,8 +330,8 @@ object Method extends scalapb.GeneratedMessageCompanion[_root_.com.google.protob
     def responseTypeUrl: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.responseTypeUrl)((c_, f_) => c_.copy(responseTypeUrl = f_))
     def responseStreaming: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.responseStreaming)((c_, f_) => c_.copy(responseStreaming = f_))
     def options: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[_root_.com.google.protobuf.`type`.OptionProto]] = field(_.options)((c_, f_) => c_.copy(options = f_))
-    def syntax: _root_.scalapb.lenses.Lens[UpperPB, _root_.com.google.protobuf.`type`.Syntax] = field(_.syntax)((c_, f_) => c_.copy(syntax = f_))
-    def edition: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.edition)((c_, f_) => c_.copy(edition = f_))
+    @scala.deprecated(message="Marked as deprecated in proto file", "") def syntax: _root_.scalapb.lenses.Lens[UpperPB, _root_.com.google.protobuf.`type`.Syntax] = field(_.syntax)((c_, f_) => c_.copy(syntax = f_))
+    @scala.deprecated(message="Marked as deprecated in proto file", "") def edition: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.edition)((c_, f_) => c_.copy(edition = f_))
   }
   final val NAME_FIELD_NUMBER = 1
   final val REQUEST_TYPE_URL_FIELD_NUMBER = 2

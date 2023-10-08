@@ -35,6 +35,7 @@ import _root_.scalapb.internal.compat.JavaConverters._
   *   Api. This is similar to Field and EnumValue.
   */
 @SerialVersionUID(0L)
+@scala.annotation.nowarn("cat=deprecation")
 final case class Method(
     name: _root_.scala.Predef.String = "",
     requestTypeUrl: _root_.scala.Predef.String = "",
@@ -232,6 +233,7 @@ final case class Method(
 
 object Method extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.api.Method] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.api.Method, com.google.protobuf.Method] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.api.Method] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.api.Method, com.google.protobuf.Method] = this
+  @scala.annotation.nowarn("cat=deprecation")
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.api.Method): com.google.protobuf.Method = {
     val javaPbOut = com.google.protobuf.Method.newBuilder
     javaPbOut.setName(scalaPbSource.name)
@@ -247,6 +249,7 @@ object Method extends scalapb.GeneratedMessageCompanion[_root_.com.google.protob
     }
     javaPbOut.build
   }
+  @scala.annotation.nowarn("cat=deprecation")
   def fromJavaProto(javaPbSource: com.google.protobuf.Method): _root_.com.google.protobuf.api.Method = _root_.com.google.protobuf.api.Method(
     name = javaPbSource.getName,
     requestTypeUrl = javaPbSource.getRequestTypeUrl,
@@ -356,8 +359,8 @@ object Method extends scalapb.GeneratedMessageCompanion[_root_.com.google.protob
     def responseTypeUrl: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.responseTypeUrl)((c_, f_) => c_.copy(responseTypeUrl = f_))
     def responseStreaming: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.responseStreaming)((c_, f_) => c_.copy(responseStreaming = f_))
     def options: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[_root_.com.google.protobuf.`type`.OptionProto]] = field(_.options)((c_, f_) => c_.copy(options = f_))
-    def syntax: _root_.scalapb.lenses.Lens[UpperPB, _root_.com.google.protobuf.`type`.Syntax] = field(_.syntax)((c_, f_) => c_.copy(syntax = f_))
-    def edition: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.edition)((c_, f_) => c_.copy(edition = f_))
+    @scala.deprecated(message="Marked as deprecated in proto file", "") def syntax: _root_.scalapb.lenses.Lens[UpperPB, _root_.com.google.protobuf.`type`.Syntax] = field(_.syntax)((c_, f_) => c_.copy(syntax = f_))
+    @scala.deprecated(message="Marked as deprecated in proto file", "") def edition: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.edition)((c_, f_) => c_.copy(edition = f_))
   }
   final val NAME_FIELD_NUMBER = 1
   final val REQUEST_TYPE_URL_FIELD_NUMBER = 2

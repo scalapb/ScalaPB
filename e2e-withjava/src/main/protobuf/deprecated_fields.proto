@@ -1,0 +1,17 @@
+syntax = "proto2";
+
+package com.thesamet.proto.e2e;
+
+// Compile with deprecation warnings enabled and no file-specific suppression.
+// Covers message internals, lenses, and both Java conversion directions.
+message DeprecatedFields {
+  optional int32 optional_value = 1 [deprecated = true];
+  required string required_value = 2 [deprecated = true];
+  repeated int32 repeated_value = 3 [deprecated = true];
+  map<string, int32> map_value = 4 [deprecated = true];
+  oneof choice {
+    int32 old_choice = 5 [deprecated = true];
+    string current_choice = 6;
+  }
+  optional string current_value = 7;
+}

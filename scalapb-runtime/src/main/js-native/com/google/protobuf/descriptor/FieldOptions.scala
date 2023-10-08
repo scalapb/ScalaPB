@@ -78,6 +78,7 @@ package com.google.protobuf.descriptor
   *   The parser stores options it doesn't recognize here. See above.
   */
 @SerialVersionUID(0L)
+@scala.annotation.nowarn("cat=deprecation")
 final case class FieldOptions(
     ctype: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.CType] = _root_.scala.None,
     packed: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None,
@@ -1127,8 +1128,8 @@ object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.
     def optionalUnverifiedLazy: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.unverifiedLazy)((c_, f_) => c_.copy(unverifiedLazy = f_))
     def deprecated: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.getDeprecated)((c_, f_) => c_.copy(deprecated = _root_.scala.Option(f_)))
     def optionalDeprecated: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.deprecated)((c_, f_) => c_.copy(deprecated = f_))
-    def weak: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.getWeak)((c_, f_) => c_.copy(weak = _root_.scala.Option(f_)))
-    def optionalWeak: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.weak)((c_, f_) => c_.copy(weak = f_))
+    @scala.deprecated(message="Marked as deprecated in proto file", "") def weak: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.getWeak)((c_, f_) => c_.copy(weak = _root_.scala.Option(f_)))
+    @scala.deprecated(message="Marked as deprecated in proto file", "") def optionalWeak: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.weak)((c_, f_) => c_.copy(weak = f_))
     def debugRedact: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.getDebugRedact)((c_, f_) => c_.copy(debugRedact = _root_.scala.Option(f_)))
     def optionalDebugRedact: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.debugRedact)((c_, f_) => c_.copy(debugRedact = f_))
     def retention: _root_.scalapb.lenses.Lens[UpperPB, _root_.com.google.protobuf.descriptor.FieldOptions.OptionRetention] = field(_.getRetention)((c_, f_) => c_.copy(retention = _root_.scala.Option(f_)))
