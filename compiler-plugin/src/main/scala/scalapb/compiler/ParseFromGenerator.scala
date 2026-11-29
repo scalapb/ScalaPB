@@ -313,8 +313,11 @@ private[compiler] class ParseFromGenerator(
             val r = (0 until (requiredFieldMap.size + 63) / 64)
               .map(i => s"__requiredFields$i != 0L")
               .mkString(" || ")
+            val masks = (0 until (requiredFieldMap.size + 63) / 64)
+              .map(i => s"__requiredFields$i")
+              .mkString(", ")
             p.add(
-              s"""if (${r})${message.V.Then} { throw new _root_.com.google.protobuf.InvalidProtocolBufferException("Message missing required fields.") } """
+              s"""if (${r})${message.V.Then} { throw _root_.scalapb.LiteParser.missingRequiredFields(scalaDescriptor, _root_.scala.Array[_root_.scala.Long]($masks)) }"""
             )
           }
           .add(s"$myFullScalaName(")

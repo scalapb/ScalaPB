@@ -378,7 +378,7 @@ object UninterpretedOption extends scalapb.GeneratedMessageCompanion[_root_.com.
             val _ = _unknownFields__.parseField(tag, _input__)
         }
       }
-      if (__requiredFields0 != 0L) { throw new _root_.com.google.protobuf.InvalidProtocolBufferException("Message missing required fields.") } 
+      if (__requiredFields0 != 0L) { throw _root_.scalapb.LiteParser.missingRequiredFields(scalaDescriptor, _root_.scala.Array[_root_.scala.Long](__requiredFields0)) }
       _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart(
           namePart = __namePart,
           isExtension = __isExtension,

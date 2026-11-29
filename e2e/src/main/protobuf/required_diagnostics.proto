@@ -1,0 +1,32 @@
+syntax = "proto2";
+package com.thesamet.proto.e2e;
+import "scalapb/scalapb.proto";
+
+option (scalapb.options) = {
+  aux_field_options: [
+    { target: "com.thesamet.proto.e2e.MixedRequired.aux_required" options: { required: true } },
+    { target: "com.thesamet.proto.e2e.MixedRequired.aux_disabled" options: { required: true } },
+    { target: "com.thesamet.proto.e2e.MixedRequired.aux_last" options: { required: true } },
+    { target: "com.thesamet.proto.e2e.MixedRequired.local_required" options: { required: false } }
+  ]
+};
+
+message DiagnosticEmpty {}
+message MixedRequired {
+  optional int32 optional_before = 99;
+  required int32 first_value = 90;
+  repeated int32 repeated_between = 80;
+  optional DiagnosticEmpty aux_required = 70;
+  optional DiagnosticEmpty aux_disabled = 60 [(scalapb.field).required = false];
+  required group Ignored = 50 { optional int32 value = 1; }
+  optional DiagnosticEmpty local_required = 40 [(scalapb.field).required = true];
+  oneof choice { int32 alternative = 30; }
+  map<string, int32> lookup = 20;
+  required int32 renamed_value = 10 [(scalapb.field).scala_name = "customName"];
+  optional DiagnosticEmpty ordinary_unboxed = 5 [(scalapb.field).no_box = true];
+  optional DiagnosticEmpty aux_last = 2;
+  optional int32 optional_after = 1;
+}
+message NestedRequiredDiagnostics {
+  required MixedRequired child = 1;
+}
