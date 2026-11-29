@@ -8,12 +8,11 @@ ScalaPB is a protocol buffer compiler (`protoc`) plugin for Scala. It will
 generate Scala case classes, parsers and serializers for your protocol
 buffers.
 
-ScalaPB is hosted on [Github](https://github.com/scalapb/ScalaPB).
+ScalaPB is hosted on [GitHub](https://github.com/scalapb/ScalaPB).
 
 ## Main features
 
-* Built on top of Google's protocol buffer compiler to ensure perfect
-  compatibility with the language specification.
+* Built on top of Google's protocol buffer compiler to generate code from your protocol buffer definitions.
 
 * Supports both proto2 and proto3.
 
@@ -30,16 +29,20 @@ val newOrder = order.update(_.creditCard.expirationYear := 2015)
   version of Protocol Buffers to the Scala generated version. This makes
   it possible to migrate your project gradually.
 
-* **New:** Supports for
-  [Oneof](https://developers.google.com/protocol-buffers/docs/proto#oneof)'s
-  that were introduced in Protocol Buffers 2.6.0.
+* Supports [oneof fields](generated-code.md#oneof-fields) and
+  [sealed oneofs](sealed-oneofs.md).
 
-* **Newer:** Supports [Scala.js](scala.js.md) (in 0.5.x).
+* Supports [Scala 3](dotty.md) and [Scala.js](scala.js.md).
 
-* **Newer:** Supports [gRPC](http://www.grpc.io/) (in 0.5.x).
+* Supports [gRPC](grpc.md).
 
-* **Newest:** Supports [SparkSQL](sparksql.md) (in 0.5.23).
+* Integrates with [Spark](sparksql.md).
 
-* **Newest:** Supports [converting to and from JSON](json.md) (in 0.5.x).
+* Supports [converting to and from JSON](json.md).
 
-* **Newest:** Supports [User-defined options](user_defined_options.md) (in 0.5.29).
+* Supports [user-defined options](user_defined_options.md).
+
+## Getting started
+
+Start with [installation](installation.md), then follow the
+[tutorial](getting-started.md) to generate and use your first messages.

@@ -13,7 +13,7 @@ There are additional gRPC libraries built on top of ScalaPB that provide integra
 
 * [ZIO gRPC](https://scalapb.github.io/zio-grpc/) enables you to build gRPC
   servers and clients using ZIO.
-* [fs2-grpc](https://github.com/typelevel/fs2-grpc) provides gGRPC support for FS2 and Cats Effect.
+* [fs2-grpc](https://github.com/typelevel/fs2-grpc) provides gRPC support for FS2 and Cats Effect.
 * [Akka gRPC](https://doc.akka.io/docs/akka-grpc/current/index.html) provides support for building streaming gRPC servers and clients on top of Akka Streams and Akka HTTP.
 * [Pekko gRPC](https://pekko.apache.org/docs/pekko-grpc/current/) provides support for building streaming gRPC servers and clients on top of Pekko Streams and Pekko HTTP.
 * [http4s-grpc](https://github.com/davenverse/http4s-grpc) enables you to build gRPC clients and servers with Cats Effect and FS2. It is implemented on top of http4s Ember and runs on JVM, Node.js, and Scala Native.
@@ -30,7 +30,7 @@ Install ScalaPB as usual. Add the following to your `build.sbt`:
 ## Creating a service
 
 When you run `sbt compile`, ScalaPB will generate code for your servers. This
-includes an asynchronous client, a blocking and a base trait you can extend to
+includes an asynchronous client, a blocking client and a base trait you can extend to
 implement the server side.
 
 For example, if your proto file in `src/main/protobuf/hello.proto` looks like
@@ -102,7 +102,9 @@ object GreeterGrpc {
 Creating a channel:
 
 ```scala
-val channel = ManagedChannelBuilder.forAddress(host, port).usePlaintext(true).build
+import io.grpc.ManagedChannelBuilder
+
+val channel = ManagedChannelBuilder.forAddress(host, port).usePlaintext().build
 val request = HelloRequest(name = "World")
 ```
 
@@ -140,8 +142,8 @@ See
 
 ## Streaming clients, streaming servers, bidi
 
-Scalapb-grpc supports both client and server streaming. The Scala API follows
-closely the offical `grpc-java` API. Example project coming soon.
+ScalaPB gRPC supports both client and server streaming. The Scala API follows
+closely the official `grpc-java` API. See the [streaming integration tests](https://github.com/scalapb/ScalaPB/tree/master/e2e-grpc/src/test/scala) for examples.
 
 ## grpc-netty issues
 
@@ -165,10 +167,10 @@ NettyServerBuilder
 2. If using SBT, try the following merge conflict strategy:
 
 ```scala
-assemblyMergeStrategy in assembly := {
+assembly / assemblyMergeStrategy := {
     case x if x.contains("io.netty.versions.properties") => MergeStrategy.discard
     case x =>
-        val oldStrategy = (assemblyMergeStrategy in assembly).value
+        val oldStrategy = (assembly / assemblyMergeStrategy).value
         oldStrategy(x)
 }
 ```

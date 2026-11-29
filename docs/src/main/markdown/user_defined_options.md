@@ -12,7 +12,7 @@ Learn more about [custom options](https://developers.google.com/protocol-buffers
 
 ## Define your options
 
-In `my_opts.proto`:
+In `custom_options/my_opts.proto`:
 
 ```protobuf
 syntax = "proto2";
@@ -39,7 +39,7 @@ message Tag {
 
 // Extensions can be defined inside messages,
 // But there is no relationship between the enclosing message and the
-// extension - it only uses for namespace purposes.
+// extension - it is only used for namespacing.
 message Wrapper {
   extend google.protobuf.FieldOptions {
     repeated Tag tags = 50003;
@@ -68,7 +68,7 @@ message OneMessage {
 ```
 
 Extensions that are defined at file scope are generated under the descriptor
-proto (usually name `FileNameProto`). Otherwise, the extension is defined in
+proto (usually named `FileNameProto`). Otherwise, the extension is defined in
 the companion object of the containing class.
 
 To access the option value of an element, you need to obtain its descriptor:
@@ -84,7 +84,7 @@ assert(
     use_opts.OneMessage.scalaDescriptor.getOptions).get ==
       my_opts.MyMessageOption().update(_.priority := 17))
 
-val numberField = use_opts.OneMessage.descriptor.findFieldByName(
+val numberField = use_opts.OneMessage.scalaDescriptor.findFieldByName(
   "number").get
 
 assert(
@@ -94,7 +94,7 @@ assert(
       my_opts.Tag(name = Some("tag2"))))
 ```
 
-If you prefer to start with the descriptor, you use can the `extension`
+If you prefer to start with the descriptor, you can use the `extension`
 method:
 
 ```scala
@@ -117,4 +117,3 @@ The full source code of this example is available below:
 
 - [Protobufs](https://github.com/scalapb/ScalaPB/tree/master/examples/custom_options/src/main/protobuf/custom_options)
 - [Scala](https://github.com/scalapb/ScalaPB/tree/master/examples/custom_options/src/main/scala/custom_options)
-

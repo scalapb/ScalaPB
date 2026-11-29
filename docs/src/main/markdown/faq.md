@@ -50,7 +50,7 @@ This tells `sbt-protoc` to extract protos from this jar (and all its
 dependencies, which includes Google's common protos), and make them available
 in the include path that is passed to protoc.
 
-If you are not using sbt (for example, spbc), then you need to make those
+If you are not using sbt (for example, scalapbc), then you need to make those
 files available on the file system.
 
 ## Why does Scala 3 report `']' expected, but '<:' found` in generated code?
@@ -96,7 +96,7 @@ For some proto packages, we may already provide pre-compiled generated code in
  If what you are looking for is not there, consider adding it by following the
  instructions on the project's page.
 
-To build it yourself using SBT: include the jar as a `protobuf` dependency in your libraryDependencies:
+To build it yourself using SBT: include the jar as a `protobuf-src` dependency in your libraryDependencies:
 
 ```scala
 libraryDependencies += "com.somepackage" %% "that-has-jar" % "1.0" % "protobuf-src" intransitive()
@@ -122,7 +122,9 @@ compile. You can exclude them by adding an `excludeFilter`:
 
 See [full example here](https://github.com/thesamet/sbt-protoc/tree/master/examples/multi-with-external-jar).
 
-## Why message fields are wrapped in an `Option` in proto3?
+<a id="why-message-fields-are-wrapped-in-an-option-in-proto3"></a>
+
+## Why are message fields wrapped in an `Option` in proto3?
 
 For a proto like this:
 ```protobuf
@@ -145,25 +147,35 @@ default value have two distinct binary representations (in both proto2 and
 proto3).
 
 You can set a certain message type or a field to not be wrapped in an `Option`
-using the [`no_box` option](customizations.md#message-level-custom-type-and-boxing).
+using the [`no_box` option](custom-types.md#message-level-custom-type-and-boxing).
 
 ## How do I represent `Option[T]` in proto3 for scalar fields?
 
-Scalar fields are the various numeric types, `bool`, `string`, `byte` and `enum` -
-everything except of messages. In the proto2 wire format, there is a distinction between
-not setting a value (`None`), or setting it to its default value (`Some(0)` or
-`Some("")`).
+Use the `optional` keyword for a scalar field whose presence matters in a
+file with `syntax = "proto3";`:
 
-In proto3, this distinction has been removed in the wire format. Whenever the value
-of a scalar type is zero, it does not get serialized. Therefore, the parser is not
-able to distinguish between `Some(0)` or `None`. The semantics is that a [zero
-has been received](https://developers.google.com/protocol-buffers/docs/proto3#default).
+```scala mdoc:passthrough:silent
+S.protoExample("presence.proto", "presence")
+```
 
-Optional message types are still wrapped in `Option[]` since there is a
-distinction in the wire format between leaving out a message (which is
-represent by `None` or sending one, even if all its fields are unset (or
-assigned default values). If you wish to have `Option[]` around scalar
-types in proto3, you can use this fact to your advantage by using [primitive wrappers](customizations.md#primitive-wrappers)
+ScalaPB generates `count: Option[Int]`. An unset field is `None`, while a field
+explicitly set to zero is `Some(0)`. Without `optional`, the generated field is
+an `Int` and an unset value is indistinguishable from zero.
+
+For example:
+
+```scala mdoc
+import scalapb.docs.guide.presence.Measurement
+
+val unset = Measurement()
+val zero = Measurement(count = Some(0))
+assert(unset.count.isEmpty)
+assert(Measurement.parseFrom(zero.toByteArray).count.contains(0))
+```
+
+Existing schemas may also use [primitive wrappers](custom-types.md#primitive-wrappers),
+such as `google.protobuf.Int32Value`, which ScalaPB maps to `Option[Int]`.
+For Editions, see [field presence](editions.md#configuring-features).
 
 ## Why a certain customization is not available as a global generator parameter?
 
@@ -174,7 +186,7 @@ It turns out that global generator parameters that affect source code compatibil
 
 then the code generator for B has no way of knowing that package A has code generated with a different parameter, and that it needs to account for that in the way it references it. This leads to compilation errors in ScalaPB or in user-provided code generators.
 
-In version 0.8.2, we introduced [package-scoped options](customizations.md#package-scoped-options) which let you set file-level options for an entire package at once.
+In version 0.8.2, we introduced [package-scoped options](package-scoped-options.md#package-scoped-options) which let you set file-level options for an entire package at once.
 
 ## How do I write my own Scala code generator for protocol buffers?
 
@@ -228,7 +240,7 @@ You can use field-transformations to match on third-party types and apply arbitr
 When using ScalaPB case classes with Spark datasets or dataframes,
 you need to be using sparksql-scalapb:
 
-1. Make sure the version of ScalaPB, sparksql-scalapb and ScalaPB match according to [this table](sparksql.md#setting-up-your-project).
+1. Make sure the versions of Spark, sparksql-scalapb and ScalaPB match according to [this table](sparksql.md#setting-up-your-project).
 
 2. In the scope where the exception occurs, make sure you import `scalapb.spark.Implicits._`. **Do not import `spark.implicits._`**.
 
@@ -242,7 +254,7 @@ you need to be using sparksql-scalapb:
    spark.createDataset(myList, typedEncoderToEncoder[MyMessageType])
    ```
 
-This error is very common for newcomers to ScalaPB and Spark. If the guidance above did not resolve your issue and you would like to get support over Gitter, Github or Stackoverflow, please clearly indicate that you have read this FAQ, and provide the protos and code that triggers the exception, including the relevant imports in scope. Ideally, provide a reproducible example. The easiest way to do it is to fork [this repo](https://github.com/thesamet/sparksql-scalapb-test), adjust so it reproduces the issue you have and provide a link to your fork in your problem report.
+This error is very common for newcomers to ScalaPB and Spark. If the guidance above did not resolve your issue and you would like to get support through the Google Group, GitHub or Stack Overflow, please clearly indicate that you have read this FAQ, and provide the protos and code that triggers the exception, including the relevant imports in scope. Ideally, provide a reproducible example. The easiest way to do it is to fork [this repo](https://github.com/thesamet/sparksql-scalapb-test), adjust so it reproduces the issue you have and provide a link to your fork in your problem report.
 
 
 ## How do I use ScalaPB with Gradle?
@@ -257,7 +269,7 @@ ext {
 }
 
 dependencies {
-  compile "com.thesamet.scalapb:scalapb-runtime_2.12:${scalapbVersion}"
+  implementation "com.thesamet.scalapb:scalapb-runtime_2.12:${scalapbVersion}"
 }
 
 protobuf {
@@ -288,7 +300,7 @@ protobuf {
   }
 }
 
-// Add geneated Scala code as a source directory
+// Add generated Scala code as a source directory
 sourceSets {
   main {
     scala {
@@ -302,13 +314,15 @@ See [full example here](https://github.com/scalapb/gradle-demo).
 
 ## Does ScalaPB work on Apple M1? I am getting "Bad CPU type".
 
-Yes. Currently the official protoc ships with x86_64 binary, and you will be enable to run
-it seamlessly if you have Rosetta enabled. If you don't already have Rosetta installed on your system
-, you can install it by running:
+ScalaPB can run on Apple silicon. If you see "Bad CPU type", check whether the
+`protoc` executable matches your machine's architecture. Prefer a native ARM64
+binary when one is available for the protoc version you need.
 
-```
+If you use an x86_64 binary, you may need Rosetta. To install it:
+
+```bash
 softwareupdate --install-rosetta
 ```
 
-Use a recent version of sbt-protoc (at least 1.0.6), which defaults to a
-compatible version of protoc (3.19.2).
+Use a recent sbt-protoc version and check any explicit `PB.protocVersion` or
+`PB.protocExecutable` settings in your build if an older binary is still selected.

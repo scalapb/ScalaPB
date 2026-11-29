@@ -542,7 +542,7 @@ lazy val conformance = (projectMatrix in file("conformance"))
   )
 
 lazy val docs = project
-  .enablePlugins(MdocPlugin, DocusaurusPlugin, ScalaUnidocPlugin)
+  .enablePlugins(MdocPlugin, DocusaurusPlugin, ScalaUnidocPlugin, LocalCodeGenPlugin)
   .dependsOn(runtimeJVM2_12)
   .settings(commonSettings)
   .settings(
@@ -558,6 +558,12 @@ lazy val docs = project
     ),
     libraryDependencies ++= docsSecurityDependencies,
     excludeDependencies += ExclusionRule("org.lz4", "lz4-java"),
+    // Compile the schemas shown in the guides with this checkout's generator.
+    codeGenClasspath          := (compilerPluginJVM2_13 / Compile / fullClasspath).value,
+    Compile / PB.protoSources := Seq((Compile / sourceDirectory).value / "guide-protobuf"),
+    Compile / PB.targets      := Seq(
+      genModule("scalapb.ScalaPbCodeGenerator$") -> (Compile / sourceManaged).value
+    ),
     mdocIn := baseDirectory.value / "src" / "main" / "markdown",
     // Keep the output path stable for Docusaurus across sbt versions.
     mdocOut := baseDirectory.value / "target" / "mdoc",
