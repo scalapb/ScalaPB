@@ -460,13 +460,6 @@ renames.
 
 ### Extensions in text format
 
-Scalar extensions use their fully qualified names in brackets:
-
-```protobuf
-[example.priority]: 3
-[example.tags]: ["first", "second"]
-```
-
 Declarations in the message's own `.proto` file are available automatically. For
 extensions declared in another file, register that file's Scala descriptor:
 
@@ -482,14 +475,6 @@ Message-valued extensions also require their payload companion through
 `registry.addMessage(Payload)`. Registering a companion includes declarations
 from its file. Registration is immutable: use the returned registry for parsing
 and printing.
-
-Scalar extension values follow the same numeric ranges, string escaping and enum
-openness as ordinary text fields. Repeated fields accept lists or multiple
-occurrences; printing interprets both packed and unpacked binary values. Unknown
-closed-enum numbers and unrelated wire types remain unknown fields and are
-included numerically when `printUnknownFields` is enabled. Mixed packed/unpacked
-occurrence order is subject to the existing unknown-field ordering limitation.
-Generated extension accessors and binary APIs are unchanged.
 
 ## Java Conversions
 

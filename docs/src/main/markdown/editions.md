@@ -128,8 +128,7 @@ interoperability rather than the generated Scala API.
 
 ScalaPB tests stable Editions with binary, JSON and text conformance suites, plus
 actual Edition 2024 and 2026 schemas in end-to-end tests. Descriptor semantics
-are shared across JVM, Scala.js and Scala Native. Some upstream conformance cases
-remain unsupported:
+are shared across JVM, Scala.js and Scala Native. The following registration requirements and limitations apply:
 
 - Text extensions declared outside the message's file require registration of
   their declaration file (or a message companion from that file). Message-valued
