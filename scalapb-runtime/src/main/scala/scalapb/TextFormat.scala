@@ -22,8 +22,10 @@ object TextFormat extends ProtoAsciiParsing {
       printUnknownFields = printUnknownFields
     )
 
-  /** Prints scalar extensions from known declaration files and message-valued extensions whose
-    * payload types are explicitly registered.
+  /** Expands Any values whose payload types are registered. Prints scalar extensions from known
+    * declaration files and message-valued extensions whose payload types are explicitly registered.
+    * Any values with unregistered types or invalid payloads retain their ordinary field
+    * representation.
     */
   def printToString(
       m: GeneratedMessage,

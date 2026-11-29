@@ -8,8 +8,41 @@ object Printer {
   def print(t: GeneratedMessage, out: TextGenerator): Unit =
     print(t, out, false, TypeRegistry.empty)
 
-  @nowarn("cat=deprecation")
   private def print(
+      t: GeneratedMessage,
+      out: TextGenerator,
+      printUnknownFields: Boolean,
+      typeRegistry: TypeRegistry
+  ): Unit = {
+    val descriptor = t.companion.scalaDescriptor
+    val expanded   =
+      if (descriptor.fullName == "google.protobuf.Any") {
+        (
+          t.getField(descriptor.findFieldByNumber(1).get),
+          t.getField(descriptor.findFieldByNumber(2).get)
+        ) match {
+          case (PString(url), PByteString(bytes)) =>
+            typeRegistry.find(url).flatMap { companion =>
+              scala.util
+                .Try(companion.parseFrom(bytes.toByteArray()))
+                .toOption
+                .map(value => url -> value.asInstanceOf[GeneratedMessage])
+            }
+          case _ => None
+        }
+      } else None
+    expanded match {
+      case Some((url, payload)) =>
+        out.add("[" + url + "]").addNewLine(" {").indent()
+        print(payload, out, printUnknownFields, typeRegistry)
+        out.outdent().addNewLine("}")
+        if (printUnknownFields) printUnknown(t.unknownFields, out)
+      case None => printRegular(t, out, printUnknownFields, typeRegistry)
+    }
+  }
+
+  @nowarn("cat=deprecation")
+  private def printRegular(
       t: GeneratedMessage,
       out: TextGenerator,
       printUnknownFields: Boolean,
