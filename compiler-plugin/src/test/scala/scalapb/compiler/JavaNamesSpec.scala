@@ -1,5 +1,6 @@
 package scalapb.compiler
 
+import com.google.protobuf.RuntimeVersion
 import com.google.protobuf.DescriptorProtos.FileDescriptorSet
 import com.google.protobuf.Descriptors.{Descriptor, FileDescriptor}
 import java.net.URLClassLoader
@@ -146,8 +147,12 @@ class JavaNamesSpec extends AnyFlatSpec with Matchers {
     val classes     = Files.createDirectory(dir.resolve("classes"))
     val descriptors = dir.resolve("files.pb")
     try {
+      // The compiler plugin can use a different protobuf version from generated Scala code.
+      // Match protoc to the Java runtime supplying both the proto resources and javac classpath.
+      val protobufVersion =
+        s"${RuntimeVersion.MAJOR}.${RuntimeVersion.MINOR}.${RuntimeVersion.PATCH}${RuntimeVersion.SUFFIX}"
       ProtocRunner
-        .forVersion(Version.protobufVersion)
+        .forVersion(protobufVersion)
         .run(
           Seq(
             s"-I$dir",

@@ -1677,6 +1677,10 @@ class ProtobufGenerator(
       val extBuilder = fb.getOptions.extension(Scalapb.field).toBuilder
       assert(!extBuilder.hasScalaName || extBuilder.getScalaName == field.scalaName)
       extBuilder.setScalaName(field.scalaName)
+      // Preserve auxiliary required options and local overrides so runtime diagnostics use
+      // exactly the same required-field bit ordering as the generated parser.
+      if (field.fieldOptions.hasRequired)
+        extBuilder.setRequired(field.noBoxRequired)
       fb.getOptionsBuilder.setExtension(Scalapb.field, extBuilder.build())
       fb.build()
     }
