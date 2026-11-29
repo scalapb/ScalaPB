@@ -4,9 +4,7 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
-- Integrate JVM benchmarks into the main build for local-versus-release comparisons
-  across Scala 2.12, 2.13, and 3, with parameterized repeated-field workloads.
-
+- Include missing required-field names in binary parse errors, including fields required through auxiliary ScalaPB options.
 - Suppress deprecation warnings inside generated code for deprecated proto fields,
   including Java conversions, and mark their generated lenses as deprecated (#1589).
   Regenerate sources to enable this fix.
@@ -45,6 +43,9 @@ Maintenance branches mirror the corresponding entries from this file.
 - Add message-level `sealed_oneof_style` (`INFER`, `WITH_EMPTY`, `OPTIONAL`) to
   enable sealed oneofs without renaming protobuf oneofs. Existing name-based
   generation remains the default (#578).
+
+- Integrate JVM benchmarks into the main build for local-versus-release comparisons
+  across Scala 2.12, 2.13, and 3, with parameterized repeated-field workloads.
 
 ## [1.0.0-alpha.8]
 

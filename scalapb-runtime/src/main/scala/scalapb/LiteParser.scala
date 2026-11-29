@@ -27,6 +27,30 @@ object LiteParser {
     result
   }
 
+  /** Builds required-field diagnostics only after parsing has failed. Mask bits follow declaration
+    * order among required fields, exactly as in the generated parser.
+    */
+  def missingRequiredFields(
+      descriptor: scalapb.descriptors.Descriptor,
+      missingBits: Array[Long]
+  ): InvalidProtocolBufferException = {
+    val missing = Vector.newBuilder[String]
+    var index   = 0
+    descriptor.fields.foreach { field =>
+      val options = field.getOptions
+        .extension(scalapb.options.ScalapbProto.field)
+        .getOrElse(scalapb.options.FieldOptions.defaultInstance)
+      if (field.isRequired || options.getRequired) {
+        if ((missingBits(index / 64) & (1L << (index % 64))) != 0L)
+          missing += (if (options.getScalaName.nonEmpty) options.getScalaName else field.name)
+        index += 1
+      }
+    }
+    new InvalidProtocolBufferException(
+      "Message missing required fields: " + missing.result().mkString(", ")
+    )
+  }
+
   def readMessage[A <: GeneratedMessage](input: CodedInputStream, message: A)(implicit
       cmp: GeneratedMessageCompanion[A]
   ): A = {

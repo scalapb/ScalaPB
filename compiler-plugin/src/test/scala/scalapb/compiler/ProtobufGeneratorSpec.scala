@@ -24,6 +24,63 @@ class ProtobufGeneratorSpec extends AnyFlatSpec with Matchers with ProtocInvocat
     response.getMaximumEdition must be(Edition.EDITION_2026_VALUE)
   }
 
+  "Required-field diagnostics" should "embed effective requiredness for every supported syntax" in {
+    for (syntax <- Seq("proto2", "proto3", "editions")) {
+      val header   = if (syntax == "editions") "edition = \"2023\";" else s"""syntax = "$syntax";"""
+      val optional = if (syntax == "proto2") "optional " else ""
+      val required =
+        if (syntax == "proto2") "required int32 native_required = 8;"
+        else if (syntax == "editions")
+          "int32 native_required = 8 [features.field_presence = LEGACY_REQUIRED];"
+        else "int32 native_required = 8;"
+      val files = generateFileSet(
+        Seq(
+          "required.proto" -> s"""$header
+                                 |package diagnostics;
+                                 |import "scalapb/scalapb.proto";
+                                 |option (scalapb.options) = {
+                                 |  aux_field_options: [
+                                 |    { target: "diagnostics.M.aux" options: { required: true } },
+                                 |    { target: "diagnostics.M.disabled" options: { required: true } }
+                                 |  ]
+                                 |};
+                                 |message Empty {}
+                                 |message M {
+                                 |  $required
+                                 |  $optional Empty aux = 4;
+                                 |  $optional Empty disabled = 3 [(scalapb.field).required = false];
+                                 |  $optional Empty local = 2 [(scalapb.field).required = true];
+                                 |}
+                                 |""".stripMargin
+        )
+      )
+      val file = files.find(_.getName == "required.proto").get
+      for (scala3Sources <- Seq(false, true)) {
+        val params    = GeneratorParams(scala3Sources = scala3Sources)
+        val implicits = new DescriptorImplicits(params, files, SecondaryOutputProvider.empty)
+        val generator = new ProtobufGenerator(params, implicits)
+        val fields    = generator.updateDescriptor(file).getMessageType(1).getFieldList
+        def requiredAt(index: Int) =
+          fields.get(index).getOptions.extension(scalapb.options.Scalapb.field).getRequired
+        // Native requiredness stays in protobuf metadata; only ScalaPB options are copied.
+        requiredAt(0) must be(false)
+        file.findMessageTypeByName("M").findFieldByName("native_required").isRequired must
+          be(syntax != "proto3")
+        requiredAt(1) must be(true)
+        requiredAt(2) must be(false)
+        requiredAt(3) must be(true)
+        val source = generator
+          .generateMultipleScalaFilesForFileDescriptor(file)
+          .find(_.getName.endsWith("/M.scala"))
+          .get
+          .getContent
+        source must include("LiteParser.missingRequiredFields(scalaDescriptor,")
+        source must not include "__missingFields"
+        source must not include "__requiredFieldNames"
+      }
+    }
+  }
+
   "Scala 3 source generation" should "use question-mark wildcards in message and file companions" in {
     val files = generateFileSet(
       Seq(
