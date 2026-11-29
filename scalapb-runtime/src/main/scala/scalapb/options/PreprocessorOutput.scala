@@ -12,10 +12,12 @@ final case class PreprocessorOutput(
     private[this] var __serializedSizeMemoized: _root_.scala.Int = 0
     private[this] def __computeSerializedSize(): _root_.scala.Int = {
       var __size = 0
-      optionsByFile.foreach { __item =>
-        val __value = _root_.scalapb.options.PreprocessorOutput._typemapper_optionsByFile.toBase(__item)
-        __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
-      }
+      optionsByFile.foreach { __entry =>
+        var __entrySize = 0
+        __entrySize += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(1, __entry._1)
+        __entrySize += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__entry._2.serializedSize) + __entry._2.serializedSize
+        __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__entrySize) + __entrySize
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -29,11 +31,16 @@ final case class PreprocessorOutput(
       
     }
     def writeTo(`_output__`: _root_.com.google.protobuf.CodedOutputStream): _root_.scala.Unit = {
-      optionsByFile.foreach { __v =>
-        val __m = _root_.scalapb.options.PreprocessorOutput._typemapper_optionsByFile.toBase(__v)
+      optionsByFile.foreach { __entry =>
+        var __entrySize = 0
+        __entrySize += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(1, __entry._1)
+        __entrySize += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__entry._2.serializedSize) + __entry._2.serializedSize
         _output__.writeTag(1, 2)
-        _output__.writeUInt32NoTag(__m.serializedSize)
-        __m.writeTo(_output__)
+        _output__.writeUInt32NoTag(__entrySize)
+        _output__.writeString(1, __entry._1)
+        _output__.writeTag(2, 2)
+        _output__.writeUInt32NoTag(__entry._2.serializedSize)
+        __entry._2.writeTo(_output__)
       };
       unknownFields.writeTo(_output__)
     }
