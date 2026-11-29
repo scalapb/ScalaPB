@@ -591,13 +591,43 @@ class ProtobufGenerator(
   def toCustomType(field: FieldDescriptor)(expr: String) =
     toCustomTypeExpr(field).apply(expr, EnclosingType.None)
 
+  // Keep custom mappings on the existing entry-message path: their conversion may
+  // have semantics beyond the built-in key/value mapper.
+  private def hasDirectMapEncoding(field: FieldDescriptor): Boolean =
+    field.isMapField && field.mapType.keyField.customSingleScalaTypeName.isEmpty &&
+      field.mapType.valueField.customSingleScalaTypeName.isEmpty
+
+  private def mapEntryValues(field: FieldDescriptor): Seq[(FieldDescriptor, String)] =
+    Seq(field.mapType.keyField -> "__entry._1", field.mapType.valueField -> "__entry._2")
+
+  private def generateMapEntrySize(
+      field: FieldDescriptor
+  )(fp: FunctionalPrinter): FunctionalPrinter =
+    fp.add("var __entrySize = 0").print(mapEntryValues(field)) { case (p, (entryField, value)) =>
+      val base = toBaseType(entryField)(value)
+      p.when(entryField.isSingular && !entryField.isRequired && !entryField.noBoxRequired)(
+        _.add(s"if (${isNonEmpty(base, entryField)})${field.getFile.V.Then} {").indent
+      ).add(s"__entrySize += ${sizeExpressionForSingleField(entryField, base)}")
+        .when(entryField.isSingular && !entryField.isRequired && !entryField.noBoxRequired)(
+          _.outdent.add("}")
+        )
+    }
+
   def generateSerializedSizeForField(
       fp: FunctionalPrinter,
       field: FieldDescriptor
   ): FunctionalPrinter = {
     val fieldNameSymbol = fieldAccessorSymbol(field)
 
-    if (field.isRequired || field.noBoxRequired) {
+    if (hasDirectMapEncoding(field)) {
+      fp.add(s"${field.collection.foreach} { __entry =>")
+        .indented(
+          _.call(generateMapEntrySize(field)).add(
+            s"__size += ${CodedOutputStream.computeTagSize(field.getNumber)} + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__entrySize) + __entrySize"
+          )
+        )
+        .add("};")
+    } else if (field.isRequired || field.noBoxRequired) {
       fp.add(s"""
                 |{
                 |  val __value = ${toBaseType(field)(fieldNameSymbol)}
@@ -749,7 +779,26 @@ class ProtobufGenerator(
       .print(message.fields.sortBy(_.getNumber)) { case (printer, field) =>
         val fieldNameSymbol = fieldAccessorSymbol(field)
         val capTypeName     = Types.capitalizedType(field.getType)
-        if (field.isPacked) {
+        if (hasDirectMapEncoding(field)) {
+          printer
+            .add(s"${field.collection.foreach} { __entry =>")
+            .indented(
+              _.call(generateMapEntrySize(field))
+                .add(s"_output__.writeTag(${field.getNumber}, 2)")
+                .add("_output__.writeUInt32NoTag(__entrySize)")
+                .print(mapEntryValues(field)) { case (p, (entryField, value)) =>
+                  val base = toBaseType(entryField)(value)
+                  p.when(
+                    entryField.isSingular && !entryField.isRequired && !entryField.noBoxRequired
+                  )(_.add(s"if (${isNonEmpty(base, entryField)})${field.getFile.V.Then} {").indent)
+                    .call(generateWriteSingleValue(entryField, base))
+                    .when(
+                      entryField.isSingular && !entryField.isRequired && !entryField.noBoxRequired
+                    )(_.outdent.add("};"))
+                }
+            )
+            .add("};")
+        } else if (field.isPacked) {
           val writeExpr = {
             val fromEnum   = if (field.isEnum) MethodApplication("value") else Identity
             val fromCustom =
