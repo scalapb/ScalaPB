@@ -1,0 +1,6 @@
+syntax = "proto3";
+package scalapb.perf;
+option java_outer_classname = "Maps";
+message ScalarMap { map<string, int32> entries = 1; }
+message MessageMap { map<string, MapValue> entries = 1; }
+message MapValue { int32 value = 1; }

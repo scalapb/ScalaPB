@@ -4,6 +4,7 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
+- Serialize maps with built-in key/value types directly, avoiding temporary map-entry messages. Regenerate sources to enable this optimization.
 - Include missing required-field names in binary parse errors, including fields required through auxiliary ScalaPB options.
 - Suppress deprecation warnings inside generated code for deprecated proto fields,
   including Java conversions, and mark their generated lenses as deprecated (#1589).
