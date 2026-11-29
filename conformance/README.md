@@ -141,8 +141,8 @@ The original integrated v36.2 baseline executes the three stable Editions famili
 
 All 24 conformance unit tests pass. Exact migration failures match the legacy
 oversized-tag, unknown-field-ordering, reserved-name and Any-URL limitations.
-Four additional text failures use scalar extensions, for which the text registry
-has no codec; message-valued extensions are supported, including DELIMITED
+The original four additional text failures used scalar extensions, which the text
+registry did not yet support; message-valued extensions are supported, including DELIMITED
 encoding and migrated group names. These four cases pass in upstream Java.
 
 The fixture registry validates every occurrence of known string extensions with
@@ -194,6 +194,25 @@ Equality intentionally continues to compare the public sequences, not serializat
 order; reconstructing a Field through its extractor also has only those sequences.
 Ordering across different field numbers is not promised.
 
+## Scalar text extensions
+
+The four extension-name whitespace/comment cases now pass through the general
+scalar extension codecs. Together with the reserved-name and Any URL fixes, the
+text suite reports 909 successes with no expected or unexpected failures.
+
+The implementation keeps generated extension lenses and public field descriptors
+unchanged. Private declaration metadata resolves names, scalar types and enum
+openness from descriptors. Parsing and printing reuse ordinary-field scalar
+conversion routines; wire values continue to live in `UnknownFieldSet`. Both
+packed and unpacked repeated values are interpreted, and unrelated wire types
+and unknown closed-enum values remain available as unknown fields.
+
+`TypeRegistry.addFile` is an additive API for extension declarations in external
+files, including files without any messages. The containing message's file and
+files of registered payload companions are included automatically. Message
+extensions still require their payload companion. No generator changes or
+regeneration are needed for existing generated messages.
+
 ## Reserved text field names
 
 Reserved names are discarded after syntax parsing; unrelated unknown names and
@@ -204,6 +223,4 @@ expected failures and no unexpected failures.
 ## Expanded Any URL prefixes
 
 All eight punctuation/percent-escape cases (four legacy and four Editions) pass.
-Malformed escapes and punctuation in extension names remain rejected. Together
-with the reserved-name fix, the text suite reports 905 successes, four expected
-scalar-extension failures and no unexpected failures.
+Malformed escapes and punctuation in extension names remain rejected. All text-format conformance cases now pass, including scalar extensions.
