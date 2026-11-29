@@ -3,6 +3,10 @@ package scalapb
 sealed trait GeneratorOption extends Product with Serializable
 
 object GeneratorOption {
+  @deprecated(
+    "Use flat_package in package-scoped proto options; removed in ScalaPB 1.0.",
+    "0.11.22"
+  )
   case object FlatPackage extends GeneratorOption {
     override def toString = "flat_package"
   }

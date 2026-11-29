@@ -9,7 +9,10 @@ case class GeneratorParams(
     lenses: Boolean = true,
     retainSourceCodeInfo: Boolean = false,
     scala3Sources: Boolean = false
-)
+) {
+  // Keep this argument in place so positional boolean arguments cannot change meaning.
+  FlatPackageMigration.check(flatPackage)
+}
 
 object GeneratorParams {
   def fromString(params: String): Either[String, GeneratorParams] =

@@ -82,7 +82,7 @@ scalapb.gen(
 
 | Option | scalapbc | Description |
 | ------ | -------- | ----------- |
-| `flatPackage` | `flat_package` | When set, ScalaPB will not append the protofile base name to the package name. |
+| `flatPackage` | `flat_package` | Deprecated in 0.11.22; emits a warning when true. Use [package-scoped options](customizations.md#migrating-from-the-global-flat-package-option). |
 | `javaConversions` | `java_conversions` | Generates in the companion object two functions, `toJavaProto` and `fromJavaProto` that convert between the Scala case class and the Java protobufs. For the generated code to compile, the Java protobuf code need to be also generated or available as a library dependency. |
 | `grpc` | `grpc` | Generates gRPC code for services. Default is `true` in `scalapb.gen`, and need to be explicitly specified in `scalapbc`. |
 |`singleLineToProtoString` | `single_line_to_proto_string` | By default, ScalaPB generates a `toProtoString()` method that renders the message as a multi-line format (using `TextFormat.printToUnicodeString`). If set, ScalaPB generates `toString()` methods that use the single line format. |

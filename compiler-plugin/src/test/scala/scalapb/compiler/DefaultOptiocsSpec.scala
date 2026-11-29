@@ -5,6 +5,7 @@ import org.scalatest.matchers.must.Matchers
 
 import scalapb.GeneratorOption._
 
+@scala.annotation.nowarn("cat=deprecation")
 class DefaultOptionsSpec extends AnyFlatSpec with Matchers {
   "grpc" should "be enabled by default" in {
     scalapb.gen()._2 must be(Seq("grpc"))

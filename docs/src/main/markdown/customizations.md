@@ -187,6 +187,40 @@ The following rules are applied when validating package-scoped options:
   classes that are shipped with ScalaPB already assume certain options, so
   overriding options globally may lead to compilation errors.
 
+### Migrating from the global flat-package option
+
+The global `flat_package` generator option is deprecated in ScalaPB 0.11.22 and
+removed in ScalaPB 1.0. This includes `GeneratorOption.FlatPackage`,
+`scalapb.gen(flatPackage = true)`, and `--scala_out=flat_package:...`.
+In 0.11.x, generation still works and emits a warning. In 1.0, enabling the global
+option fails with migration guidance. The boolean argument is retained in the
+Scala APIs to prevent positional arguments from changing meaning; leave it false.
+File- and package-scoped `flat_package` options remain supported, and the default
+package layout is unchanged.
+
+Before removing the generator option, add an options-only proto for each package
+that should use flat packaging:
+
+```protobuf
+syntax = "proto3";
+package my.company;
+import "scalapb/scalapb.proto";
+option (scalapb.options) = {
+  scope: PACKAGE
+  flat_package: true
+};
+```
+
+Include this file among the inputs to protoc. The setting applies to the named
+package and its subpackages; add separate option files for unrelated packages.
+File-level settings can override it. Check generated names and imports when
+migrating: dependencies must use the same options they were compiled with.
+
+When publishing protos, use the `ScalaPB-Options-Proto` manifest attribute
+[described below](#publishing-package-scoped-options) so sbt-protoc consumers load
+your options automatically. Other build integrations must include the options
+file explicitly.
+
 ### Publishing package-scoped options
 
 If you are publishing a library that includes protos with package-scoped

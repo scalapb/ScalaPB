@@ -15,11 +15,13 @@ object gen {
     scalapb.ScalaPbCodeGenerator.suggestedDependencies
   )
 
-  def apply(options: Set[GeneratorOption]): (SandboxedJvmGenerator, Seq[String]) =
+  def apply(options: Set[GeneratorOption]): (SandboxedJvmGenerator, Seq[String]) = {
+    scalapb.compiler.FlatPackageMigration.check(options.exists(_.toString == "flat_package"))
     (
       SandboxedGenerator,
       options.map(_.toString).toSeq
     )
+  }
 
   def apply(options: GeneratorOption*): (SandboxedJvmGenerator, Seq[String]) =
     apply(options.toSet)
@@ -27,6 +29,8 @@ object gen {
   def apply(): (SandboxedJvmGenerator, Seq[String]) =
     apply(grpc = true)
 
+  @scala.annotation.nowarn("cat=deprecation")
+  // flatPackage retains its position for compatibility; use package-scoped proto options.
   def apply(
       flatPackage: Boolean = false,
       javaConversions: Boolean = false,

@@ -7,6 +7,10 @@ is authoritative for all release lines. The maintenance notes below mirror it.
 
 Changes since [0.11.21](https://github.com/scalapb/ScalaPB/releases/tag/v0.11.21).
 
+- Deprecate the global flat-package generator option ahead of its removal in 1.0.
+  Existing generation is preserved with warnings; migrate to file- or package-scoped
+  `flat_package` options. See the customizations guide (#873).
+
 - Add enum `companion_annotations` and file-level `object_annotations`, including
   package-scoped use, to hide generated message, enum, and file descriptor
   declarations from third-party protos without rewriting generated sources (#1778).
