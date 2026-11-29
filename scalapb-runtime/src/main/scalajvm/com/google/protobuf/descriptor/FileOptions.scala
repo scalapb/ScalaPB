@@ -433,9 +433,9 @@ final case class FileOptions(
     // @@protoc_insertion_point(GeneratedMessage[google.protobuf.FileOptions])
 }
 
+@scala.annotation.nowarn("cat=deprecation")
 object FileOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FileOptions] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.FileOptions, com.google.protobuf.DescriptorProtos.FileOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FileOptions] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.FileOptions, com.google.protobuf.DescriptorProtos.FileOptions] = this
-  @scala.annotation.nowarn("cat=deprecation")
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.FileOptions): com.google.protobuf.DescriptorProtos.FileOptions = {
     val javaPbOut = com.google.protobuf.DescriptorProtos.FileOptions.newBuilder
     scalaPbSource.javaPackage.foreach(javaPbOut.setJavaPackage)
@@ -464,7 +464,6 @@ object FileOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.p
     }
     javaPbOut.build
   }
-  @scala.annotation.nowarn("cat=deprecation")
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FileOptions): _root_.com.google.protobuf.descriptor.FileOptions = _root_.com.google.protobuf.descriptor.FileOptions(
     javaPackage = if (javaPbSource.hasJavaPackage) Some(javaPbSource.getJavaPackage) else _root_.scala.None,
     javaOuterClassname = if (javaPbSource.hasJavaOuterClassname) Some(javaPbSource.getJavaOuterClassname) else _root_.scala.None,

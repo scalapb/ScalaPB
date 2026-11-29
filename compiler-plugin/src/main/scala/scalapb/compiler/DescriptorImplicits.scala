@@ -598,7 +598,9 @@ class DescriptorImplicits private[compiler] (
     }
 
     def companionAnnotationList: Seq[String] = {
-      deprecatedAnnotation ++ message.messageOptions.getCompanionAnnotationsList().asScala
+      deprecatedAnnotation ++ ignoreDeprecatedFieldsAnnotation.toList ++ message.messageOptions
+        .getCompanionAnnotationsList()
+        .asScala
     }
 
     def extendsOption = messageOptions.getExtendsList.asScala.filterNot(ValueClassNames).toSeq

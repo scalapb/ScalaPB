@@ -230,6 +230,7 @@ final case class Method(
     // @@protoc_insertion_point(GeneratedMessage[google.protobuf.Method])
 }
 
+@scala.annotation.nowarn("cat=deprecation")
 object Method extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.api.Method] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.api.Method] = this
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.api.Method = {

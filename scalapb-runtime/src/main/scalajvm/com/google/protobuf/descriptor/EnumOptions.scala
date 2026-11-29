@@ -142,9 +142,9 @@ final case class EnumOptions(
     // @@protoc_insertion_point(GeneratedMessage[google.protobuf.EnumOptions])
 }
 
+@scala.annotation.nowarn("cat=deprecation")
 object EnumOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.EnumOptions] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.EnumOptions, com.google.protobuf.DescriptorProtos.EnumOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.EnumOptions] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.EnumOptions, com.google.protobuf.DescriptorProtos.EnumOptions] = this
-  @scala.annotation.nowarn("cat=deprecation")
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.EnumOptions): com.google.protobuf.DescriptorProtos.EnumOptions = {
     val javaPbOut = com.google.protobuf.DescriptorProtos.EnumOptions.newBuilder
     scalaPbSource.allowAlias.foreach(javaPbOut.setAllowAlias)
@@ -157,7 +157,6 @@ object EnumOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.p
     }
     javaPbOut.build
   }
-  @scala.annotation.nowarn("cat=deprecation")
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.EnumOptions): _root_.com.google.protobuf.descriptor.EnumOptions = _root_.com.google.protobuf.descriptor.EnumOptions(
     allowAlias = if (javaPbSource.hasAllowAlias) Some(javaPbSource.getAllowAlias.booleanValue) else _root_.scala.None,
     deprecated = if (javaPbSource.hasDeprecated) Some(javaPbSource.getDeprecated.booleanValue) else _root_.scala.None,

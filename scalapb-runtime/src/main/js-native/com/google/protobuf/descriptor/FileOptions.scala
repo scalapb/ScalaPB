@@ -432,6 +432,7 @@ final case class FileOptions(
     // @@protoc_insertion_point(GeneratedMessage[google.protobuf.FileOptions])
 }
 
+@scala.annotation.nowarn("cat=deprecation")
 object FileOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FileOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FileOptions] = this
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FileOptions = {

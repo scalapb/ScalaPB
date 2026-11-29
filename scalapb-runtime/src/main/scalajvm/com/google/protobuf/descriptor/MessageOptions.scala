@@ -216,9 +216,9 @@ final case class MessageOptions(
     // @@protoc_insertion_point(GeneratedMessage[google.protobuf.MessageOptions])
 }
 
+@scala.annotation.nowarn("cat=deprecation")
 object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.MessageOptions] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.MessageOptions, com.google.protobuf.DescriptorProtos.MessageOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.MessageOptions] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.MessageOptions, com.google.protobuf.DescriptorProtos.MessageOptions] = this
-  @scala.annotation.nowarn("cat=deprecation")
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.MessageOptions): com.google.protobuf.DescriptorProtos.MessageOptions = {
     val javaPbOut = com.google.protobuf.DescriptorProtos.MessageOptions.newBuilder
     scalaPbSource.messageSetWireFormat.foreach(javaPbOut.setMessageSetWireFormat)
@@ -233,7 +233,6 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.com.googl
     }
     javaPbOut.build
   }
-  @scala.annotation.nowarn("cat=deprecation")
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.MessageOptions): _root_.com.google.protobuf.descriptor.MessageOptions = _root_.com.google.protobuf.descriptor.MessageOptions(
     messageSetWireFormat = if (javaPbSource.hasMessageSetWireFormat) Some(javaPbSource.getMessageSetWireFormat.booleanValue) else _root_.scala.None,
     noStandardDescriptorAccessor = if (javaPbSource.hasNoStandardDescriptorAccessor) Some(javaPbSource.getNoStandardDescriptorAccessor.booleanValue) else _root_.scala.None,

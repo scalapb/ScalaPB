@@ -324,6 +324,7 @@ final case class FieldOptions(
     // @@protoc_insertion_point(GeneratedMessage[google.protobuf.FieldOptions])
 }
 
+@scala.annotation.nowarn("cat=deprecation")
 object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FieldOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FieldOptions] = this
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions = {

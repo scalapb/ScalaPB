@@ -876,7 +876,6 @@ class ProtobufGenerator(
 
     val myFullScalaName = message.scalaType.fullName
     printer
-      .when(message.containsADeprecatedField)(_.add(ProtobufGenerator.ignoreDeprecatedAnnotation))
       .add(s"def toJavaProto(scalaPbSource: $myFullScalaName): ${message.javaTypeName} = {")
       .indent
       .add(s"val javaPbOut = ${message.javaTypeName}.newBuilder")
@@ -905,7 +904,6 @@ class ProtobufGenerator(
 
     val myFullScalaName = message.scalaType.fullName
     printer
-      .when(message.containsADeprecatedField)(_.add(ProtobufGenerator.ignoreDeprecatedAnnotation))
       .add(
         s"def fromJavaProto(javaPbSource: ${message.javaTypeName}): $myFullScalaName = $myFullScalaName("
       )

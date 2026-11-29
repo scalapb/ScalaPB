@@ -231,9 +231,9 @@ final case class Method(
     // @@protoc_insertion_point(GeneratedMessage[google.protobuf.Method])
 }
 
+@scala.annotation.nowarn("cat=deprecation")
 object Method extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.api.Method] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.api.Method, com.google.protobuf.Method] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.api.Method] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.api.Method, com.google.protobuf.Method] = this
-  @scala.annotation.nowarn("cat=deprecation")
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.api.Method): com.google.protobuf.Method = {
     val javaPbOut = com.google.protobuf.Method.newBuilder
     javaPbOut.setName(scalaPbSource.name)
@@ -249,7 +249,6 @@ object Method extends scalapb.GeneratedMessageCompanion[_root_.com.google.protob
     }
     javaPbOut.build
   }
-  @scala.annotation.nowarn("cat=deprecation")
   def fromJavaProto(javaPbSource: com.google.protobuf.Method): _root_.com.google.protobuf.api.Method = _root_.com.google.protobuf.api.Method(
     name = javaPbSource.getName,
     requestTypeUrl = javaPbSource.getRequestTypeUrl,

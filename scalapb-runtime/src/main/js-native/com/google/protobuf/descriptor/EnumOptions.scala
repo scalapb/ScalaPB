@@ -141,6 +141,7 @@ final case class EnumOptions(
     // @@protoc_insertion_point(GeneratedMessage[google.protobuf.EnumOptions])
 }
 
+@scala.annotation.nowarn("cat=deprecation")
 object EnumOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.EnumOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.EnumOptions] = this
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumOptions = {
