@@ -958,7 +958,9 @@ class DescriptorImplicits private[compiler] (
     // This method does not scan recursively. Currently it is used to determine whether the file
     // companion object would conflict with any top-level generated class.
     private def hasConflictingScalaClassName(str: String): Boolean =
-      file.getMessageTypes.asScala.exists(_.getName.toLowerCase == str.toLowerCase) ||
+      file.getMessageTypes.asScala.exists(m =>
+        m.getName.equalsIgnoreCase(str) || m.scalaType.name.equalsIgnoreCase(str)
+      ) ||
         file.getEnumTypes.asScala.exists(_.getName.toLowerCase == str.toLowerCase) ||
         file.getServices.asScala.exists(_.getName.toLowerCase == str.toLowerCase)
 
