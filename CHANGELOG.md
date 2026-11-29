@@ -13,6 +13,8 @@
 
 - Ignore explicitly reserved field names when parsing protobuf text format.
 
+- Implement gRPC `Drainable` in `ProtoInputStream` to avoid intermediate copying while correctly consuming the stream (#2055).
+
 ## [1.0.0-alpha.8]
 
 Changes since `1.0.0-alpha.6`. Pair with `scalapb-json4s` `1.0.0-alpha.4`.
