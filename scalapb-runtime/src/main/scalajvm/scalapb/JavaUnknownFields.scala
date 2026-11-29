@@ -6,7 +6,7 @@ import scalapb.internal.compat.JavaConverters._
 /** Used by generated Java conversions to preserve unknown fields and registered extensions. */
 object JavaUnknownFields {
   def fromJava(fields: JavaFields): UnknownFieldSet =
-    if (fields.asMap().isEmpty) UnknownFieldSet.empty
+    if (fields.isEmpty) UnknownFieldSet.empty
     else
       UnknownFieldSet(
         fields
