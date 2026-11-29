@@ -248,17 +248,65 @@ private[compiler] class ParseFromGenerator(
               val body =
                 if (isClosedEnum(field)) readClosedEnum(field, update)
                 else if (field.isMapField && isClosedEnum(field.mapType.valueField)) {
-                  val entryType   = field.getMessageType.scalaType.fullName
-                  val enumType    = field.mapType.valueField.getEnumType.scalaType.fullName
-                  val mappedEntry =
-                    toCustomType(field)(s"$entryType.parseFrom(_entryBytes__.toByteArray())")
-                  val validateKeyUtf8 = field.mapType.keyField.needsUtf8Check()
+                  // Decode once, but defer type mappers until the final enum number is known.
+                  // Rejected entries retain their exact wire payload. String validation records
+                  // malformed overwritten keys too, matching the ordinary entry parser.
+                  val key        = field.mapType.keyField
+                  val value      = field.mapType.valueField
+                  val enumType   = value.getEnumType.scalaType.fullName
+                  val stringKey  = key.getType == Type.STRING
+                  val keyDefault =
+                    if (stringKey) "_root_.com.google.protobuf.ByteString.EMPTY"
+                    else defaultValueForGet(key, uncustomized = true)
+                  val keyRead =
+                    if (stringKey) "_entryInput__.readBytes()"
+                    else s"_entryInput__.read${Types.capitalizedType(key.getType)}()"
+                  val keyTag           = (1 << 3) + Types.wireType(key.getType)
+                  val validateKnownKey = stringKey && (
+                    (key.getFile.toProto.getSyntax != "editions" && !key.getFile.scalaOptions.getUseSchemaUtf8Validation) || key
+                      .needsUtf8Check()
+                  )
+                  val validateUnknownKey = stringKey && key.needsUtf8Check()
+                  val checkKey           =
+                    if (validateKnownKey || validateUnknownKey)
+                      "_invalidKey__ = _invalidKey__ || !_key__.isValidUtf8()"
+                    else ""
+                  val validate =
+                    if (validateKnownKey || validateUnknownKey)
+                      s"""if (_invalidKey__ && (${validateUnknownKey} || !_enumValue__.isUnrecognized))${message.V.Then} {
+                         |  throw new _root_.com.google.protobuf.InvalidProtocolBufferException("Protocol message had invalid UTF-8.")
+                         |}""".stripMargin
+                    else ""
+                  val keyValue =
+                    toCustomType(key)(if (stringKey) "_key__.toStringUtf8()" else "_key__")
+                  val enumValue = toCustomType(value)("_enumValue__")
                   s"""val _entryBytes__ = _input__.readBytes()
-                     |if (_root_.scalapb.ClosedEnumMapEntry.isUnknown(_entryBytes__, $enumType, $validateKeyUtf8))${message.V.Then} {
+                     |val _entryInput__ = _entryBytes__.newCodedInput()
+                     |var _key__ = $keyDefault
+                     |var _value__ = 0
+                     |${if (validateKnownKey || validateUnknownKey) "var _invalidKey__ = false"
+                    else ""}
+                     |var _entryTag__ = _entryInput__.readTag()
+                     |while (_entryTag__ != 0)${message.V.Do} {
+                     |  _entryTag__ match {
+                     |    case $keyTag =>
+                     |      _key__ = $keyRead
+                     |      $checkKey
+                     |    case 16 => _value__ = _entryInput__.readEnum()
+                     |    case tag =>
+                     |      if (!_entryInput__.skipField(tag))${message.V.Then} {
+                     |        throw new _root_.com.google.protobuf.InvalidProtocolBufferException("Unexpected end-group in map entry.")
+                     |      }
+                     |  }
+                     |  _entryTag__ = _entryInput__.readTag()
+                     |}
+                     |val _enumValue__ = $enumType.fromValue(_value__)
+                     |$validate
+                     |if (_enumValue__.isUnrecognized)${message.V.Then} {
                      |  ${unknownValue(field, "addLengthDelimited", "_entryBytes__")
                       .replace("\n", "\n  ")}
                      |} else {
-                     |  __${field.scalaName} += $mappedEntry
+                     |  __${field.scalaName} += (($keyValue, $enumValue))
                      |}""".stripMargin
                 } else update
               printer

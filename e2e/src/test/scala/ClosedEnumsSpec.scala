@@ -151,6 +151,38 @@ class ClosedEnumsSpec extends AnyFlatSpec with Matchers {
     m.unknownFields.asMap.keySet must be(Set(1, 2, 3, 4))
   }
 
+  it should "convert recognized custom map values after applying last-value semantics" in {
+    val entries = wire { out =>
+      out.writeByteArray(4, entry(7, 42) ++ enums(2, 1))
+      out.writeByteArray(4, enums(1, 8))
+    }
+    val parsed = closed.enums.closed_enums.MappedClosedEnums.parseFrom(entries)
+    parsed.entries(7).value mustBe ClosedEnums.Value.ONE
+    parsed.entries(8).value mustBe ClosedEnums.Value.ZERO
+    parsed.unknownFields mustBe scalapb.UnknownFieldSet.empty
+  }
+
+  it should "use the last key and validate overwritten UTF-8 keys" in {
+    val repeatedKey = wire { out =>
+      out.writeString(1, "first")
+      out.writeString(1, "last")
+      out.writeEnum(2, 0)
+      out.writeInt32(50, 12)
+    }
+    val parsed    = EditionEnums.parseFrom(wire(_.writeByteArray(10, repeatedKey)))
+    val canonical = wire { out => out.writeString(1, "last"); out.writeEnum(2, 0) }
+    parsed mustBe EditionEnums.parseFrom(wire(_.writeByteArray(10, canonical)))
+    for (value <- Seq(0, 42)) {
+      val overwrittenInvalidKey = Array[Byte](10, 1, -1) ++ wire { out =>
+        out.writeString(1, "valid")
+        out.writeEnum(2, value)
+      }
+      intercept[InvalidProtocolBufferException](
+        EditionEnums.parseFrom(wire(_.writeByteArray(10, overwrittenInvalidKey)))
+      )
+    }
+  }
+
   it should "discard rejected values when unknown field preservation is disabled" in {
     val m = closed.discard.discard_closed_enums.DiscardClosedEnums.parseFrom(
       enums(1, 42) ++ packed(2, 0, 42, 1) ++ enums(3, 42) ++

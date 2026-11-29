@@ -83,3 +83,7 @@ sbt 'benchmarkBaselineJVM2_13/Jmh/run -wi 0 -i 1 -r 10ms -f 1 -t 1 -foe true .*I
 This replaces the former standalone `benchmarks/build.sbt` and Ammonite runner.
 The narrower integration and parameterized workloads were inspired by @ak0rz's
 [PR #1658](https://github.com/scalapb/ScalaPB/pull/1658).
+
+`ClosedEnumMapTest` (local matrix) measures accepted and rejected closed-enum map
+entries with `size` and `unknownPercent` parameters. It retains raw rejected
+entries and checks round-trip equality during setup.
