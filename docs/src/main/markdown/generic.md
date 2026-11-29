@@ -11,12 +11,12 @@ to accomplish that.
 ## Generated types
 
 For each message in your proto files, ScalaPB will generate a case class which
-extends the `GeneratedMessage[MessageType]` and a companion object:
+extends `GeneratedMessage` and a companion object:
 
 ```scala
 case class MyMessage(...) extends scalapb.GeneratedMessage
 
-object MyMessage extends scalapb.generatedMessageCompanion[MyMessage]
+object MyMessage extends scalapb.GeneratedMessageCompanion[MyMessage]
 ```
 
 Generally speaking, the case class would have methods that act on a given
@@ -28,7 +28,7 @@ trait GeneratedMessage {
   def writeTo(output: OutputStream): Unit
   
   // Serializes this message into an array of bytes
-  def toByteArray: Array[Byte] = {
+  def toByteArray: Array[Byte]
 
   // Returns the companion object of this message.
   def companion: GeneratedMessageCompanion[_]
@@ -77,7 +77,7 @@ def writeToFile[A <: GeneratedMessage](msg: A, fileName: String): Unit = {
 
 ## Summoning the companion
 
-In our next example, we will write a function that reads a file and parse it
+In our next example, we will write a function that reads a file and parses it
 into a message of type `A`. To build a new instance of a message, we need to
 call `parseFrom` on the companion. Using Scala's implicit search, it is easy
 to obtain the companion of any message type:

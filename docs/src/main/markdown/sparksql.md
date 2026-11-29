@@ -9,7 +9,7 @@ By default, Spark uses reflection to derive schemas and encoders from case
 classes. This doesn't work well when there are messages that contain types that
 Spark does not understand such as enums, `ByteString`s and `oneof`s. To get around this, sparksql-scalapb provides its own `Encoder`s for protocol buffers.
 
-However, it turns out there is another obstacle. Spark does not provide any mechanism to compose user-provided encoders with its own reflection-derived Encoders. Therefore, merely providing an `Encoder` for protocol buffers is insufficient to derive an encoder for regular case-classes that contain a protobuf as a field. To solve this problem, ScalaPB uses [frameless](https://github.com/typelevel/frameless) which relies on implicit search to derive encoders. This approach enables combining ScalaPB's encoders with frameless encoders that takes care for all non-protobuf types.
+However, it turns out there is another obstacle. Spark does not provide any mechanism to compose user-provided encoders with its own reflection-derived Encoders. Therefore, merely providing an `Encoder` for protocol buffers is insufficient to derive an encoder for regular case-classes that contain a protobuf as a field. To solve this problem, ScalaPB uses [frameless](https://github.com/typelevel/frameless) which relies on implicit search to derive encoders. This approach enables combining ScalaPB's encoders with frameless encoders that take care of all non-protobuf types.
 
 ## Setting up your project
 
@@ -83,7 +83,7 @@ the current version. In addition, it comes with incompatible versions of scala-c
 and shapeless.  Therefore, we need to shade these libraries. Add the following to your build.sbt:
 
 ```scala
-assemblyShadeRules in assembly := Seq(
+assembly / assemblyShadeRules := Seq(
   ShadeRule.rename("com.google.protobuf.**" -> "shadeproto.@1").inAll,
   ShadeRule.rename("scala.collection.compat.**" -> "shadecompat.@1").inAll,
   ShadeRule.rename("shapeless.**" -> "shadeshapeless.@1").inAll
@@ -106,7 +106,7 @@ val spark: SparkSession = SparkSession
   .getOrCreate()
 ```
 
-*IMPORTANT*: Ensure you do not import `spark.implicits._` to avoid ambiguity between ScalaPB provided encoders and Spark's default encoders. You may want to import `StringToColumn` to convert `$"col name"` into a `Column`. Add an import `scalapb.spark.Implicits` to add ScalaPB's encoders for protocol buffers into the implicit search scope:
+*IMPORTANT*: Ensure you do not import `spark.implicits._` to avoid ambiguity between ScalaPB provided encoders and Spark's default encoders. You may want to import `StringToColumn` to convert `$"col name"` into a `Column`. Add an import `scalapb.spark.Implicits._` to add ScalaPB's encoders for protocol buffers into the implicit search scope:
 
 ```scala mdoc
 import org.apache.spark.sql.{Dataset, DataFrame, functions => F}
@@ -217,7 +217,7 @@ binaryDF.withColumn("person", parsePersons($"value"))
 ## Primitive wrappers
 
 In ProtoSQL 0.9.x and 0.10.x, primitive wrappers are represented in Spark as structs
-witha single field named `value`. A better representation in Spark would be a
+with a single field named `value`. A better representation in Spark would be a
 nullable field of the primitive type. The better representation will be the
 default in 0.11.x. To enable this representation today, replace the usages of
 `scalapb.spark.ProtoSQL` with `scalapb.spark.ProtoSQL.withPrimitiveWrappers`.

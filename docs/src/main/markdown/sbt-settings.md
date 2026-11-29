@@ -4,46 +4,28 @@ title: "SBT Settings"
 
 ## Basic Installation
 
-To automatically generate Scala case classes for your messages add ScalaPB's sbt plugin to your project. Create a file named `project/plugins.sbt` containing the following line (or add the following lines if a file with this name already exists):
+Follow the [installation instructions](installation.md#installing-in-sbt-recommended)
+to add sbt-protoc and ScalaPB to your project. This page covers additional settings.
 
-```scala
-addSbtPlugin("com.thesamet" % "sbt-protoc" % "@sbt_protoc@")
-
-libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "@scalapb@"
-```
-
-Add the following line to your `build.sbt`:
-
-```scala
-Compile / PB.targets := Seq(
-  scalapb.gen() -> (Compile / sourceManaged).value / "scalapb"
-)
-```
-
-Running the `compile` command in sbt will generate Scala sources from
-your protos and compile them. If you just want to generate Scala sources for your protocol buffers without compiling them, run `protocGenerate`.
-
-Additionally, if you need [customizations](customizations.md) from
-scalapb/scalapb.proto or anything from `google/protobuf/*.proto`, add the
-following to your `build.sbt`:
-
-```scala
-libraryDependencies += "com.thesamet.scalapb" %% "scalapb-runtime" % scalapb.compiler.Version.scalapbVersion % "protobuf"
-```
+Running `compile` in sbt generates Scala sources and compiles them. To generate
+sources without compiling them, run `Compile / PB.generate`.
 
 ## Defaults
 
 The plugin assumes your `proto` files are under `src/main/protobuf`,
 however this is configurable using the `Compile / PB.protoSources` setting.
 
-By default, `sbt-protoc` invokes `protoc` 3.x that is shipped with `protoc-jar`.
-If you would like to run a different version of `protoc`:
+sbt-protoc downloads and caches the protoc executable. To select a version
+explicitly, add this to `build.sbt`:
 
 ```scala
-PB.protocVersion := "-v3.11.4"
+PB.protocVersion := "@protoc@"
 ```
 
-See all available options in [sbt-protoc documentation](https://github.com/thesamet/sbt-protoc)
+For Editions, choose a protoc version that supports your edition; see
+[the Editions guide](editions.md#choosing-an-edition-and-protoc-version).
+
+See all available options in [sbt-protoc documentation](https://github.com/thesamet/sbt-protoc).
 
 ## Caching in CI
 
@@ -105,26 +87,38 @@ Compile / PB.targets := Seq(
 
 ```scala
 scalapb.gen(
-  flatPackage: Boolean = false,
-  javaConversions: Boolean = false,
-  grpc: Boolean = true,
-  singleLineToProtoString: Boolean = false,
-  asciiFormatToString: Boolean = false,
-  lenses: Boolean = true,
-  retainSourceCodeInfo: Boolean = false
+  flatPackage = false,
+  javaConversions = false,
+  grpc = true,
+  singleLineToProtoString = false,
+  asciiFormatToString = false,
+  lenses = true,
+  scala3Sources = false
 )
 ```
 
 | Option | scalapbc | Description |
 | ------ | -------- | ----------- |
-| `flatPackage` | `flat_package` | Omits the protofile base name from the package name. Prefer [file- or package-scoped options](customizations.md#flat-packages-and-dependencies): this generator-wide setting also affects imported protos unless overridden by proto options. |
-| `javaConversions` | `java_conversions` | Generates in the companion object two functions, `toJavaProto` and `fromJavaProto` that convert between the Scala case class and the Java protobufs. For the generated code to compile, the Java protobuf code need to be also generated or available as a library dependency. |
-| `grpc` | `grpc` | Generates gRPC code for services. Default is `true` in `scalapb.gen`, and need to be explicitly specified in `scalapbc`. |
-|`singleLineToProtoString` | `single_line_to_proto_string` | By default, ScalaPB generates a `toProtoString()` method that renders the message as a multi-line format (using `TextFormat.printToUnicodeString`). If set, ScalaPB generates `toString()` methods that use the single line format. |
+| `flatPackage` | `flat_package` | Omits the protofile base name from the package name. Prefer [file- or package-scoped options](package-scoped-options.md#flat-packages-and-dependencies): this generator-wide setting also affects imported protos unless overridden by proto options. |
+| `javaConversions` | `java_conversions` | Generates in the companion object two functions, `toJavaProto` and `fromJavaProto` that convert between the Scala case class and the Java protobufs. For the generated code to compile, the Java protobuf code needs to be generated or available as a library dependency. |
+| `grpc` | `grpc` | Generates gRPC code for services. Default is `true` in `scalapb.gen`, and needs to be explicitly specified in `scalapbc`. |
+|`singleLineToProtoString` | `single_line_to_proto_string` | By default, ScalaPB generates a `toProtoString()` method that renders the message as a multi-line format (using `TextFormat.printToUnicodeString`). If set, `toProtoString` uses the single-line format. |
 |`asciiFormatToString` | `ascii_format_to_string` | Setting this to true, overrides `toString` to return a standard ASCII representation of the message by calling `toProtoString`. |
 |`lenses` | `no_lenses` | By default, ScalaPB generates lenses for each message for easy updating. If you are not using this feature and would like to reduce code size or compilation time, you can set this to `false` and lenses will not be generated. |
-| `retainSourceCodeInfo` | `retain_source_code_info` | Retain source code information (locations, comments) provided by protoc in the descriptors. Use the `location` accessor to get that information from a descriptor.|
+| `GeneratorOption.RetainSourceCodeInfo` | `retain_source_code_info` | Retain source code information (locations, comments) provided by protoc in the descriptors. Use the `location` accessor to get that information from a descriptor.|
 | `scala3Sources` | `scala3_sources` | If set, generates Scala 3-only syntax, including named `given` definitions and `?` wildcards, supporting `-source:future`. Not compatible with Scala 2, even with `-Xsource:3`. Enable only for Scala 3 when cross-building. |
+
+To retain source information, use the `GeneratorOption` overload. Include `Grpc`
+if you also want service stubs:
+
+```scala
+Compile / PB.targets := Seq(
+  scalapb.gen(
+    scalapb.GeneratorOption.Grpc,
+    scalapb.GeneratorOption.RetainSourceCodeInfo
+  ) -> (Compile / sourceManaged).value / "scalapb"
+)
+```
 
 ## Scala 3 wildcard syntax
 

@@ -55,6 +55,7 @@ Use `protoc-jar-maven-plugin` with the `protoc-gen-scala` plugin artifact to gen
 Scala code in your Maven build.
 Check out the [ScalaPB Maven example](https://github.com/thesamet/scalapb-maven-example).
 
-## Next:
+## Next
 
-Read about the [Generated Code](generated-code.md).
+Follow the [tutorial](getting-started.md), or read about the
+[generated code](generated-code.md).
