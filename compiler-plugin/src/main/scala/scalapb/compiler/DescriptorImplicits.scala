@@ -61,7 +61,7 @@ class DescriptorImplicits private[compiler] (
       message <- file.allMessages if message.isSealedOneofType
     } yield SealedOneof(
       message,
-      message.getRealOneofs.get(0).getFields.asScala.map(_.getMessageType).toVector
+      message.sealedOneofDescriptor.getFields.asScala.map(_.getMessageType).toVector
     )
     new SealedOneofsCache(sealedOneof)
   }
@@ -517,20 +517,42 @@ class DescriptorImplicits private[compiler] (
 
     def parent: Option[Descriptor] = Option(message.getContainingType)
 
-    def sealedOneofStyle: SealedOneofStyle = {
-      assert(isSealedOneofType)
-      if (message.getRealOneofs.asScala.exists(_.getName == "sealed_value"))
-        SealedOneofStyle.Default
-      else if (message.getRealOneofs.asScala.exists(_.getName == "sealed_value_optional"))
-        SealedOneofStyle.Optional
-      else throw new RuntimeException("Unexpected oneof style")
+    private def resolvedSealedOneofStyle: Option[SealedOneofStyle] = {
+      import Scalapb.MessageOptions.{SealedOneofStyle => Style}
+      messageOptions.getSealedOneofStyle match {
+        case Style.WITH_EMPTY => Some(SealedOneofStyle.Default)
+        case Style.OPTIONAL   => Some(SealedOneofStyle.Optional)
+        case _                =>
+          if (message.getRealOneofs.asScala.exists(_.getName == "sealed_value"))
+            Some(SealedOneofStyle.Default)
+          else if (message.getRealOneofs.asScala.exists(_.getName == "sealed_value_optional"))
+            Some(SealedOneofStyle.Optional)
+          else None
+      }
     }
 
-    // every message that passes this filter must be a sealed oneof. The check that it actually
-    // obeys the rules is done in ProtoValidation.
-    def isSealedOneofType: Boolean = {
-      message.getRealOneofs.asScala
-        .exists(o => o.getName == "sealed_value" || o.getName == "sealed_value_optional")
+    def sealedOneofStyle: SealedOneofStyle = {
+      assert(isSealedOneofType)
+      resolvedSealedOneofStyle.get
+    }
+
+    // Structural constraints are checked by ProtoValidation.
+    def isSealedOneofType: Boolean = resolvedSealedOneofStyle.isDefined
+
+    def sealedOneofDescriptor: OneofDescriptor = {
+      if (message.getRealOneofs.size() != 1)
+        throw new GeneratorException(
+          s"${message.getFullName}: sealed oneofs must have all their fields inside a single oneof (exactly one real oneof is required)"
+        )
+      val oneof = message.getRealOneofs.get(0)
+      // The cache can be requested while another message is being validated.
+      // Check types before its callers access getMessageType on the cases.
+      oneof.getFields.asScala.find(!_.isMessage).foreach { field =>
+        throw new GeneratorException(
+          s"${message.getFullName}.${field.getName}: sealed oneofs must have all their fields be message types"
+        )
+      }
+      oneof
     }
 
     def isSealedOneofCase: Boolean = sealedOneofsCache.getContainer(message).isDefined

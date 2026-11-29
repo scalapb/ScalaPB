@@ -1,0 +1,52 @@
+syntax = "proto3";
+package com.thesamet.proto.e2e.explicit_style;
+import "scalapb/scalapb.proto";
+
+message ExplicitExpr {
+  option (scalapb.message).sealed_oneof_style = WITH_EMPTY;
+  oneof kind {
+    ExplicitLit lit = 1;
+    ExplicitAdd add = 2;
+  }
+}
+message ExplicitLit { int32 value = 1; }
+message ExplicitAdd { ExplicitExpr left = 1; ExplicitExpr right = 2; }
+
+message OptionalExpr {
+  option (scalapb.message).sealed_oneof_style = OPTIONAL;
+  oneof payload {
+    OptionalLit lit = 1;
+    OptionalAdd add = 2;
+  }
+}
+message OptionalLit { int32 value = 1; }
+message OptionalAdd { OptionalExpr left = 1; OptionalExpr right = 2; }
+
+message Expressions {
+  ExplicitExpr expr = 1;
+  OptionalExpr optional_expr = 2;
+  repeated ExplicitExpr exprs = 3;
+  repeated OptionalExpr optional_exprs = 4;
+  map<string, ExplicitExpr> expr_map = 5;
+  map<string, OptionalExpr> optional_expr_map = 6;
+}
+
+// Explicit styles override even the opposite legacy naming convention.
+message EmptyOverride {
+  option (scalapb.message).sealed_oneof_style = WITH_EMPTY;
+  oneof sealed_value_optional { EmptyCase value = 1; }
+}
+message EmptyCase {}
+message OptionalOverride {
+  option (scalapb.message).sealed_oneof_style = OPTIONAL;
+  oneof sealed_value { OptionalCase value = 1; }
+}
+message OptionalCase {}
+
+message Nested {
+  message Choice {
+    option (scalapb.message).sealed_oneof_style = WITH_EMPTY;
+    oneof result { Case value = 1; }
+  }
+  message Case { string value = 1; }
+}
