@@ -76,12 +76,12 @@ in the groups, enums, UTF-8, JSON/text, and other parser work must remove their
 now-passing entries. Framing and recursion-limit changes belong to their own
 workstreams; this PR does not change their policies.
 
-The remaining binary/JSON limitations are oversized tags (six cases) and
-mixed-wire unknown-field ordering (two cases). The tag cases reach the project's
-Java `CodedInputStream.readTag`; ordering is lost when fields of different wire
-types share a field number. Text format ignores reserved names, including nested
-message and list values. Expanded Any type-URL prefixes accept the specified
-punctuation and valid percent escapes.
+The remaining binary/JSON limitation is oversized tags (six legacy cases plus
+six Editions cases), which reach the project's Java `CodedInputStream.readTag`.
+Unknown values sharing a field number retain their occurrence order across wire
+types, including mixed packed/unpacked values. Text format ignores reserved names,
+including nested message and list values. Expanded Any type-URL prefixes accept
+the specified punctuation and valid percent escapes.
 
 ## Java parity
 
@@ -168,6 +168,31 @@ compiler compatibility diagnostics. Comparing with the conformance base's
 compiled classes produces exactly the same diagnostics; this Editions series
 adds none to that baseline. The JSON matrix's own MiMa checks pass.
 Documentation passes mdoc and the production Docusaurus build.
+
+## Unknown-field occurrence order
+
+All four mixed-wire ordering cases (two legacy and two Editions) pass. With this
+fix alone, binary/JSON reports 5633 successes, 12 expected failures, four unstable
+skips and no unexpected failures; text results are unchanged.
+
+`UnknownFieldSet.Field` retains its constructors, extractors, Product arity,
+separate per-wire-type sequences, equality and hash code. Private metadata records
+serialization order only for mixed-wire fields; homogeneous fields need no
+per-occurrence order vector. The metadata
+is initialized on a new value before it leaves a builder or copy operation and
+never changed afterward. Existing generated code benefits without regeneration.
+
+Copies share the original ordering metadata in constant time without inspecting
+or scanning the sequences. On serialization, current values fill the original
+per-type slots, missing slots are skipped, and extra values follow grouped by
+wire type. Successive edits continue to use those original slots. Serialization
+is linear in the retained original slots plus current values, and builder
+insertion is amortized constant time per occurrence. Builder merges append in encounter order;
+builder snapshots remain independent. Values constructed directly from separate
+sequences are grouped by wire type because their original interleaving is unknown.
+Equality intentionally continues to compare the public sequences, not serialization
+order; reconstructing a Field through its extractor also has only those sequences.
+Ordering across different field numbers is not promised.
 
 ## Scalar text extensions
 

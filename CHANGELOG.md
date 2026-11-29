@@ -1,6 +1,10 @@
 # Change Log
 ## [1.0.0] (Not yet released)
 
+- Preserve occurrence order across wire types for unknown values sharing a field
+  number, including through builder merges and copies, without changing the public
+  `UnknownFieldSet.Field` case-class shape or equality contract.
+
 - Support scalar extensions in text parsing and printing, including packed values
   and enum openness. Register external declarations with `textformat.TypeRegistry.addFile`;
   existing generated extension accessors are unchanged.
