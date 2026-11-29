@@ -17,6 +17,8 @@ Maintenance branches mirror the corresponding entries from this file.
   including Java conversions, and mark their generated lenses as deprecated (#1589).
   Regenerate sources to enable this fix.
 
+- Parse closed-enum maps with built-in key/value types in one pass, retaining rejected payloads without constructing accepted entry messages. Custom mappings retain their per-occurrence validation. Regenerate sources to enable this optimization.
+
 - Avoid descriptor object and output filename collisions with renamed messages,
   including a message named `Option` in `option.proto` (#1462).
 

@@ -11,3 +11,12 @@ object KnownClosedEnum {
       KnownClosedEnum(value)
   }(_.value)
 }
+
+case class NonNegativeClosedEnum(value: ClosedEnums.Value)
+object NonNegativeClosedEnum {
+  implicit val mapper: TypeMapper[ClosedEnums.Value, NonNegativeClosedEnum] = TypeMapper {
+    (value: ClosedEnums.Value) =>
+      require(value.value >= 0, "Negative enum values are not allowed")
+      NonNegativeClosedEnum(value)
+  }(_.value)
+}
