@@ -1,4 +1,4 @@
-const {themes: prismThemes} = require('prism-react-renderer');
+const prismThemes = require('./prismThemes');
 
 module.exports = {
   title: 'ScalaPB',
@@ -15,6 +15,8 @@ module.exports = {
   organizationName: 'scalapb', // Usually your GitHub org/user name.
   projectName: 'scalapb.github.io',
   themeConfig: {
+    colorMode: {respectPrefersColorScheme: true},
+    docs: {sidebar: {hideable: true}},
     image: 'https://scalapb.github.io/img/scalapb-social-light.png',
     navbar: {
       logo: {
@@ -26,6 +28,11 @@ module.exports = {
           to: 'docs/',
           activeBasePath: 'docs',
           label: 'Docs',
+          position: 'left',
+        },
+        {
+          href: 'https://scalapb.github.io/api/scalapb',
+          label: 'API',
           position: 'left',
         },
         {
@@ -82,8 +89,8 @@ module.exports = {
     },
     prism: {
       additionalLanguages: ['java', 'scala', 'protobuf'],
-      theme: prismThemes.nightOwlLight,
-      darkTheme: prismThemes.dracula,
+      theme: prismThemes.light,
+      darkTheme: prismThemes.dark,
     },
   },
   presets: [
