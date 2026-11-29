@@ -1,6 +1,10 @@
 # Change Log
 ## [1.0.0] (Not yet released)
 
+- Add enum `companion_annotations` and file-level `object_annotations`, including
+  package-scoped use, to allow hiding all generated message, enum, and file
+  descriptor declarations from third-party protos (#1778).
+
 - Preserve occurrence order across wire types for unknown values sharing a field
   number, including through builder merges and copies, without changing the public
   `UnknownFieldSet.Field` case-class shape or equality contract.

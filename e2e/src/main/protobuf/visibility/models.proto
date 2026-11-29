@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+// Deliberately no ScalaPB imports or options: package options customize these
+// declarations just as they would third-party protos in a descendant package.
+package scalapb.e2e.visibility.child;
+
+enum Kind {
+  UNKNOWN = 0;
+  KNOWN = 1;
+}
+
+message Model {
+  enum Nested {
+    UNKNOWN = 0;
+    KNOWN = 1;
+  }
+  Kind kind = 1;
+  Nested nested = 2;
+  oneof choice {
+    string text = 3;
+    int32 number = 4;
+  }
+}
