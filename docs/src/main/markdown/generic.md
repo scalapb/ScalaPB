@@ -100,3 +100,55 @@ appropriate message companion to pass as `cmp` via implicit search:
 ```scala
 readFromFile[Person]("/tmp/person.pb")
 ```
+
+## Editions and resolved descriptor features
+
+When writing generic code, use Scala descriptor accessors to inspect a field's
+effective behavior across proto2, proto3 and supported Editions. For an
+introduction to Editions, supported versions and schema examples, see
+[Protobuf Editions](editions.md).
+
+For example, this function finds the fields that distinguish an unset value from
+an explicitly set default value:
+
+```scala mdoc
+import scalapb.descriptors.{Descriptor, FieldDescriptor}
+
+def fieldsWithPresence(descriptor: Descriptor): Seq[FieldDescriptor] =
+  descriptor.fields.filter(_.hasPresence)
+```
+
+Pass a generated companion's `scalaDescriptor`, such as
+`fieldsWithPresence(Person.scalaDescriptor)`. Repeated fields have no presence;
+singular message and oneof fields always have presence, even under an inherited
+`IMPLICIT` scalar policy. Use `hasPresence` for this distinction: `isOptional`
+only means the field is neither required nor repeated.
+
+| Accessor | What it tells you |
+| --- | --- |
+| `FieldDescriptor.hasPresence` | Whether a field distinguishes an unset value from its default. |
+| `FieldDescriptor.isRequired` | Whether a field is required, including `LEGACY_REQUIRED` fields. |
+| `FieldDescriptor.isPackable` | Whether a field is repeated and its type permits packed encoding. |
+| `FieldDescriptor.isPacked` | Whether a packable field uses packed encoding. |
+| `FieldDescriptor.needsUtf8Check` | Whether a string field's core schema settings require UTF-8 validation. |
+| `FieldDescriptor.messageEncoding` | The message encoding, accounting for maps and their entries always being length-prefixed. |
+| `EnumDescriptor.isClosed` | Whether an enum is closed. |
+
+Scala file, message, enum and field descriptors also expose `resolvedFeatures`.
+This combines syntax or edition defaults with inherited settings and local
+overrides. For proto2 and proto3, it also accounts for `required`, `packed`,
+groups and proto3 `optional`. The original declarations remain available through
+`asProto`, `getOptions` and `protoType`.
+
+There are a few limits to what Scala descriptors report:
+
+- `needsUtf8Check` describes the core schema policy. It does not include
+  Java-specific overrides or Java's stricter map-string handling. See
+  [Editions UTF-8 validation](editions.md#utf-8-validation) for parser behavior.
+- Language-specific feature extensions are preserved in `resolvedFeatures` but
+  are not interpreted by these Scala descriptor accessors.
+- Source-retained feature overrides stripped by protoc cannot be recovered.
+  See [naming and visibility](editions.md#naming-visibility-and-java-interoperability).
+- These APIs describe existing message fields; they do not add reflection
+  support for extension fields. Unsupported editions cause
+  `DescriptorValidationException`.

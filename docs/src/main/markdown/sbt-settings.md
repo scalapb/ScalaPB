@@ -45,6 +45,41 @@ PB.protocVersion := "-v3.11.4"
 
 See all available options in [sbt-protoc documentation](https://github.com/thesamet/sbt-protoc)
 
+## Caching in CI
+
+By default, sbt-protoc uses file timestamps to detect changed inputs. In CI
+pipelines that transfer build artifacts between jobs, a fresh checkout or archive
+extraction can change timestamps without changing file contents, causing protoc
+to run again unnecessarily.
+
+With **sbt-protoc 1.1.0-RC3** (a release candidate), you can opt into content-hash
+caching. Set the plugin version in `project/plugins.sbt`:
+
+```scala
+addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0-RC3")
+```
+
+Then add this to `build.sbt`:
+
+```scala
+Compile / PB.cacheStyle := PB.CacheStyle.ContentHash
+```
+
+This hashes proto and include-file contents, so timestamp-only changes do not
+invalidate generation. The default remains `PB.CacheStyle.LastModified`.
+Changes to generator options or missing generated files still cause regeneration.
+
+Preserve sbt-protoc's caches and generated outputs between jobs, restoring them
+at the same paths. This setting does not make caches portable across different
+workspace paths, and sandboxed generator classpaths are still tracked by timestamp.
+
+The `Compile` setting also controls extraction of shared protobuf dependencies.
+Setting `Test / PB.cacheStyle` affects generation in `Test`, but does not change
+the shared dependency extraction strategy.
+
+See [sbt-protoc's additional options](https://github.com/thesamet/sbt-protoc#additional-options)
+for the setting reference.
+
 ## Java Conversions
 
 To enable Java conversions add the following to your build.sbt:
@@ -89,4 +124,32 @@ scalapb.gen(
 |`asciiFormatToString` | `ascii_format_to_string` | Setting this to true, overrides `toString` to return a standard ASCII representation of the message by calling `toProtoString`. |
 |`lenses` | `no_lenses` | By default, ScalaPB generates lenses for each message for easy updating. If you are not using this feature and would like to reduce code size or compilation time, you can set this to `false` and lenses will not be generated. |
 | `retainSourceCodeInfo` | `retain_source_code_info` | Retain source code information (locations, comments) provided by protoc in the descriptors. Use the `location` accessor to get that information from a descriptor.|
-| `scala3Sources` | `scala3_sources` | If set, generates sources that are error-free under `-source future` with Scala 3, or `Xsource:3` with Scala 2.13. |
+| `scala3Sources` | `scala3_sources` | If set, generates Scala 3-only syntax, including named `given` definitions and `?` wildcards, supporting `-source:future`. Not compatible with Scala 2, even with `-Xsource:3`. Enable only for Scala 3 when cross-building. |
+
+## Scala 3 wildcard syntax
+
+**Changed in ScalaPB 1.x:** `scala3Sources = true` now generates Scala 3-only
+sources using named `given` definitions, given-based lens conversions, and modern
+control-flow syntax compatible with `-source:future`. Scala 3.3 remains supported.
+In ScalaPB 0.11.x, this
+option also supported Scala 2 with `-Xsource:3`; that compatibility no longer
+applies in 1.x. Scala 2 builds should leave `scala3Sources` set to `false`.
+
+After upgrading, regenerate your sources. If you import generated contextual
+instances through a wildcard import, you may need a `.given` import or an
+explicit named import instead.
+
+Select the generated syntax based on the project's Scala version:
+
+```scala
+Compile / PB.targets := Seq(
+  scalapb.gen(
+    scala3Sources = scalaBinaryVersion.value == "3"
+  ) -> (Compile / sourceManaged).value / "scalapb"
+)
+```
+
+For a Scala 3-only project, you can also set `scala3Sources = true` directly.
+This emits `?` wildcards, which are required with underscore kind-projector mode.
+For the `']' expected, but '<:' found` error and instructions on regenerating old
+sources, see the [FAQ](faq.md#why-does-scala-3-report--expected-but--found-in-generated-code).

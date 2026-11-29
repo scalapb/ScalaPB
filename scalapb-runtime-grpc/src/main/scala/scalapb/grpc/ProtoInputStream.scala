@@ -14,7 +14,7 @@ class ProtoInputStream[T <: GeneratedMessage](msg: T) extends InputStream with D
 
   private var state: State = Message(msg)
 
-  sealed private trait State {
+  private sealed trait State {
     def message: T = throw new IllegalStateException("message not available")
     def available: Int
     def read(): Int
@@ -26,17 +26,16 @@ class ProtoInputStream[T <: GeneratedMessage](msg: T) extends InputStream with D
     override def available: Int                                = 0
     override def read(): Int                                   = -1
     override def read(b: Array[Byte], off: Int, len: Int): Int = -1
-    override def drainTo(target: OutputStream): Int            = -1
+    override def drainTo(target: OutputStream): Int            = 0
   }
 
   private case class Message(value: T) extends State {
-    override def available: Int = value.serializedSize
-    override def message: T     = value
-    override def read(): Int    = toStream.read()
-
+    override def available: Int                                = value.serializedSize
+    override def message: T                                    = value
+    override def read(): Int                                   = toStream.read()
     override def read(b: Array[Byte], off: Int, len: Int): Int = {
       value.serializedSize match {
-        case 0 => toDrained.read(b, off, len)
+        case 0                   => toDrained.read(b, off, len)
         case size if size <= len =>
           val stream = CodedOutputStream.newInstance(b, off, size)
           message.writeTo(stream)
@@ -49,12 +48,14 @@ class ProtoInputStream[T <: GeneratedMessage](msg: T) extends InputStream with D
     }
 
     override def drainTo(target: OutputStream): Int = {
+      val size = value.serializedSize
       value.writeTo(target)
-      available
+      toDrained
+      size
     }
 
     private def toStream: State = {
-      state = Stream(new ByteArrayInputStream(value.toByteArray))
+      state = Stream(value.toByteArray)
       state
     }
     private def toDrained: State = {
@@ -63,11 +64,17 @@ class ProtoInputStream[T <: GeneratedMessage](msg: T) extends InputStream with D
     }
   }
 
-  private case class Stream(value: InputStream) extends State {
+  private case class Stream(bytes: Array[Byte]) extends State {
+    private val value                                          = new ByteArrayInputStream(bytes)
     override def available: Int                                = value.available()
     override def read(): Int                                   = value.read()
     override def read(b: Array[Byte], off: Int, len: Int): Int = value.read(b, off, len)
-    override def drainTo(target: OutputStream): Int            = value.transferTo(target).toInt
+    override def drainTo(target: OutputStream): Int            = {
+      val size = value.available()
+      target.write(bytes, bytes.length - size, size)
+      state = Drained
+      size
+    }
   }
 
   override def read(): Int                                   = state.read()

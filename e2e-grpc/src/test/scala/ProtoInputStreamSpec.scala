@@ -4,6 +4,7 @@ import org.scalatest.matchers.must.Matchers
 import scalapb.grpc.ProtoInputStream
 import com.thesamet.proto.e2e.service.Res1
 
+import java.io.{ByteArrayOutputStream, IOException, OutputStream}
 import scala.util.Random
 
 class ProtoInputStreamSpec extends AnyFunSpec with Matchers {
@@ -22,6 +23,92 @@ class ProtoInputStreamSpec extends AnyFunSpec with Matchers {
 
     def partiallyDrainStream() = {
       stream.read(newBuffer, 0, message.serializedSize - 1)
+    }
+  }
+
+  describe("#drainTo()") {
+    def assertDrained(stream: ProtoInputStream[?]): org.scalatest.Assertion = {
+      stream.available() must be(0)
+      stream.read() must be(-1)
+      stream.read(new Array[Byte](1), 0, 1) must be(-1)
+      an[IllegalStateException] should be thrownBy stream.message
+      val target = new ByteArrayOutputStream
+      stream.drainTo(target) must be(0)
+      target.size() must be(0)
+    }
+
+    it("writes the full message once and exhausts the stream") {
+      new Setup {
+        val target = new ByteArrayOutputStream
+        stream.drainTo(target) must be(message.serializedSize)
+        target.toByteArray must be(message.toByteArray)
+        assertDrained(stream)
+      }
+    }
+
+    it("drains an empty message") {
+      val stream = new ProtoInputStream(SealedResponseMessage.defaultInstance)
+      val target = new ByteArrayOutputStream
+      stream.drainTo(target) must be(0)
+      target.size() must be(0)
+      assertDrained(stream)
+    }
+
+    for (readCount <- 1 to 4) {
+      it(s"writes only the remaining bytes after $readCount single-byte reads") {
+        new Setup {
+          val bytes = message.toByteArray
+          for (index <- 0 until readCount) {
+            stream.read() must be(bytes(index) & 0xff)
+          }
+          val target = new ByteArrayOutputStream
+          stream.drainTo(target) must be(bytes.length - readCount)
+          target.toByteArray must be(bytes.drop(readCount))
+          assertDrained(stream)
+        }
+      }
+    }
+
+    it("writes only the remaining bytes after a partial buffered read") {
+      new Setup {
+        partiallyDrainStream()
+        val target = new ByteArrayOutputStream
+        stream.drainTo(target) must be(1)
+        target.toByteArray must be(message.toByteArray.takeRight(1))
+        assertDrained(stream)
+      }
+    }
+
+    it("writes nothing after a full buffered read") {
+      new Setup {
+        fullyDrainStream()
+        val target = new ByteArrayOutputStream
+        stream.drainTo(target) must be(0)
+        target.size() must be(0)
+        assertDrained(stream)
+      }
+    }
+
+    for (partiallyRead <- Seq(false, true)) {
+      it(
+        s"propagates output failures without marking the stream drained (partiallyRead=$partiallyRead)"
+      ) {
+        new Setup {
+          if (partiallyRead) partiallyDrainStream()
+          val remaining = stream.available()
+          val failure   = new IOException("output failed")
+          val target    = new OutputStream {
+            override def write(value: Int): Unit = throw failure
+          }
+          val thrown = intercept[IOException](stream.drainTo(target))
+          thrown must be theSameInstanceAs (failure)
+          stream.available() must be(remaining)
+          val retry = new ByteArrayOutputStream
+          stream.drainTo(retry) must be(remaining)
+          retry.toByteArray must be(message.toByteArray.takeRight(remaining))
+          assertDrained(stream)
+        }
+      }
     }
   }
 
@@ -70,10 +157,10 @@ class ProtoInputStreamSpec extends AnyFunSpec with Matchers {
     it("fully readable in chunks") {
       new Setup {
         var offset = 0
-        var count = 0
-        var buf = newBuffer
+        var count  = 0
+        var buf    = newBuffer
         val res    = Array.newBuilder[Byte]
-        while({
+        while ({
           res ++= buf.slice(offset, offset + count)
           buf = newBuffer
           offset += count

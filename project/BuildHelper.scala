@@ -1,15 +1,13 @@
-import sbt._
+import sbt.*
 import sbt.internal.inc.ScalaInstance
-import Keys._
+import Keys.*
 import Dependencies.versions
 import sbtprotoc.ProtocPlugin.autoImport.PB
-import sbtassembly.AssemblyPlugin.autoImport._
+import sbtassembly.AssemblyPlugin.autoImport.*
 
 object BuildHelper {
   val commonScalacOptions = Seq(
     "-deprecation",
-    "-release",
-    "8",
     "-feature"
   )
 
@@ -57,19 +55,30 @@ object BuildHelper {
   def isScala3 = Def.setting[Boolean] { scalaVersion.value.startsWith("3.") }
 
   def commonSettings = Seq(
-    scalacOptions ++= commonScalacOptions ++ (if (isScala3.value) scalac3Options
+    scalacOptions ++= commonScalacOptions ++ (if isScala3.value then scalac3Options
                                               else scalac2Options),
     libraryDependencies += Dependencies.scalaCollectionCompat.value,
-    Compile / unmanagedSourceDirectories += (Compile / scalaSource).value.getParentFile / (if (
-                                                                                             isScala3.value
-                                                                                           )
+    scalacOptions ++= {
+      if scalaVersion.value.startsWith("3.3.") && !virtualAxes.?.value.toSeq.flatten
+          .contains(VirtualAxis.native)
+      then {
+        Seq(
+          "-Yfuture-lazy-vals",
+          "-release:11"
+        )
+      } else {
+        Seq(
+          "-release:8"
+        )
+      }
+    },
+    Compile / unmanagedSourceDirectories += (Compile / scalaSource).value.getParentFile / (if isScala3.value
+                                                                                           then
                                                                                              "scala-3"
                                                                                            else
                                                                                              "scala-2"),
-    Test / unmanagedSourceDirectories += (Test / scalaSource).value.getParentFile / (if (
-                                                                                       isScala3.value
-                                                                                     )
-                                                                                       "scala-3"
+    Test / unmanagedSourceDirectories += (Test / scalaSource).value.getParentFile / (if isScala3.value
+                                                                                     then "scala-3"
                                                                                      else
                                                                                        "scala-2"),
     assembly / assemblyMergeStrategy := {
@@ -92,6 +101,7 @@ object BuildHelper {
            |  val scalapbVersion = "${version.value}"
            |  val protobufVersion = "${versions.protobuf}"
            |  val grpcJavaVersion = "${versions.grpc}"
+           |  val scalaBinaryVersion = "${scalaBinaryVersion.value}"
            |}""".stripMargin
       )
       Seq(file)
@@ -114,9 +124,9 @@ object BuildHelper {
     val a = (LocalRootProject / baseDirectory).value.toURI.toString
     val g = "https://raw.githubusercontent.com/scalapb/ScalaPB/" + sys.process
       .Process("git rev-parse HEAD")
-      .lineStream_!
+      .lazyLines_!
       .head
-    val flag = if (isScala3.value) "-scalajs-mapSourceURI" else "-P:scalajs:mapSourceURI"
+    val flag = if isScala3.value then "-scalajs-mapSourceURI" else "-P:scalajs:mapSourceURI"
     s"$flag:$a->$g/"
   }
 }
