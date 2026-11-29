@@ -5,7 +5,7 @@ layout: docs
 
 ## Introduction
 
-Field transformations were introduced in ScalaPB 0.10.10 and allow you to automatically apply ScalaPB field-level options when a given field match certain conditions. In the future, we expect to have transformations for additional protobuf entities.
+Field transformations were introduced in ScalaPB 0.10.10 and allow you to automatically apply ScalaPB field-level options when a given field matches certain conditions. In the future, we expect to have transformations for additional protobuf entities.
 
 This document assumes that you are already familiar with:
 * [Protocol Buffer custom options](https://developers.google.com/protocol-buffers/docs/proto#customoptions).
@@ -14,7 +14,7 @@ This document assumes that you are already familiar with:
 
 ## Example use-case
 
-Assume that your project uses a custom option called `sensitive`, and whenever this option is set to `true` on a `string` field, you would ScalaPB to use a custom type, `SensitiveString` instead of a standard `String`.
+Assume that your project uses a custom option called `sensitive`, and whenever this option is set to `true` on a `string` field, you would like ScalaPB to use a custom type, `SensitiveString` instead of a standard `String`.
 
 The custom option definition could look like this:
 
@@ -62,7 +62,7 @@ message User {
 }
 ```
 
-but it would be nice if there was a way to automatically apply `(scalapb.field).type` automatically whenever `sensitive` was set to true on a `string` field. This is the problem field transformations are set to solve:
+but it would be nice if there was a way to automatically apply `(scalapb.field).type` whenever `sensitive` was set to true on a `string` field. This is the problem field transformations are set to solve:
 
 ```protobuf
 // Usage.proto:
@@ -82,14 +82,15 @@ option (scalapb.options) = {
       }
       set : {[scalapb.field] {type : 'mypkg.SensitiveString'}}
     }
-}
+  ]
+};
 
 message User {
   string secret = 1 [(mypkg.opts).sensitive = true];
 }
 ```
 
-The transformation above matches when the custom option `senstive` is true, and the field type
+The transformation above matches when the custom option `sensitive` is true, and the field type
 is `string`. When it matches, it sets the ScalaPB option `type`.
 
 ## Syntax
@@ -114,7 +115,7 @@ ScalaPB has a file-level option `field_transformations` which is a `repeated Fie
 of the field transformations is the same proto-file, and can be passed down to the entire package as a package-scoped
 option (when `scope: PACKAGE` option is set).
 
-A field transformation matches on the `when` condition which a [FieldDescriptorProto](https://github.com/protocolbuffers/protobuf/blob/48234f5f012582843bb476ee3afef36cda94cb66/src/google/protobuf/descriptor.proto#L138-L239). This allows it to match on the field's type, or label (`LABEL_REPEATED`, `LABEL_OPTIONAL`, `LABEL_REQUIRED`), as well as on custom options like in the previous example. There are few matching modes that are described below and can be selected using `match_type`. The `set` field tells ScalaPB what options to apply to the field if the rule conditions match. Currently, only `[scalapb.field]` options  may appear in the `set` field.
+A field transformation matches on the `when` condition which is a [FieldDescriptorProto](https://github.com/protocolbuffers/protobuf/blob/48234f5f012582843bb476ee3afef36cda94cb66/src/google/protobuf/descriptor.proto#L138-L239). This allows it to match on the field's type, or label (`LABEL_REPEATED`, `LABEL_OPTIONAL`, `LABEL_REQUIRED`), as well as on custom options like in the previous example. There are few matching modes that are described below and can be selected using `match_type`. The `set` field tells ScalaPB what options to apply to the field if the rule conditions match. Currently, only `[scalapb.field]` options  may appear in the `set` field.
 
 There are three matching modes available:
 * `CONTAINS` is the default matching mode. In this mode, ScalaPB checks that all the options in the `when` pattern are defined on the field descriptor and having the same value (even if the field is repeated). Additional fields may be defined on the field besides the ones on the `when` pattern.
@@ -132,7 +133,7 @@ One application for this is in conjunction with [refined types](https://github.c
 ## Example: customizing third-party types
 
 When you want to customize your own messages, ScalaPB lets you add [custom
-options](customizations.md#message-level-custom-type-and-boxing) within the message is defined. You may also want to apply customizations to types defined in third-party protos which you can not change. To accomplish that, we can use field transformations. In the following example, we match on `google.protobuf.Timestamp` and map it to a custom type. In `src/main/protobuf/myexample/options.proto`:
+options](custom-types.md#message-level-custom-type-and-boxing) where the message is defined. You may also want to apply customizations to types defined in third-party protos which you can not change. To accomplish that, we can use field transformations. In the following example, we match on `google.protobuf.Timestamp` and map it to a custom type. In `src/main/protobuf/myexample/options.proto`:
 
 ```protobuf
 syntax = "proto2";
@@ -159,4 +160,4 @@ option (scalapb.options) = {
 Note the `.` (dot) prefix in the `type_name` field above. It is needed as [explained here](https://github.com/protocolbuffers/protobuf/blob/68cb69ea68822d96eee6d6104463edf85e70d689/src/google/protobuf/descriptor.proto#L187-L192). In this example we assume the user's package is not named `google` or `google.protobuf` since then `type_name` could be relative and would not match.
 :::
 
-Now, we need to make sure there is an implicit typemapper converting between `google.protobuf.timestamp.Timestamp` and `com.myexample.MyType`. The typemapper can be defined in the companion object of `MyType` as exampled in [custom types](customizations.md#custom-types).
+Now, we need to make sure there is an implicit typemapper converting between `com.google.protobuf.timestamp.Timestamp` and `com.myexample.MyType`. The typemapper can be defined in the companion object of `MyType` as shown in [custom types](custom-types.md#custom-types).

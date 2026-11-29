@@ -1,35 +1,29 @@
 ---
-sidebar_label: "Dotty"
-title: "Using with Dotty"
+sidebar_label: "Scala 3"
+title: "Using ScalaPB with Scala 3"
 ---
 
 ## Installing in SBT
 
-ScalaPB 0.11.x fully supports Dotty. There is no need to use `withDottyCompat`
-to get the runtime dependencies correctly added.
+Follow the [installation instructions](installation.md). The setup there selects
+Scala 3 syntax when your project uses Scala 3, including when cross-building
+with Scala 2.
 
-To use ScalaPB with dotty, ensure you use a recent sbt-protoc.
-
-In `project/plugins.sbt`:
-
-```scala
-addSbtPlugin("com.thesamet" % "sbt-protoc" % "@sbt_protoc@")
-
-libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "@scalapb_latest@"
-```
-
-In build.sbt:
+In `build.sbt`, select your Scala version:
 
 ```scala
 scalaVersion := "@scala3@"
-
-Compile / PB.targets := Seq(
-  scalapb.gen(scala3Sources = true) -> (Compile / sourceManaged).value / "scalapb"
-)
 ```
+
+For a Scala 3-only project, you can set `scala3Sources = true` directly in
+`scalapb.gen`. See [Scala 3 generator settings](sbt-settings.md#scala-3-wildcard-syntax)
+for details and the differences between ScalaPB 0.11.x and 1.x.
 
 ## Generated code
 
-The generated code is designed to compile cleanly on all support versions of
-the Scala compiler with the default compiler settings. It is known that currently
-the generator will provide an error if `-language:strictEquality` is set.
+The generated code is designed to compile on supported Scala versions with the
+default compiler settings. Additional settings may require generator options;
+see the [Scala 3 troubleshooting guide](faq.md#why-does-scala-3-report--expected-but--found-in-generated-code).
+
+When upgrading to ScalaPB 1.x, regenerate your sources and review the
+[upgrade guide](upgrading.md).

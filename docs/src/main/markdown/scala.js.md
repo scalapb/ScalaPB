@@ -4,7 +4,7 @@ sidebar_label: "Scala.js"
 ---
 
 [Scala.js](http://scala-js.org) compiles Scala source code to equivalent
-Javascript code.  It is possible to use ScalaPB generated case classes and
+JavaScript code.  It is possible to use ScalaPB generated case classes and
 lenses in Scala.js, and even serialize and parse byte arrays.
 
 Limitations:
@@ -31,4 +31,3 @@ Example project: [https://github.com/thesamet/scalapbjs-test](https://github.com
 Example with multi-project build: [https://github.com/thesamet/sbt-protoc/tree/master/examples/scalajs-multiproject](https://github.com/thesamet/sbt-protoc/tree/master/examples/scalajs-multiproject)
 
 Live demo: [http://thesamet.github.io/scalapbjs-test/](http://thesamet.github.io/scalapbjs-test/)
-
