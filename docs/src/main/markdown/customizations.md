@@ -197,8 +197,8 @@ The following rules are applied when validating package-scoped options:
 ### Flat packages and dependencies
 
 The generator option `scalapb.gen(flatPackage = true)` (or `flat_package` on the
-command line) remains supported. It sets the default package layout for both
-the protos being generated and their imports. File- and package-scoped
+command line) sets the default package layout for both the protos being
+generated and their imports. File- and package-scoped
 `flat_package` settings take precedence. The global option does not change the
 layout of the bundled `google.protobuf` and `scalapb` proto packages.
 
@@ -217,12 +217,6 @@ example above enables flat packaging only for `com.mypackage` and its subpackage
 this scope follows the proto `package`, not `java_package` or ScalaPB's
 `package_name`. Use the publishing instructions below to make those options
 available to downstream builds.
-
-If you switch an existing project from the global option to package-scoped
-options, cover each package that needs flat packaging before removing the global
-option. Check imported types against their dependency's layout, and ensure the
-options protos are included in downstream generation. Projects whose global
-configuration already matches their dependencies do not need to migrate.
 
 ### Publishing package-scoped options
 
