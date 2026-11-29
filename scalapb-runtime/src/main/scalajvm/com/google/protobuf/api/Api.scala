@@ -254,6 +254,7 @@ object Api extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.
     javaPbOut.addAllMixins(_root_.scalapb.internal.compat.toIterable(scalaPbSource.mixins.iterator.map(_root_.com.google.protobuf.api.Mixin.toJavaProto(_))).asJava)
     javaPbOut.setSyntaxValue(scalaPbSource.syntax.value)
     javaPbOut.setEdition(scalaPbSource.edition)
+    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Api): _root_.com.google.protobuf.api.Api = _root_.com.google.protobuf.api.Api(
@@ -264,7 +265,8 @@ object Api extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.
     sourceContext = if (javaPbSource.hasSourceContext) Some(_root_.com.google.protobuf.source_context.SourceContext.fromJavaProto(javaPbSource.getSourceContext)) else _root_.scala.None,
     mixins = javaPbSource.getMixinsList.asScala.iterator.map(_root_.com.google.protobuf.api.Mixin.fromJavaProto(_)).toSeq,
     syntax = _root_.com.google.protobuf.`type`.Syntax.fromValue(javaPbSource.getSyntaxValue.intValue),
-    edition = javaPbSource.getEdition
+    edition = javaPbSource.getEdition,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.api.Api = {
     var __name: _root_.scala.Predef.String = ""

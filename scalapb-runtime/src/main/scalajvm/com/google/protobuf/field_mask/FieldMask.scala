@@ -264,10 +264,12 @@ object FieldMask extends scalapb.GeneratedMessageCompanion[_root_.com.google.pro
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.field_mask.FieldMask): com.google.protobuf.FieldMask = {
     val javaPbOut = com.google.protobuf.FieldMask.newBuilder
     javaPbOut.addAllPaths(scalaPbSource.paths.asJava)
+    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.FieldMask): _root_.com.google.protobuf.field_mask.FieldMask = _root_.com.google.protobuf.field_mask.FieldMask(
-    paths = javaPbSource.getPathsList.asScala.iterator.map(_root_.scala.Predef.identity).toSeq
+    paths = javaPbSource.getPathsList.asScala.iterator.map(_root_.scala.Predef.identity).toSeq,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.field_mask.FieldMask = {
     val __paths: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]

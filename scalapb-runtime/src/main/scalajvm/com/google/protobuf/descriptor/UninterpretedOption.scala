@@ -166,6 +166,7 @@ object UninterpretedOption extends scalapb.GeneratedMessageCompanion[_root_.com.
     scalaPbSource.doubleValue.foreach(javaPbOut.setDoubleValue)
     scalaPbSource.stringValue.foreach(javaPbOut.setStringValue)
     scalaPbSource.aggregateValue.foreach(javaPbOut.setAggregateValue)
+    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.UninterpretedOption): _root_.com.google.protobuf.descriptor.UninterpretedOption = _root_.com.google.protobuf.descriptor.UninterpretedOption(
@@ -175,7 +176,8 @@ object UninterpretedOption extends scalapb.GeneratedMessageCompanion[_root_.com.
     negativeIntValue = if (javaPbSource.hasNegativeIntValue) Some(javaPbSource.getNegativeIntValue.longValue) else _root_.scala.None,
     doubleValue = if (javaPbSource.hasDoubleValue) Some(javaPbSource.getDoubleValue.doubleValue) else _root_.scala.None,
     stringValue = if (javaPbSource.hasStringValue) Some(javaPbSource.getStringValue) else _root_.scala.None,
-    aggregateValue = if (javaPbSource.hasAggregateValue) Some(javaPbSource.getAggregateValue) else _root_.scala.None
+    aggregateValue = if (javaPbSource.hasAggregateValue) Some(javaPbSource.getAggregateValue) else _root_.scala.None,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.UninterpretedOption = {
     val __name: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart]
@@ -340,11 +342,13 @@ object UninterpretedOption extends scalapb.GeneratedMessageCompanion[_root_.com.
       val javaPbOut = com.google.protobuf.DescriptorProtos.UninterpretedOption.NamePart.newBuilder
       javaPbOut.setNamePart(scalaPbSource.namePart)
       javaPbOut.setIsExtension(scalaPbSource.isExtension)
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.UninterpretedOption.NamePart): _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart = _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart(
       namePart = javaPbSource.getNamePart,
-      isExtension = javaPbSource.getIsExtension.booleanValue
+      isExtension = javaPbSource.getIsExtension.booleanValue,
+      unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
     def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart = {
       var __requiredFields0: _root_.scala.Long = 0x3L

@@ -77,10 +77,12 @@ object Int32Value extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.wrappers.Int32Value): com.google.protobuf.Int32Value = {
     val javaPbOut = com.google.protobuf.Int32Value.newBuilder
     javaPbOut.setValue(scalaPbSource.value)
+    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Int32Value): _root_.com.google.protobuf.wrappers.Int32Value = _root_.com.google.protobuf.wrappers.Int32Value(
-    value = javaPbSource.getValue.intValue
+    value = javaPbSource.getValue.intValue,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.wrappers.Int32Value = {
     var __value: _root_.scala.Int = 0

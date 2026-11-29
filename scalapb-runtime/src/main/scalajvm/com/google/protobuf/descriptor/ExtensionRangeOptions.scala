@@ -2,7 +2,6 @@
 // Do not edit!
 
 package com.google.protobuf.descriptor
-import _root_.scalapb.internal.compat.JavaConverters._
 
 /** @param uninterpretedOption
   *   The parser stores options it doesn't recognize here. See above.
@@ -122,20 +121,8 @@ final case class ExtensionRangeOptions(
 
 object ExtensionRangeOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions, com.google.protobuf.DescriptorProtos.ExtensionRangeOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions, com.google.protobuf.DescriptorProtos.ExtensionRangeOptions] = this
-  def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.ExtensionRangeOptions): com.google.protobuf.DescriptorProtos.ExtensionRangeOptions = {
-    val javaPbOut = com.google.protobuf.DescriptorProtos.ExtensionRangeOptions.newBuilder
-    javaPbOut.addAllUninterpretedOption(_root_.scalapb.internal.compat.toIterable(scalaPbSource.uninterpretedOption.iterator.map(_root_.com.google.protobuf.descriptor.UninterpretedOption.toJavaProto(_))).asJava)
-    javaPbOut.addAllDeclaration(_root_.scalapb.internal.compat.toIterable(scalaPbSource.declaration.iterator.map(_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration.toJavaProto(_))).asJava)
-    scalaPbSource.features.map(_root_.com.google.protobuf.descriptor.FeatureSet.toJavaProto(_)).foreach(javaPbOut.setFeatures)
-    scalaPbSource.verification.map(_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.VerificationState.toJavaValue(_)).foreach(javaPbOut.setVerification)
-    javaPbOut.build
-  }
-  def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.ExtensionRangeOptions): _root_.com.google.protobuf.descriptor.ExtensionRangeOptions = _root_.com.google.protobuf.descriptor.ExtensionRangeOptions(
-    uninterpretedOption = javaPbSource.getUninterpretedOptionList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.UninterpretedOption.fromJavaProto(_)).toSeq,
-    declaration = javaPbSource.getDeclarationList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration.fromJavaProto(_)).toSeq,
-    features = if (javaPbSource.hasFeatures) Some(_root_.com.google.protobuf.descriptor.FeatureSet.fromJavaProto(javaPbSource.getFeatures)) else _root_.scala.None,
-    verification = if (javaPbSource.hasVerification) Some(_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.VerificationState.fromJavaValue(javaPbSource.getVerification)) else _root_.scala.None
-  )
+  def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.ExtensionRangeOptions): com.google.protobuf.DescriptorProtos.ExtensionRangeOptions = com.google.protobuf.DescriptorProtos.ExtensionRangeOptions.parseFrom(scalaPbSource.toByteArray)
+  def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.ExtensionRangeOptions): _root_.com.google.protobuf.descriptor.ExtensionRangeOptions = parseFrom(javaPbSource.toByteArray)
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.ExtensionRangeOptions = {
     val __uninterpretedOption: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption]
     val __declaration: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration]
@@ -390,6 +377,7 @@ object ExtensionRangeOptions extends scalapb.GeneratedMessageCompanion[_root_.co
       scalaPbSource.`type`.foreach(javaPbOut.setType)
       scalaPbSource.reserved.foreach(javaPbOut.setReserved)
       scalaPbSource.repeated.foreach(javaPbOut.setRepeated)
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.ExtensionRangeOptions.Declaration): _root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration = _root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration(
@@ -397,7 +385,8 @@ object ExtensionRangeOptions extends scalapb.GeneratedMessageCompanion[_root_.co
       fullName = if (javaPbSource.hasFullName) Some(javaPbSource.getFullName) else _root_.scala.None,
       `type` = if (javaPbSource.hasType) Some(javaPbSource.getType) else _root_.scala.None,
       reserved = if (javaPbSource.hasReserved) Some(javaPbSource.getReserved.booleanValue) else _root_.scala.None,
-      repeated = if (javaPbSource.hasRepeated) Some(javaPbSource.getRepeated.booleanValue) else _root_.scala.None
+      repeated = if (javaPbSource.hasRepeated) Some(javaPbSource.getRepeated.booleanValue) else _root_.scala.None,
+      unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
     def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration = {
       var __number: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None

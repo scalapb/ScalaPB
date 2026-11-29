@@ -177,30 +177,8 @@ final case class FeatureSet(
 
 object FeatureSet extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FeatureSet] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.FeatureSet, com.google.protobuf.DescriptorProtos.FeatureSet] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FeatureSet] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.FeatureSet, com.google.protobuf.DescriptorProtos.FeatureSet] = this
-  def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.FeatureSet): com.google.protobuf.DescriptorProtos.FeatureSet = {
-    val javaPbOut = com.google.protobuf.DescriptorProtos.FeatureSet.newBuilder
-    scalaPbSource.fieldPresence.map(_root_.com.google.protobuf.descriptor.FeatureSet.FieldPresence.toJavaValue(_)).foreach(javaPbOut.setFieldPresence)
-    scalaPbSource.enumType.map(_root_.com.google.protobuf.descriptor.FeatureSet.EnumType.toJavaValue(_)).foreach(javaPbOut.setEnumType)
-    scalaPbSource.repeatedFieldEncoding.map(_root_.com.google.protobuf.descriptor.FeatureSet.RepeatedFieldEncoding.toJavaValue(_)).foreach(javaPbOut.setRepeatedFieldEncoding)
-    scalaPbSource.utf8Validation.map(_root_.com.google.protobuf.descriptor.FeatureSet.Utf8Validation.toJavaValue(_)).foreach(javaPbOut.setUtf8Validation)
-    scalaPbSource.messageEncoding.map(_root_.com.google.protobuf.descriptor.FeatureSet.MessageEncoding.toJavaValue(_)).foreach(javaPbOut.setMessageEncoding)
-    scalaPbSource.jsonFormat.map(_root_.com.google.protobuf.descriptor.FeatureSet.JsonFormat.toJavaValue(_)).foreach(javaPbOut.setJsonFormat)
-    scalaPbSource.enforceNamingStyle.map(_root_.com.google.protobuf.descriptor.FeatureSet.EnforceNamingStyle.toJavaValue(_)).foreach(javaPbOut.setEnforceNamingStyle)
-    scalaPbSource.defaultSymbolVisibility.map(_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature.DefaultSymbolVisibility.toJavaValue(_)).foreach(javaPbOut.setDefaultSymbolVisibility)
-    scalaPbSource.enforceProtoLimits.map(_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.toJavaValue(_)).foreach(javaPbOut.setEnforceProtoLimits)
-    javaPbOut.build
-  }
-  def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSet): _root_.com.google.protobuf.descriptor.FeatureSet = _root_.com.google.protobuf.descriptor.FeatureSet(
-    fieldPresence = if (javaPbSource.hasFieldPresence) Some(_root_.com.google.protobuf.descriptor.FeatureSet.FieldPresence.fromJavaValue(javaPbSource.getFieldPresence)) else _root_.scala.None,
-    enumType = if (javaPbSource.hasEnumType) Some(_root_.com.google.protobuf.descriptor.FeatureSet.EnumType.fromJavaValue(javaPbSource.getEnumType)) else _root_.scala.None,
-    repeatedFieldEncoding = if (javaPbSource.hasRepeatedFieldEncoding) Some(_root_.com.google.protobuf.descriptor.FeatureSet.RepeatedFieldEncoding.fromJavaValue(javaPbSource.getRepeatedFieldEncoding)) else _root_.scala.None,
-    utf8Validation = if (javaPbSource.hasUtf8Validation) Some(_root_.com.google.protobuf.descriptor.FeatureSet.Utf8Validation.fromJavaValue(javaPbSource.getUtf8Validation)) else _root_.scala.None,
-    messageEncoding = if (javaPbSource.hasMessageEncoding) Some(_root_.com.google.protobuf.descriptor.FeatureSet.MessageEncoding.fromJavaValue(javaPbSource.getMessageEncoding)) else _root_.scala.None,
-    jsonFormat = if (javaPbSource.hasJsonFormat) Some(_root_.com.google.protobuf.descriptor.FeatureSet.JsonFormat.fromJavaValue(javaPbSource.getJsonFormat)) else _root_.scala.None,
-    enforceNamingStyle = if (javaPbSource.hasEnforceNamingStyle) Some(_root_.com.google.protobuf.descriptor.FeatureSet.EnforceNamingStyle.fromJavaValue(javaPbSource.getEnforceNamingStyle)) else _root_.scala.None,
-    defaultSymbolVisibility = if (javaPbSource.hasDefaultSymbolVisibility) Some(_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature.DefaultSymbolVisibility.fromJavaValue(javaPbSource.getDefaultSymbolVisibility)) else _root_.scala.None,
-    enforceProtoLimits = if (javaPbSource.hasEnforceProtoLimits) Some(_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.fromJavaValue(javaPbSource.getEnforceProtoLimits)) else _root_.scala.None
-  )
+  def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.FeatureSet): com.google.protobuf.DescriptorProtos.FeatureSet = com.google.protobuf.DescriptorProtos.FeatureSet.parseFrom(scalaPbSource.toByteArray)
+  def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSet): _root_.com.google.protobuf.descriptor.FeatureSet = parseFrom(javaPbSource.toByteArray)
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet = {
     var __fieldPresence: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.FieldPresence] = _root_.scala.None
     var __enumType: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.EnumType] = _root_.scala.None
@@ -722,9 +700,11 @@ object FeatureSet extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature, com.google.protobuf.DescriptorProtos.FeatureSet.VisibilityFeature] = this
     def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature): com.google.protobuf.DescriptorProtos.FeatureSet.VisibilityFeature = {
       val javaPbOut = com.google.protobuf.DescriptorProtos.FeatureSet.VisibilityFeature.newBuilder
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSet.VisibilityFeature): _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature = _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature(
+      unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
     def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature = {
       var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
@@ -883,9 +863,11 @@ object FeatureSet extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature, com.google.protobuf.DescriptorProtos.FeatureSet.ProtoLimitsFeature] = this
     def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature): com.google.protobuf.DescriptorProtos.FeatureSet.ProtoLimitsFeature = {
       val javaPbOut = com.google.protobuf.DescriptorProtos.FeatureSet.ProtoLimitsFeature.newBuilder
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSet.ProtoLimitsFeature): _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature = _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature(
+      unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
     def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature = {
       var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null

@@ -81,6 +81,13 @@ enums to a single Scala file.
   corresponding Java messages in this file. It does not automatically trigger
   Java source code generation for the messages. If you need to generate source code
   in Java, include `PB.gens.java` in the list of targets in sbt-protoc.
+  Conversions preserve unknown fields when unknown-field preservation is enabled.
+  Extendable messages convert through protobuf bytes so that Java-registered
+  extensions are preserved too. `toJavaProto` retains extension data as unknown
+  fields; for typed Java extension access, reparse the result's bytes with an
+  `ExtensionRegistry`. The conversion methods do not take a registry.
+  Regenerate sources with the updated generator and use the matching runtime to
+  enable unknown-field preservation.
 
 - The `preamble` is a list of strings that is output at the top of the
   generated Scala file. This option requires `single_file` to be set. It is

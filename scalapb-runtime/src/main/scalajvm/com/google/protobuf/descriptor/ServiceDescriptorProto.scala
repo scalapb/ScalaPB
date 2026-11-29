@@ -99,12 +99,14 @@ object ServiceDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.c
     scalaPbSource.name.foreach(javaPbOut.setName)
     javaPbOut.addAllMethod(_root_.scalapb.internal.compat.toIterable(scalaPbSource.method.iterator.map(_root_.com.google.protobuf.descriptor.MethodDescriptorProto.toJavaProto(_))).asJava)
     scalaPbSource.options.map(_root_.com.google.protobuf.descriptor.ServiceOptions.toJavaProto(_)).foreach(javaPbOut.setOptions)
+    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.ServiceDescriptorProto): _root_.com.google.protobuf.descriptor.ServiceDescriptorProto = _root_.com.google.protobuf.descriptor.ServiceDescriptorProto(
     name = if (javaPbSource.hasName) Some(javaPbSource.getName) else _root_.scala.None,
     method = javaPbSource.getMethodList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.MethodDescriptorProto.fromJavaProto(_)).toSeq,
-    options = if (javaPbSource.hasOptions) Some(_root_.com.google.protobuf.descriptor.ServiceOptions.fromJavaProto(javaPbSource.getOptions)) else _root_.scala.None
+    options = if (javaPbSource.hasOptions) Some(_root_.com.google.protobuf.descriptor.ServiceOptions.fromJavaProto(javaPbSource.getOptions)) else _root_.scala.None,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.ServiceDescriptorProto = {
     var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None

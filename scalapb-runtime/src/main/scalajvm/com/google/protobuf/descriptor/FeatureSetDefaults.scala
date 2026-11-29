@@ -107,12 +107,14 @@ object FeatureSetDefaults extends scalapb.GeneratedMessageCompanion[_root_.com.g
     javaPbOut.addAllDefaults(_root_.scalapb.internal.compat.toIterable(scalaPbSource.defaults.iterator.map(_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault.toJavaProto(_))).asJava)
     scalaPbSource.minimumEdition.map(_root_.com.google.protobuf.descriptor.Edition.toJavaValue(_)).foreach(javaPbOut.setMinimumEdition)
     scalaPbSource.maximumEdition.map(_root_.com.google.protobuf.descriptor.Edition.toJavaValue(_)).foreach(javaPbOut.setMaximumEdition)
+    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSetDefaults): _root_.com.google.protobuf.descriptor.FeatureSetDefaults = _root_.com.google.protobuf.descriptor.FeatureSetDefaults(
     defaults = javaPbSource.getDefaultsList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault.fromJavaProto(_)).toSeq,
     minimumEdition = if (javaPbSource.hasMinimumEdition) Some(_root_.com.google.protobuf.descriptor.Edition.fromJavaValue(javaPbSource.getMinimumEdition)) else _root_.scala.None,
-    maximumEdition = if (javaPbSource.hasMaximumEdition) Some(_root_.com.google.protobuf.descriptor.Edition.fromJavaValue(javaPbSource.getMaximumEdition)) else _root_.scala.None
+    maximumEdition = if (javaPbSource.hasMaximumEdition) Some(_root_.com.google.protobuf.descriptor.Edition.fromJavaValue(javaPbSource.getMaximumEdition)) else _root_.scala.None,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSetDefaults = {
     val __defaults: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault]
@@ -281,12 +283,14 @@ object FeatureSetDefaults extends scalapb.GeneratedMessageCompanion[_root_.com.g
       scalaPbSource.edition.map(_root_.com.google.protobuf.descriptor.Edition.toJavaValue(_)).foreach(javaPbOut.setEdition)
       scalaPbSource.overridableFeatures.map(_root_.com.google.protobuf.descriptor.FeatureSet.toJavaProto(_)).foreach(javaPbOut.setOverridableFeatures)
       scalaPbSource.fixedFeatures.map(_root_.com.google.protobuf.descriptor.FeatureSet.toJavaProto(_)).foreach(javaPbOut.setFixedFeatures)
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefault): _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault = _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault(
       edition = if (javaPbSource.hasEdition) Some(_root_.com.google.protobuf.descriptor.Edition.fromJavaValue(javaPbSource.getEdition)) else _root_.scala.None,
       overridableFeatures = if (javaPbSource.hasOverridableFeatures) Some(_root_.com.google.protobuf.descriptor.FeatureSet.fromJavaProto(javaPbSource.getOverridableFeatures)) else _root_.scala.None,
-      fixedFeatures = if (javaPbSource.hasFixedFeatures) Some(_root_.com.google.protobuf.descriptor.FeatureSet.fromJavaProto(javaPbSource.getFixedFeatures)) else _root_.scala.None
+      fixedFeatures = if (javaPbSource.hasFixedFeatures) Some(_root_.com.google.protobuf.descriptor.FeatureSet.fromJavaProto(javaPbSource.getFixedFeatures)) else _root_.scala.None,
+      unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
     def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault = {
       var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _root_.scala.None

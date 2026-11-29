@@ -60,8 +60,12 @@ class EnumJavaSpec extends AnyFlatSpec with Matchers with OptionValues {
     intercept[IllegalArgumentException] {
       EnumTest.toJavaProto(scalaOptionalUnrecognizedEnum) must be(javaOptionalUnrecognizedEnum)
     }
-    // ScalaPB will not see the unknown field:
-    EnumTest.fromJavaProto(javaOptionalUnrecognizedEnum) must be(EnumTest())
+    // The legacy enum API keeps unknown enum numbers in unknownFields.
+    EnumTest.fromJavaProto(javaOptionalUnrecognizedEnum) must be(
+      EnumTest(unknownFields =
+        scalapb.JavaUnknownFields.fromJava(javaOptionalUnrecognizedEnum.getUnknownFields)
+      )
+    )
   }
 
   "Proto2 with optional unrecognized enum" should "have same binary representation that is usable" in {
@@ -78,9 +82,13 @@ class EnumJavaSpec extends AnyFlatSpec with Matchers with OptionValues {
     intercept[IllegalArgumentException] {
       EnumTest.toJavaProto(scalaRepeatedUnrecognizedEnum) must be(javaRepeatedUnrecognizedEnum)
     }
-    // ScalaPB will ignore the unknown fields, and will only see the recognized enum value.
+    // Recognized enum values and unknown enum numbers are both retained.
     EnumTest.fromJavaProto(javaRepeatedUnrecognizedEnum) must be(
-      EnumTest(repeatedColor = Seq(Color.RED))
+      EnumTest(
+        repeatedColor = Seq(Color.RED),
+        unknownFields =
+          scalapb.JavaUnknownFields.fromJava(javaRepeatedUnrecognizedEnum.getUnknownFields)
+      )
     )
   }
 

@@ -70,10 +70,12 @@ object ListValue extends scalapb.GeneratedMessageCompanion[_root_.com.google.pro
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.struct.ListValue): com.google.protobuf.ListValue = {
     val javaPbOut = com.google.protobuf.ListValue.newBuilder
     javaPbOut.addAllValues(_root_.scalapb.internal.compat.toIterable(scalaPbSource.values.iterator.map(_root_.com.google.protobuf.struct.Value.toJavaProto(_))).asJava)
+    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.ListValue): _root_.com.google.protobuf.struct.ListValue = _root_.com.google.protobuf.struct.ListValue(
-    values = javaPbSource.getValuesList.asScala.iterator.map(_root_.com.google.protobuf.struct.Value.fromJavaProto(_)).toSeq
+    values = javaPbSource.getValuesList.asScala.iterator.map(_root_.com.google.protobuf.struct.Value.fromJavaProto(_)).toSeq,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.ListValue = {
     val __values: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.struct.Value] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.struct.Value]

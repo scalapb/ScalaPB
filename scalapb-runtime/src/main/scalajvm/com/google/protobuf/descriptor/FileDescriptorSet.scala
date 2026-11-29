@@ -2,7 +2,6 @@
 // Do not edit!
 
 package com.google.protobuf.descriptor
-import _root_.scalapb.internal.compat.JavaConverters._
 
 /** The protocol compiler can output a FileDescriptorSet containing the .proto
   * files it parses.
@@ -65,14 +64,8 @@ final case class FileDescriptorSet(
 
 object FileDescriptorSet extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FileDescriptorSet] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.FileDescriptorSet, com.google.protobuf.DescriptorProtos.FileDescriptorSet] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FileDescriptorSet] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.FileDescriptorSet, com.google.protobuf.DescriptorProtos.FileDescriptorSet] = this
-  def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.FileDescriptorSet): com.google.protobuf.DescriptorProtos.FileDescriptorSet = {
-    val javaPbOut = com.google.protobuf.DescriptorProtos.FileDescriptorSet.newBuilder
-    javaPbOut.addAllFile(_root_.scalapb.internal.compat.toIterable(scalaPbSource.file.iterator.map(_root_.com.google.protobuf.descriptor.FileDescriptorProto.toJavaProto(_))).asJava)
-    javaPbOut.build
-  }
-  def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FileDescriptorSet): _root_.com.google.protobuf.descriptor.FileDescriptorSet = _root_.com.google.protobuf.descriptor.FileDescriptorSet(
-    file = javaPbSource.getFileList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.FileDescriptorProto.fromJavaProto(_)).toSeq
-  )
+  def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.FileDescriptorSet): com.google.protobuf.DescriptorProtos.FileDescriptorSet = com.google.protobuf.DescriptorProtos.FileDescriptorSet.parseFrom(scalaPbSource.toByteArray)
+  def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FileDescriptorSet): _root_.com.google.protobuf.descriptor.FileDescriptorSet = parseFrom(javaPbSource.toByteArray)
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FileDescriptorSet = {
     val __file: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto]
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null

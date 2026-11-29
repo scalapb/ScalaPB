@@ -102,11 +102,13 @@ object OptionProto extends scalapb.GeneratedMessageCompanion[_root_.com.google.p
     val javaPbOut = com.google.protobuf.Option.newBuilder
     javaPbOut.setName(scalaPbSource.name)
     scalaPbSource.value.map(_root_.com.google.protobuf.any.Any.toJavaProto(_)).foreach(javaPbOut.setValue)
+    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Option): _root_.com.google.protobuf.`type`.OptionProto = _root_.com.google.protobuf.`type`.OptionProto(
     name = javaPbSource.getName,
-    value = if (javaPbSource.hasValue) Some(_root_.com.google.protobuf.any.Any.fromJavaProto(javaPbSource.getValue)) else _root_.scala.None
+    value = if (javaPbSource.hasValue) Some(_root_.com.google.protobuf.any.Any.fromJavaProto(javaPbSource.getValue)) else _root_.scala.None,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.OptionProto = {
     var __name: _root_.scala.Predef.String = ""

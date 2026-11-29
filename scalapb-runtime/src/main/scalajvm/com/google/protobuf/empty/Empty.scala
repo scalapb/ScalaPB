@@ -47,9 +47,11 @@ object Empty extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobu
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.empty.Empty] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.empty.Empty, com.google.protobuf.Empty] = this
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.empty.Empty): com.google.protobuf.Empty = {
     val javaPbOut = com.google.protobuf.Empty.newBuilder
+    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Empty): _root_.com.google.protobuf.empty.Empty = _root_.com.google.protobuf.empty.Empty(
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.empty.Empty = {
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null

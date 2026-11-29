@@ -1,6 +1,11 @@
 # Change Log
 ## [1.0.0] (Not yet released)
 
+- Preserve unknown fields and extension data in Java/Scala conversions, including
+  Java-registered extensions. Regenerate sources to enable this fix. Java conversions
+  retain extensions as unknown fields; reparse with a registry for typed Java access.
+  Fixes #1908.
+
 - Accept URL prefix punctuation and valid percent escapes in expanded Any text format.
 
 - Ignore explicitly reserved field names when parsing protobuf text format.

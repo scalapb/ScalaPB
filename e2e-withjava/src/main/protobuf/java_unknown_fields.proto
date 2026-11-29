@@ -1,0 +1,18 @@
+syntax = "proto2";
+package com.thesamet.proto.e2e;
+
+message JavaUnknownMessage {
+  optional int32 value = 1;
+  optional JavaUnknownMessage child = 2;
+}
+
+message JavaExtensionMessage {
+  required int32 value = 1;
+  extensions 100 to max;
+}
+
+extend JavaExtensionMessage {
+  optional int32 java_scalar = 100;
+  repeated sint64 java_repeated = 101 [packed = true];
+  optional JavaUnknownMessage java_message = 102;
+}
