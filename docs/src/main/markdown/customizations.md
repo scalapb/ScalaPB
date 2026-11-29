@@ -289,6 +289,51 @@ option (scalapb.options) = {
 The list `aux_message_options` contains options targeted at different messages define under the same proto package of the package-scoped options. The `target` name needs to be fully-qualified message name in the protobuf namespace. Similar to `aux_message_options`, we also have `aux_enum_options`, `aux_enum_value_options` and `aux_field_options`. See [example usage here](https://github.com/scalapb/ScalaPB/tree/master/e2e/src/main/protobuf/scoped). If the target is set `*` then the options will be
 applied to all the entities in the file or package (depending on the `scope` option).
 
+### Making third-party models package-private
+
+Since ScalaPB 0.11.22, enum `companion_annotations` and file-level
+`object_annotations` complement the message annotation options. Include a
+`package.proto` like this in the generation request alongside the third-party
+protos:
+
+```protobuf
+syntax = "proto3";
+package vendor.proto;
+import "scalapb/scalapb.proto";
+
+option (scalapb.options) = {
+  scope: PACKAGE
+  package_name: "com.example.internal.proto"
+  object_annotations: "private[internal]"
+  aux_message_options: [{
+    target: "*"
+    options: {
+      annotations: "private[internal]"
+      companion_annotations: "private[internal]"
+    }
+  }]
+  aux_enum_options: [{
+    target: "*"
+    options: {
+      base_annotations: "private[internal]"
+      companion_annotations: "private[internal]"
+    }
+  }]
+};
+```
+
+The options apply to `vendor.proto` and its subpackages without modifying their
+proto files. The visibility qualifier must name an enclosing generated Scala
+package. This hides message classes and companions, enum classes and companions,
+and the per-file descriptor objects. Ordinary oneofs are nested inside message
+companions and inherit their enclosing visibility. These options do not change
+gRPC service visibility.
+
+`object_annotations` can also be set at file scope, and enum
+`companion_annotations` directly on an enum. Both accept repeated strings, so
+annotations can be combined with a visibility modifier. They work with both
+single-file and multiple-file generation; neither adds anything by default.
+
 ## Primitive wrappers
 
 In proto 3, unlike proto 2, primitives are not wrapped in an option by default.

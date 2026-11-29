@@ -41,6 +41,9 @@ package scalapb.options
   *   If defined, sets the name of the file-level object that would be generated. This
   *   object extends `GeneratedFileObject` and contains descriptors, and list of message
   *   and enum companions.
+  * @param objectAnnotations
+  *   Custom annotations or modifiers to add to the file-level object that extends
+  *   GeneratedFileObject. Can also be inherited through package-scoped options.
   * @param scope
   *   Experimental: scope to apply the given options.
   * @param lenses
@@ -99,6 +102,7 @@ final case class ScalaPbOptions(
     collectionType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None,
     preserveUnknownFields: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None,
     objectName: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None,
+    objectAnnotations: _root_.scala.Seq[_root_.scala.Predef.String] = _root_.scala.Seq.empty,
     scope: _root_.scala.Option[scalapb.options.ScalaPbOptions.OptionsScope] = _root_.scala.None,
     lenses: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None,
     retainSourceCodeInfo: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None,
@@ -165,6 +169,10 @@ final case class ScalaPbOptions(
         val __value = objectName.get
         __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(10, __value)
       };
+      objectAnnotations.foreach { __item =>
+        val __value = __item
+        __size += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(33, __value)
+      }
       if (scope.isDefined) {
         val __value = scope.get.value
         __size += _root_.com.google.protobuf.CodedOutputStream.computeEnumSize(11, __value)
@@ -384,6 +392,10 @@ final case class ScalaPbOptions(
         val __m = __v
         _output__.writeBool(29, __m)
       };
+      objectAnnotations.foreach { __v =>
+        val __m = __v
+        _output__.writeString(33, __m)
+      };
       testOnlyNoJavaConversions.foreach { __v =>
         val __m = __v
         _output__.writeBool(999, __m)
@@ -422,6 +434,10 @@ final case class ScalaPbOptions(
     def getObjectName: _root_.scala.Predef.String = objectName.getOrElse("")
     def clearObjectName: ScalaPbOptions = copy(objectName = _root_.scala.None)
     def withObjectName(__v: _root_.scala.Predef.String): ScalaPbOptions = copy(objectName = Option(__v))
+    def clearObjectAnnotations = copy(objectAnnotations = _root_.scala.Seq.empty)
+    def addObjectAnnotations(__vs: _root_.scala.Predef.String *): ScalaPbOptions = addAllObjectAnnotations(__vs)
+    def addAllObjectAnnotations(__vs: Iterable[_root_.scala.Predef.String]): ScalaPbOptions = copy(objectAnnotations = objectAnnotations ++ __vs)
+    def withObjectAnnotations(__v: _root_.scala.Seq[_root_.scala.Predef.String]): ScalaPbOptions = copy(objectAnnotations = __v)
     def getScope: scalapb.options.ScalaPbOptions.OptionsScope = scope.getOrElse(scalapb.options.ScalaPbOptions.OptionsScope.FILE)
     def clearScope: ScalaPbOptions = copy(scope = _root_.scala.None)
     def withScope(__v: scalapb.options.ScalaPbOptions.OptionsScope): ScalaPbOptions = copy(scope = Option(__v))
@@ -502,6 +518,7 @@ final case class ScalaPbOptions(
         case 8 => collectionType.orNull
         case 9 => preserveUnknownFields.orNull
         case 10 => objectName.orNull
+        case 33 => objectAnnotations
         case 11 => scope.map(_.javaValueDescriptor).orNull
         case 12 => lenses.orNull
         case 13 => retainSourceCodeInfo.orNull
@@ -537,6 +554,7 @@ final case class ScalaPbOptions(
         case 8 => collectionType.map(_root_.scalapb.descriptors.PString(_)).getOrElse(_root_.scalapb.descriptors.PEmpty)
         case 9 => preserveUnknownFields.map(_root_.scalapb.descriptors.PBoolean(_)).getOrElse(_root_.scalapb.descriptors.PEmpty)
         case 10 => objectName.map(_root_.scalapb.descriptors.PString(_)).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 33 => _root_.scalapb.descriptors.PRepeated(objectAnnotations.iterator.map(_root_.scalapb.descriptors.PString(_)).toVector)
         case 11 => scope.map(__e => _root_.scalapb.descriptors.PEnum(__e.scalaValueDescriptor)).getOrElse(_root_.scalapb.descriptors.PEmpty)
         case 12 => lenses.map(_root_.scalapb.descriptors.PBoolean(_)).getOrElse(_root_.scalapb.descriptors.PEmpty)
         case 13 => retainSourceCodeInfo.map(_root_.scalapb.descriptors.PBoolean(_)).getOrElse(_root_.scalapb.descriptors.PEmpty)
@@ -577,6 +595,7 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[scalapb.options.
     var __collectionType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
     var __preserveUnknownFields: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
     var __objectName: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
+    val __objectAnnotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
     var __scope: _root_.scala.Option[scalapb.options.ScalaPbOptions.OptionsScope] = _root_.scala.None
     var __lenses: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
     var __retainSourceCodeInfo: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
@@ -623,6 +642,8 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[scalapb.options.
           __preserveUnknownFields = _root_.scala.Option(_input__.readBool())
         case 82 =>
           __objectName = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 266 =>
+          __objectAnnotations += _input__.readStringRequireUtf8()
         case 88 =>
           __scope = _root_.scala.Option(scalapb.options.ScalaPbOptions.OptionsScope.fromValue(_input__.readEnum()))
         case 96 =>
@@ -681,6 +702,7 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[scalapb.options.
         collectionType = __collectionType,
         preserveUnknownFields = __preserveUnknownFields,
         objectName = __objectName,
+        objectAnnotations = __objectAnnotations.result(),
         scope = __scope,
         lenses = __lenses,
         retainSourceCodeInfo = __retainSourceCodeInfo,
@@ -718,6 +740,7 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[scalapb.options.
         collectionType = __fieldsMap.get(scalaDescriptor.findFieldByNumber(8).get).flatMap(_.as[_root_.scala.Option[_root_.scala.Predef.String]]),
         preserveUnknownFields = __fieldsMap.get(scalaDescriptor.findFieldByNumber(9).get).flatMap(_.as[_root_.scala.Option[_root_.scala.Boolean]]),
         objectName = __fieldsMap.get(scalaDescriptor.findFieldByNumber(10).get).flatMap(_.as[_root_.scala.Option[_root_.scala.Predef.String]]),
+        objectAnnotations = __fieldsMap.get(scalaDescriptor.findFieldByNumber(33).get).map(_.as[_root_.scala.Seq[_root_.scala.Predef.String]]).getOrElse(_root_.scala.Seq.empty),
         scope = __fieldsMap.get(scalaDescriptor.findFieldByNumber(11).get).flatMap(_.as[_root_.scala.Option[_root_.scalapb.descriptors.EnumValueDescriptor]]).map(__e => scalapb.options.ScalaPbOptions.OptionsScope.fromValue(__e.number)),
         lenses = __fieldsMap.get(scalaDescriptor.findFieldByNumber(12).get).flatMap(_.as[_root_.scala.Option[_root_.scala.Boolean]]),
         retainSourceCodeInfo = __fieldsMap.get(scalaDescriptor.findFieldByNumber(13).get).flatMap(_.as[_root_.scala.Option[_root_.scala.Boolean]]),
@@ -778,6 +801,7 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[scalapb.options.
     collectionType = _root_.scala.None,
     preserveUnknownFields = _root_.scala.None,
     objectName = _root_.scala.None,
+    objectAnnotations = _root_.scala.Seq.empty,
     scope = _root_.scala.None,
     lenses = _root_.scala.None,
     retainSourceCodeInfo = _root_.scala.None,
@@ -1506,6 +1530,7 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[scalapb.options.
     def optionalPreserveUnknownFields: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.preserveUnknownFields)((c_, f_) => c_.copy(preserveUnknownFields = f_))
     def objectName: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Predef.String] = field(_.getObjectName)((c_, f_) => c_.copy(objectName = _root_.scala.Option(f_)))
     def optionalObjectName: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Predef.String]] = field(_.objectName)((c_, f_) => c_.copy(objectName = f_))
+    def objectAnnotations: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[_root_.scala.Predef.String]] = field(_.objectAnnotations)((c_, f_) => c_.copy(objectAnnotations = f_))
     def scope: _root_.scalapb.lenses.Lens[UpperPB, scalapb.options.ScalaPbOptions.OptionsScope] = field(_.getScope)((c_, f_) => c_.copy(scope = _root_.scala.Option(f_)))
     def optionalScope: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[scalapb.options.ScalaPbOptions.OptionsScope]] = field(_.scope)((c_, f_) => c_.copy(scope = f_))
     def lenses: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.getLenses)((c_, f_) => c_.copy(lenses = _root_.scala.Option(f_)))
@@ -1551,6 +1576,7 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[scalapb.options.
   final val COLLECTION_TYPE_FIELD_NUMBER = 8
   final val PRESERVE_UNKNOWN_FIELDS_FIELD_NUMBER = 9
   final val OBJECT_NAME_FIELD_NUMBER = 10
+  final val OBJECT_ANNOTATIONS_FIELD_NUMBER = 33
   final val SCOPE_FIELD_NUMBER = 11
   final val LENSES_FIELD_NUMBER = 12
   final val RETAIN_SOURCE_CODE_INFO_FIELD_NUMBER = 13
@@ -1582,6 +1608,7 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[scalapb.options.
     collectionType: _root_.scala.Option[_root_.scala.Predef.String],
     preserveUnknownFields: _root_.scala.Option[_root_.scala.Boolean],
     objectName: _root_.scala.Option[_root_.scala.Predef.String],
+    objectAnnotations: _root_.scala.Seq[_root_.scala.Predef.String],
     scope: _root_.scala.Option[scalapb.options.ScalaPbOptions.OptionsScope],
     lenses: _root_.scala.Option[_root_.scala.Boolean],
     retainSourceCodeInfo: _root_.scala.Option[_root_.scala.Boolean],
@@ -1613,6 +1640,7 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[scalapb.options.
     collectionType,
     preserveUnknownFields,
     objectName,
+    objectAnnotations,
     scope,
     lenses,
     retainSourceCodeInfo,

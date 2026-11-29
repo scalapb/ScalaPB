@@ -1,6 +1,9 @@
 # Change Log
 
 ## [Unreleased]
+- Add enum `companion_annotations` and file-level `object_annotations`, including
+  package-scoped use, to allow hiding generated message, enum, and file
+  descriptor declarations from third-party protos (#1778).
 - Avoid duplicate output files when `option.proto` contains a message named `Option` (#1462).
 - Upgrade protoc-gen and protoc-cache-coursier to 0.10.0 together with their Coursier compatibility fixes.
 - Make dependency-update CI more reliable and require a website build before automatically merging Scala Steward and Dependabot updates.

@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package scalapb.e2e.visibility.child;
+
+import "scalapb/scalapb.proto";
+import "visibility/models.proto";
+
+option (scalapb.options).single_file = true;
+
+enum SingleKind {
+  SINGLE_UNKNOWN = 0;
+}
+
+message SingleModel {
+  Model model = 1;
+  SingleKind kind = 2;
+}
