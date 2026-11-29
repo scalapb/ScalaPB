@@ -59,6 +59,10 @@ so it does not isolate validation cost alone. Validate fixture equality with:
 sbt 'benchmarkLocalJVM2_13/Test/runMain scalapb.perf.BenchmarkFixturesCheck'
 ```
 
+`ClosedEnumMapTest` (local matrix) measures accepted and rejected closed-enum map
+entries with `size` and `unknownPercent` parameters. It retains raw rejected
+entries and checks round-trip equality during setup.
+
 ## Measurements and output
 
 Each workload measures parsing, serialization with `toByteArray`, and a
