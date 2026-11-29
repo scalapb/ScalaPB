@@ -2,7 +2,7 @@
 title: "Sealed oneofs"
 ---
 
-Sealed oneofs are a subset of oneofs for which ScalaPB generates idiomatic data types for.
+Sealed oneofs are a subset of oneofs for which ScalaPB generates idiomatic data types.
 
 ## Example
 
@@ -34,7 +34,7 @@ message Program {
 }
 ```
 
-Note that the name of the oneof name is `sealed_value`. This is what makes ScalaPB treat `Expr` as a sealed oneof and generate code similar to the following:
+Note that the name of the oneof is `sealed_value`. This is what makes ScalaPB treat `Expr` as a sealed oneof and generate code similar to the following:
 
 ```scala
 sealed trait Expr {
@@ -53,7 +53,7 @@ case class Add(left: Expr, right: Expr) extends Expr with GeneratedMessage
 
 case class Mul(left: Expr, right: Expr) extends Expr with GeneratedMessage
 
-case class Programs(exprs: Seq[Expr]) extends GeneratedMessage
+case class Program(exprs: Seq[Expr]) extends GeneratedMessage
 
 // Standard case class for the Expr message, containing the
 // default style of the code that gets generated for oneofs.
@@ -122,7 +122,7 @@ A sealed oneof is enabled by an explicit `WITH_EMPTY` or `OPTIONAL` style, or in
 
 4. All of the oneof cases must be inside the same namespace as the containing message. That is, all messages must either be top-level or direct children of the same parent message.
 
-5. All the oneof cases must defined in the same file as the sealed oneof.
+5. All the oneof cases must be defined in the same file as the sealed oneof.
 
 6. A message type can appear in at most one sealed oneof.
 
@@ -160,5 +160,5 @@ case class Add(left: Option[Expr], right: Option[Expr]) extends Expr with Genera
 
 case class Mul(left: Option[Expr], right: Option[Expr]) extends Expr with GeneratedMessage
 
-case class Programs(exprs: Seq[Option[Expr]]) extends GeneratedMessage
+case class Program(exprs: Seq[Option[Expr]]) extends GeneratedMessage
 ```

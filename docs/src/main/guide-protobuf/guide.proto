@@ -1,0 +1,56 @@
+syntax = "proto2";
+
+package scalapb.docs.guide;
+
+// start: messages
+message Person {
+    optional string name = 1;
+    optional int32 age = 2;
+
+    repeated Address addresses = 3;
+}
+
+message Address {
+  optional string street = 1;
+  optional string city = 2;
+}
+// end: messages
+
+// start: oneofs
+// Represent a payment by credit card
+message CreditCardPayment {
+    optional string last4 = 1;
+    optional int32 expiration_month = 2;
+    optional int32 expiration_year = 3;
+}
+
+// Represent a payment by bank transfer
+message BankTransferPayment {
+    optional string routing_number = 1;
+    optional string account_number = 2;
+}
+
+// Represents an order placed by a customer:
+message Order {
+    optional int32 amount = 1;
+    optional string customer_id = 2;
+
+    // How did we get paid? At most one option must be set.
+    oneof payment_type {
+        CreditCardPayment credit_card = 3;
+        BankTransferPayment bank = 4;
+    }
+}
+// end: oneofs
+
+// start: enums
+enum Weather {
+    SUNNY = 1;
+    PARTLY_CLOUDY = 2;
+    RAIN = 3;
+}
+
+message Forecast {
+    optional Weather weather = 1;
+}
+// end: enums

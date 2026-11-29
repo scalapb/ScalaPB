@@ -2,7 +2,7 @@
 title: "Using third-party protos"
 ---
 
-The protos you are trying to generate code may depend on other protos which are currently are not a part of your build. We need to solve two problems:
+The protos you are trying to generate code for may depend on other protos which are not part of your build. We need to solve two problems:
 
 1. Making those proto files available to `protoc`'s import search path so the `import` statements in your protos don't cause errors and code is generated.
 1. Providing Scala classes for those third-party protos.
@@ -17,8 +17,8 @@ You will add such libraries to your project twice: once with a `protobuf` suffix
 
 ```
 libraryDependencies ++= Seq(
-  "com.thesamet.scalapb.common-protos" %% "proto-google-common-protos-scalapb_1.0" % "1.17.0-0" % "protobuf",
-  "com.thesamet.scalapb.common-protos" %% "proto-google-common-protos-scalapb_1.0" % "1.17.0-0"
+  "com.thesamet.scalapb.common-protos" %% "proto-google-common-protos-scalapb_0.11" % "2.78.0-0" % "protobuf",
+  "com.thesamet.scalapb.common-protos" %% "proto-google-common-protos-scalapb_0.11" % "2.78.0-0"
 )
 ```
 
@@ -32,7 +32,7 @@ Consider [adding it to Common Protos](https://github.com/scalapb/common-protos).
 libraryDependencies += "com.somepackage" %% "with-protos" % "1.0" % "protobuf-src" intransitive()
 ```
 
-This would make sbt-protoc download this JAR unpack it to `target/protobuf_external_src`, and make it both available for imports and generate code for it (which solves both problems above at once).
+This would make sbt-protoc download this JAR, unpack it to `target/protobuf_external_src`, and make it both available for imports and generate code for it (which solves both problems above at once).
 
 Without the `intransitive()` modifier, sbt-protoc would generate code for all the dependencies of this package, and this is generally undesirable - since this is likely to lead to duplicate classes being generated.
 

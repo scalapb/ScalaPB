@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package scalapb.docs.guide;
+
+// start: presence
+message Measurement {
+  optional int32 count = 1;
+}
+// end: presence
