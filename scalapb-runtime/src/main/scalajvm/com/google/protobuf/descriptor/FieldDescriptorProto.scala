@@ -282,82 +282,21 @@ object FieldDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com
     proto3Optional = if (javaPbSource.hasProto3Optional) Some(javaPbSource.getProto3Optional.booleanValue) else _root_.scala.None,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __number: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __label: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Label] = _root_.scala.None
-    var __type: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Type] = _root_.scala.None
-    var __typeName: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __extendee: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __defaultValue: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __oneofIndex: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __jsonName: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions] = _root_.scala.None
-    var __proto3Optional: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 10 =>
-          __name = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 24 =>
-          __number = _root_.scala.Option(_input__.readInt32())
-        case 32 =>
-          __label = _root_.scala.Option(_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Label.fromValue(_input__.readEnum()))
-        case 40 =>
-          __type = _root_.scala.Option(_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Type.fromValue(_input__.readEnum()))
-        case 50 =>
-          __typeName = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 18 =>
-          __extendee = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 58 =>
-          __defaultValue = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 72 =>
-          __oneofIndex = _root_.scala.Option(_input__.readInt32())
-        case 82 =>
-          __jsonName = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 66 =>
-          __options = _root_.scala.Option(__options.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FieldOptions](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 136 =>
-          __proto3Optional = _root_.scala.Option(_input__.readBool())
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.com.google.protobuf.descriptor.FieldDescriptorProto(
-        name = __name,
-        number = __number,
-        label = __label,
-        `type` = __type,
-        typeName = __typeName,
-        extendee = __extendee,
-        defaultValue = __defaultValue,
-        oneofIndex = __oneofIndex,
-        jsonName = __jsonName,
-        options = __options,
-        proto3Optional = __proto3Optional,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FieldDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _message__.name
-    var __number: _root_.scala.Option[_root_.scala.Int] = _message__.number
-    var __label: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Label] = _message__.label
-    var __type: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Type] = _message__.`type`
-    var __typeName: _root_.scala.Option[_root_.scala.Predef.String] = _message__.typeName
-    var __extendee: _root_.scala.Option[_root_.scala.Predef.String] = _message__.extendee
-    var __defaultValue: _root_.scala.Option[_root_.scala.Predef.String] = _message__.defaultValue
-    var __oneofIndex: _root_.scala.Option[_root_.scala.Int] = _message__.oneofIndex
-    var __jsonName: _root_.scala.Option[_root_.scala.Predef.String] = _message__.jsonName
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions] = _message__.options
-    var __proto3Optional: _root_.scala.Option[_root_.scala.Boolean] = _message__.proto3Optional
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldDescriptorProto = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FieldDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldDescriptorProto = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FieldDescriptorProto = {
+    var __name: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].name
+    var __number: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].number
+    var __label: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Label] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].label
+    var __type: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Type] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].`type`
+    var __typeName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].typeName
+    var __extendee: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].extendee
+    var __defaultValue: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].defaultValue
+    var __oneofIndex: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].oneofIndex
+    var __jsonName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].jsonName
+    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].options
+    var __proto3Optional: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].proto3Optional
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldDescriptorProto].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

@@ -124,47 +124,14 @@ final case class SimpleMessage(
 
 object SimpleMessage extends scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.SimpleMessage] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.SimpleMessage] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.SimpleMessage = {
-    var __i: _root_.scala.Int = 0
-    var __j: _root_.scala.Int = 0
-    var __k: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __color: _root_.scalapb.perf.protos.Color = _root_.scalapb.perf.protos.Color.UNKNOWN
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 8 =>
-          __i = _input__.readInt32()
-        case 16 =>
-          __j = _input__.readInt32()
-        case 26 =>
-          __k = _input__.readBytes()
-        case 32 =>
-          __color = _root_.scalapb.perf.protos.Color.fromValue(_input__.readEnum())
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.scalapb.perf.protos.SimpleMessage(
-        i = __i,
-        j = __j,
-        k = __k,
-        color = __color,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.scalapb.perf.protos.SimpleMessage, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.SimpleMessage = {
-    var __i: _root_.scala.Int = _message__.i
-    var __j: _root_.scala.Int = _message__.j
-    var __k: _root_.com.google.protobuf.ByteString = _message__.k
-    var __color: _root_.scalapb.perf.protos.Color = _message__.color
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.SimpleMessage = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.perf.protos.SimpleMessage, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.SimpleMessage = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.perf.protos.SimpleMessage = {
+    var __i: _root_.scala.Int = if (_base__ == null) 0 else _base__.asInstanceOf[_root_.scalapb.perf.protos.SimpleMessage].i
+    var __j: _root_.scala.Int = if (_base__ == null) 0 else _base__.asInstanceOf[_root_.scalapb.perf.protos.SimpleMessage].j
+    var __k: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _base__.asInstanceOf[_root_.scalapb.perf.protos.SimpleMessage].k
+    var __color: _root_.scalapb.perf.protos.Color = if (_base__ == null) _root_.scalapb.perf.protos.Color.UNKNOWN else _base__.asInstanceOf[_root_.scalapb.perf.protos.SimpleMessage].color
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.perf.protos.SimpleMessage].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.perf.protos.SimpleMessage].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

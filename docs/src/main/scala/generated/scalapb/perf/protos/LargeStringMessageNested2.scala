@@ -172,67 +172,18 @@ final case class LargeStringMessageNested2(
 
 object LargeStringMessageNested2 extends scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.LargeStringMessageNested2] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.LargeStringMessageNested2] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeStringMessageNested2 = {
-    var __level31: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _root_.scala.None
-    var __level32: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _root_.scala.None
-    var __level33: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _root_.scala.None
-    var __level34: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _root_.scala.None
-    var __level35: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _root_.scala.None
-    var __level36: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _root_.scala.None
-    var __level37: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _root_.scala.None
-    var __level38: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 10 =>
-          __level31 = _root_.scala.Option(__level31.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.perf.protos.Strings10](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 18 =>
-          __level32 = _root_.scala.Option(__level32.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.perf.protos.Strings10](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 26 =>
-          __level33 = _root_.scala.Option(__level33.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.perf.protos.Strings10](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 34 =>
-          __level34 = _root_.scala.Option(__level34.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.perf.protos.Strings10](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 42 =>
-          __level35 = _root_.scala.Option(__level35.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.perf.protos.Strings10](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 50 =>
-          __level36 = _root_.scala.Option(__level36.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.perf.protos.Strings10](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 58 =>
-          __level37 = _root_.scala.Option(__level37.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.perf.protos.Strings10](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 66 =>
-          __level38 = _root_.scala.Option(__level38.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.perf.protos.Strings10](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.scalapb.perf.protos.LargeStringMessageNested2(
-        level31 = __level31,
-        level32 = __level32,
-        level33 = __level33,
-        level34 = __level34,
-        level35 = __level35,
-        level36 = __level36,
-        level37 = __level37,
-        level38 = __level38,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.scalapb.perf.protos.LargeStringMessageNested2, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeStringMessageNested2 = {
-    var __level31: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _message__.level31
-    var __level32: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _message__.level32
-    var __level33: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _message__.level33
-    var __level34: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _message__.level34
-    var __level35: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _message__.level35
-    var __level36: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _message__.level36
-    var __level37: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _message__.level37
-    var __level38: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _message__.level38
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeStringMessageNested2 = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.perf.protos.LargeStringMessageNested2, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeStringMessageNested2 = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.perf.protos.LargeStringMessageNested2 = {
+    var __level31: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested2].level31
+    var __level32: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested2].level32
+    var __level33: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested2].level33
+    var __level34: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested2].level34
+    var __level35: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested2].level35
+    var __level36: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested2].level36
+    var __level37: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested2].level37
+    var __level38: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested2].level38
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested2].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested2].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

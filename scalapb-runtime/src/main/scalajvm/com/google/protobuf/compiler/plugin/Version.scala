@@ -124,47 +124,14 @@ object Version extends scalapb.GeneratedMessageCompanion[_root_.com.google.proto
     suffix = if (javaPbSource.hasSuffix) Some(javaPbSource.getSuffix) else _root_.scala.None,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.Version = {
-    var __major: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __minor: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __patch: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __suffix: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 8 =>
-          __major = _root_.scala.Option(_input__.readInt32())
-        case 16 =>
-          __minor = _root_.scala.Option(_input__.readInt32())
-        case 24 =>
-          __patch = _root_.scala.Option(_input__.readInt32())
-        case 34 =>
-          __suffix = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.com.google.protobuf.compiler.plugin.Version(
-        major = __major,
-        minor = __minor,
-        patch = __patch,
-        suffix = __suffix,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.com.google.protobuf.compiler.plugin.Version, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.Version = {
-    var __major: _root_.scala.Option[_root_.scala.Int] = _message__.major
-    var __minor: _root_.scala.Option[_root_.scala.Int] = _message__.minor
-    var __patch: _root_.scala.Option[_root_.scala.Int] = _message__.patch
-    var __suffix: _root_.scala.Option[_root_.scala.Predef.String] = _message__.suffix
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.Version = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.compiler.plugin.Version, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.Version = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.compiler.plugin.Version = {
+    var __major: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.Version].major
+    var __minor: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.Version].minor
+    var __patch: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.Version].patch
+    var __suffix: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.Version].suffix
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.Version].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.Version].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

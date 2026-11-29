@@ -301,102 +301,25 @@ final case class MessageOptions(
 
 object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.MessageOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.MessageOptions] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.MessageOptions = {
-    val __extends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    val __companionExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    val __annotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var __type: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    val __companionAnnotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    val __sealedOneofExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var __noBox: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    val __unknownFieldsAnnotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var __noDefaultValuesInConstructor: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    val __sealedOneofCompanionExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    val __derives: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    val __sealedOneofDerives: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    val __sealedOneofEmptyExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var __lazyUtf8StringFields: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __sealedOneofStyle: _root_.scala.Option[_root_.scalapb.options.MessageOptions.SealedOneofStyle] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 10 =>
-          __extends += _input__.readStringRequireUtf8()
-        case 18 =>
-          __companionExtends += _input__.readStringRequireUtf8()
-        case 26 =>
-          __annotations += _input__.readStringRequireUtf8()
-        case 34 =>
-          __type = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 42 =>
-          __companionAnnotations += _input__.readStringRequireUtf8()
-        case 50 =>
-          __sealedOneofExtends += _input__.readStringRequireUtf8()
-        case 56 =>
-          __noBox = _root_.scala.Option(_input__.readBool())
-        case 66 =>
-          __unknownFieldsAnnotations += _input__.readStringRequireUtf8()
-        case 72 =>
-          __noDefaultValuesInConstructor = _root_.scala.Option(_input__.readBool())
-        case 82 =>
-          __sealedOneofCompanionExtends += _input__.readStringRequireUtf8()
-        case 90 =>
-          __derives += _input__.readStringRequireUtf8()
-        case 98 =>
-          __sealedOneofDerives += _input__.readStringRequireUtf8()
-        case 106 =>
-          __sealedOneofEmptyExtends += _input__.readStringRequireUtf8()
-        case 112 =>
-          __lazyUtf8StringFields = _root_.scala.Option(_input__.readBool())
-        case 120 =>
-          __sealedOneofStyle = _root_.scala.Option(_root_.scalapb.options.MessageOptions.SealedOneofStyle.fromValue(_input__.readEnum()))
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.scalapb.options.MessageOptions(
-        `extends` = __extends.result(),
-        companionExtends = __companionExtends.result(),
-        annotations = __annotations.result(),
-        `type` = __type,
-        companionAnnotations = __companionAnnotations.result(),
-        sealedOneofExtends = __sealedOneofExtends.result(),
-        noBox = __noBox,
-        unknownFieldsAnnotations = __unknownFieldsAnnotations.result(),
-        noDefaultValuesInConstructor = __noDefaultValuesInConstructor,
-        sealedOneofCompanionExtends = __sealedOneofCompanionExtends.result(),
-        derives = __derives.result(),
-        sealedOneofDerives = __sealedOneofDerives.result(),
-        sealedOneofEmptyExtends = __sealedOneofEmptyExtends.result(),
-        lazyUtf8StringFields = __lazyUtf8StringFields,
-        sealedOneofStyle = __sealedOneofStyle,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.scalapb.options.MessageOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.MessageOptions = {
-    val __extends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.`extends`
-    val __companionExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.companionExtends
-    val __annotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.annotations
-    var __type: _root_.scala.Option[_root_.scala.Predef.String] = _message__.`type`
-    val __companionAnnotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.companionAnnotations
-    val __sealedOneofExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.sealedOneofExtends
-    var __noBox: _root_.scala.Option[_root_.scala.Boolean] = _message__.noBox
-    val __unknownFieldsAnnotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.unknownFieldsAnnotations
-    var __noDefaultValuesInConstructor: _root_.scala.Option[_root_.scala.Boolean] = _message__.noDefaultValuesInConstructor
-    val __sealedOneofCompanionExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.sealedOneofCompanionExtends
-    val __derives: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.derives
-    val __sealedOneofDerives: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.sealedOneofDerives
-    val __sealedOneofEmptyExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.sealedOneofEmptyExtends
-    var __lazyUtf8StringFields: _root_.scala.Option[_root_.scala.Boolean] = _message__.lazyUtf8StringFields
-    var __sealedOneofStyle: _root_.scala.Option[_root_.scalapb.options.MessageOptions.SealedOneofStyle] = _message__.sealedOneofStyle
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.MessageOptions = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.options.MessageOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.MessageOptions = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.MessageOptions = {
+    val __extends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].`extends`
+    val __companionExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].companionExtends
+    val __annotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].annotations
+    var __type: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].`type`
+    val __companionAnnotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].companionAnnotations
+    val __sealedOneofExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].sealedOneofExtends
+    var __noBox: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].noBox
+    val __unknownFieldsAnnotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].unknownFieldsAnnotations
+    var __noDefaultValuesInConstructor: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].noDefaultValuesInConstructor
+    val __sealedOneofCompanionExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].sealedOneofCompanionExtends
+    val __derives: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].derives
+    val __sealedOneofDerives: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].sealedOneofDerives
+    val __sealedOneofEmptyExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].sealedOneofEmptyExtends
+    var __lazyUtf8StringFields: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].lazyUtf8StringFields
+    var __sealedOneofStyle: _root_.scala.Option[_root_.scalapb.options.MessageOptions.SealedOneofStyle] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.MessageOptions].sealedOneofStyle
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.MessageOptions].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.MessageOptions].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

@@ -90,42 +90,13 @@ final case class EnumValueDescriptorProto(
 
 object EnumValueDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __number: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.EnumValueOptions] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 10 =>
-          __name = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 16 =>
-          __number = _root_.scala.Option(_input__.readInt32())
-        case 26 =>
-          __options = _root_.scala.Option(__options.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.EnumValueOptions](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto(
-        name = __name,
-        number = __number,
-        options = __options,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _message__.name
-    var __number: _root_.scala.Option[_root_.scala.Int] = _message__.number
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.EnumValueOptions] = _message__.options
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto = {
+    var __name: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto].name
+    var __number: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto].number
+    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.EnumValueOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto].options
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

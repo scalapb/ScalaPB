@@ -327,105 +327,24 @@ final case class FieldOptions(
 @scala.annotation.nowarn("cat=deprecation")
 object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FieldOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FieldOptions] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions = {
-    var __ctype: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.CType] = _root_.scala.None
-    var __packed: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __jstype: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.JSType] = _root_.scala.None
-    var __lazy: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __unverifiedLazy: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __deprecated: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __weak: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __debugRedact: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __retention: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.OptionRetention] = _root_.scala.None
-    val __targets: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.OptionTargetType] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.OptionTargetType]
-    val __editionDefaults: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault]
-    var __features: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = _root_.scala.None
-    var __featureSupport: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport] = _root_.scala.None
-    val __uninterpretedOption: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 8 =>
-          __ctype = _root_.scala.Option(_root_.com.google.protobuf.descriptor.FieldOptions.CType.fromValue(_input__.readEnum()))
-        case 16 =>
-          __packed = _root_.scala.Option(_input__.readBool())
-        case 48 =>
-          __jstype = _root_.scala.Option(_root_.com.google.protobuf.descriptor.FieldOptions.JSType.fromValue(_input__.readEnum()))
-        case 40 =>
-          __lazy = _root_.scala.Option(_input__.readBool())
-        case 120 =>
-          __unverifiedLazy = _root_.scala.Option(_input__.readBool())
-        case 24 =>
-          __deprecated = _root_.scala.Option(_input__.readBool())
-        case 80 =>
-          __weak = _root_.scala.Option(_input__.readBool())
-        case 128 =>
-          __debugRedact = _root_.scala.Option(_input__.readBool())
-        case 136 =>
-          __retention = _root_.scala.Option(_root_.com.google.protobuf.descriptor.FieldOptions.OptionRetention.fromValue(_input__.readEnum()))
-        case 152 =>
-          __targets += _root_.com.google.protobuf.descriptor.FieldOptions.OptionTargetType.fromValue(_input__.readEnum())
-        case 154 => {
-          val length = _input__.readRawVarint32()
-          val oldLimit = _input__.pushLimit(length)
-          while (_input__.getBytesUntilLimit > 0) {
-            __targets += _root_.com.google.protobuf.descriptor.FieldOptions.OptionTargetType.fromValue(_input__.readEnum())
-          }
-          _input__.popLimit(oldLimit)
-        }
-        case 162 =>
-          __editionDefaults += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault](_input__)
-        case 170 =>
-          __features = _root_.scala.Option(__features.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FeatureSet](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 178 =>
-          __featureSupport = _root_.scala.Option(__featureSupport.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 7994 =>
-          __uninterpretedOption += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.UninterpretedOption](_input__)
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.com.google.protobuf.descriptor.FieldOptions(
-        ctype = __ctype,
-        packed = __packed,
-        jstype = __jstype,
-        `lazy` = __lazy,
-        unverifiedLazy = __unverifiedLazy,
-        deprecated = __deprecated,
-        weak = __weak,
-        debugRedact = __debugRedact,
-        retention = __retention,
-        targets = __targets.result(),
-        editionDefaults = __editionDefaults.result(),
-        features = __features,
-        featureSupport = __featureSupport,
-        uninterpretedOption = __uninterpretedOption.result(),
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FieldOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions = {
-    var __ctype: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.CType] = _message__.ctype
-    var __packed: _root_.scala.Option[_root_.scala.Boolean] = _message__.packed
-    var __jstype: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.JSType] = _message__.jstype
-    var __lazy: _root_.scala.Option[_root_.scala.Boolean] = _message__.`lazy`
-    var __unverifiedLazy: _root_.scala.Option[_root_.scala.Boolean] = _message__.unverifiedLazy
-    var __deprecated: _root_.scala.Option[_root_.scala.Boolean] = _message__.deprecated
-    var __weak: _root_.scala.Option[_root_.scala.Boolean] = _message__.weak
-    var __debugRedact: _root_.scala.Option[_root_.scala.Boolean] = _message__.debugRedact
-    var __retention: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.OptionRetention] = _message__.retention
-    val __targets: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.OptionTargetType] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.OptionTargetType] ++= _message__.targets
-    val __editionDefaults: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault] ++= _message__.editionDefaults
-    var __features: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = _message__.features
-    var __featureSupport: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport] = _message__.featureSupport
-    val __uninterpretedOption: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] ++= _message__.uninterpretedOption
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FieldOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FieldOptions = {
+    var __ctype: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.CType] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].ctype
+    var __packed: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].packed
+    var __jstype: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.JSType] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].jstype
+    var __lazy: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].`lazy`
+    var __unverifiedLazy: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].unverifiedLazy
+    var __deprecated: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].deprecated
+    var __weak: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].weak
+    var __debugRedact: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].debugRedact
+    var __retention: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.OptionRetention] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].retention
+    val __targets: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.OptionTargetType] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.OptionTargetType] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.OptionTargetType] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].targets
+    val __editionDefaults: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].editionDefaults
+    var __features: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].features
+    var __featureSupport: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].featureSupport
+    val __uninterpretedOption: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].uninterpretedOption
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -899,37 +818,12 @@ object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.
   
   object EditionDefault extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault = {
-      var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _root_.scala.None
-      var __value: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-      var _done__ = false
-      while (!_done__) {
-        val _tag__ = _input__.readTag()
-        _tag__ match {
-          case 0 => _done__ = true
-          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-          case 24 =>
-            __edition = _root_.scala.Option(_root_.com.google.protobuf.descriptor.Edition.fromValue(_input__.readEnum()))
-          case 18 =>
-            __value = _root_.scala.Option(_input__.readStringRequireUtf8())
-          case tag =>
-            if (_unknownFields__ == null) {
-              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-            }
-            val _ = _unknownFields__.parseField(tag, _input__)
-        }
-      }
-      _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault(
-          edition = __edition,
-          value = __value,
-          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-      )
-    }
-    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault = {
-      var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _message__.edition
-      var __value: _root_.scala.Option[_root_.scala.Predef.String] = _message__.value
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault = __parseFrom(_input__, null)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault = {
+      var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault].edition
+      var __value: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault].value
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault].unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()
@@ -1124,52 +1018,15 @@ object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.
   
   object FeatureSupport extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport = {
-      var __editionIntroduced: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _root_.scala.None
-      var __editionDeprecated: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _root_.scala.None
-      var __deprecationWarning: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      var __editionRemoved: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _root_.scala.None
-      var __removalError: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-      var _done__ = false
-      while (!_done__) {
-        val _tag__ = _input__.readTag()
-        _tag__ match {
-          case 0 => _done__ = true
-          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-          case 8 =>
-            __editionIntroduced = _root_.scala.Option(_root_.com.google.protobuf.descriptor.Edition.fromValue(_input__.readEnum()))
-          case 16 =>
-            __editionDeprecated = _root_.scala.Option(_root_.com.google.protobuf.descriptor.Edition.fromValue(_input__.readEnum()))
-          case 26 =>
-            __deprecationWarning = _root_.scala.Option(_input__.readStringRequireUtf8())
-          case 32 =>
-            __editionRemoved = _root_.scala.Option(_root_.com.google.protobuf.descriptor.Edition.fromValue(_input__.readEnum()))
-          case 42 =>
-            __removalError = _root_.scala.Option(_input__.readStringRequireUtf8())
-          case tag =>
-            if (_unknownFields__ == null) {
-              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-            }
-            val _ = _unknownFields__.parseField(tag, _input__)
-        }
-      }
-      _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport(
-          editionIntroduced = __editionIntroduced,
-          editionDeprecated = __editionDeprecated,
-          deprecationWarning = __deprecationWarning,
-          editionRemoved = __editionRemoved,
-          removalError = __removalError,
-          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-      )
-    }
-    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport = {
-      var __editionIntroduced: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _message__.editionIntroduced
-      var __editionDeprecated: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _message__.editionDeprecated
-      var __deprecationWarning: _root_.scala.Option[_root_.scala.Predef.String] = _message__.deprecationWarning
-      var __editionRemoved: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _message__.editionRemoved
-      var __removalError: _root_.scala.Option[_root_.scala.Predef.String] = _message__.removalError
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport = __parseFrom(_input__, null)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport = {
+      var __editionIntroduced: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport].editionIntroduced
+      var __editionDeprecated: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport].editionDeprecated
+      var __deprecationWarning: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport].deprecationWarning
+      var __editionRemoved: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport].editionRemoved
+      var __removalError: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport].removalError
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport].unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

@@ -271,77 +271,20 @@ final case class Field(
 
 object Field extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.`type`.Field] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.`type`.Field] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Field = {
-    var __kind: _root_.com.google.protobuf.`type`.Field.Kind = _root_.com.google.protobuf.`type`.Field.Kind.TYPE_UNKNOWN
-    var __cardinality: _root_.com.google.protobuf.`type`.Field.Cardinality = _root_.com.google.protobuf.`type`.Field.Cardinality.CARDINALITY_UNKNOWN
-    var __number: _root_.scala.Int = 0
-    var __name: _root_.scala.Predef.String = ""
-    var __typeUrl: _root_.scala.Predef.String = ""
-    var __oneofIndex: _root_.scala.Int = 0
-    var __packed: _root_.scala.Boolean = false
-    val __options: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto]
-    var __jsonName: _root_.scala.Predef.String = ""
-    var __defaultValue: _root_.scala.Predef.String = ""
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 8 =>
-          __kind = _root_.com.google.protobuf.`type`.Field.Kind.fromValue(_input__.readEnum())
-        case 16 =>
-          __cardinality = _root_.com.google.protobuf.`type`.Field.Cardinality.fromValue(_input__.readEnum())
-        case 24 =>
-          __number = _input__.readInt32()
-        case 34 =>
-          __name = _input__.readStringRequireUtf8()
-        case 50 =>
-          __typeUrl = _input__.readStringRequireUtf8()
-        case 56 =>
-          __oneofIndex = _input__.readInt32()
-        case 64 =>
-          __packed = _input__.readBool()
-        case 74 =>
-          __options += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.`type`.OptionProto](_input__)
-        case 82 =>
-          __jsonName = _input__.readStringRequireUtf8()
-        case 90 =>
-          __defaultValue = _input__.readStringRequireUtf8()
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.com.google.protobuf.`type`.Field(
-        kind = __kind,
-        cardinality = __cardinality,
-        number = __number,
-        name = __name,
-        typeUrl = __typeUrl,
-        oneofIndex = __oneofIndex,
-        packed = __packed,
-        options = __options.result(),
-        jsonName = __jsonName,
-        defaultValue = __defaultValue,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.com.google.protobuf.`type`.Field, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Field = {
-    var __kind: _root_.com.google.protobuf.`type`.Field.Kind = _message__.kind
-    var __cardinality: _root_.com.google.protobuf.`type`.Field.Cardinality = _message__.cardinality
-    var __number: _root_.scala.Int = _message__.number
-    var __name: _root_.scala.Predef.String = _message__.name
-    var __typeUrl: _root_.scala.Predef.String = _message__.typeUrl
-    var __oneofIndex: _root_.scala.Int = _message__.oneofIndex
-    var __packed: _root_.scala.Boolean = _message__.packed
-    val __options: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] ++= _message__.options
-    var __jsonName: _root_.scala.Predef.String = _message__.jsonName
-    var __defaultValue: _root_.scala.Predef.String = _message__.defaultValue
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Field = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.`type`.Field, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Field = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.`type`.Field = {
+    var __kind: _root_.com.google.protobuf.`type`.Field.Kind = if (_base__ == null) _root_.com.google.protobuf.`type`.Field.Kind.TYPE_UNKNOWN else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].kind
+    var __cardinality: _root_.com.google.protobuf.`type`.Field.Cardinality = if (_base__ == null) _root_.com.google.protobuf.`type`.Field.Cardinality.CARDINALITY_UNKNOWN else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].cardinality
+    var __number: _root_.scala.Int = if (_base__ == null) 0 else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].number
+    var __name: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].name
+    var __typeUrl: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].typeUrl
+    var __oneofIndex: _root_.scala.Int = if (_base__ == null) 0 else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].oneofIndex
+    var __packed: _root_.scala.Boolean = if (_base__ == null) false else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].packed
+    val __options: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].options
+    var __jsonName: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].jsonName
+    var __defaultValue: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].defaultValue
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

@@ -181,62 +181,17 @@ object UninterpretedOption extends scalapb.GeneratedMessageCompanion[_root_.com.
     aggregateValue = if (javaPbSource.hasAggregateValue) Some(javaPbSource.getAggregateValue) else _root_.scala.None,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.UninterpretedOption = {
-    val __name: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart]
-    var __identifierValue: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __positiveIntValue: _root_.scala.Option[_root_.scala.Long] = _root_.scala.None
-    var __negativeIntValue: _root_.scala.Option[_root_.scala.Long] = _root_.scala.None
-    var __doubleValue: _root_.scala.Option[_root_.scala.Double] = _root_.scala.None
-    var __stringValue: _root_.scala.Option[_root_.com.google.protobuf.ByteString] = _root_.scala.None
-    var __aggregateValue: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 18 =>
-          __name += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart](_input__)
-        case 26 =>
-          __identifierValue = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 32 =>
-          __positiveIntValue = _root_.scala.Option(_input__.readUInt64())
-        case 40 =>
-          __negativeIntValue = _root_.scala.Option(_input__.readInt64())
-        case 49 =>
-          __doubleValue = _root_.scala.Option(_input__.readDouble())
-        case 58 =>
-          __stringValue = _root_.scala.Option(_input__.readBytes())
-        case 66 =>
-          __aggregateValue = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.com.google.protobuf.descriptor.UninterpretedOption(
-        name = __name.result(),
-        identifierValue = __identifierValue,
-        positiveIntValue = __positiveIntValue,
-        negativeIntValue = __negativeIntValue,
-        doubleValue = __doubleValue,
-        stringValue = __stringValue,
-        aggregateValue = __aggregateValue,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.UninterpretedOption, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.UninterpretedOption = {
-    val __name: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart] ++= _message__.name
-    var __identifierValue: _root_.scala.Option[_root_.scala.Predef.String] = _message__.identifierValue
-    var __positiveIntValue: _root_.scala.Option[_root_.scala.Long] = _message__.positiveIntValue
-    var __negativeIntValue: _root_.scala.Option[_root_.scala.Long] = _message__.negativeIntValue
-    var __doubleValue: _root_.scala.Option[_root_.scala.Double] = _message__.doubleValue
-    var __stringValue: _root_.scala.Option[_root_.com.google.protobuf.ByteString] = _message__.stringValue
-    var __aggregateValue: _root_.scala.Option[_root_.scala.Predef.String] = _message__.aggregateValue
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.UninterpretedOption = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.UninterpretedOption, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.UninterpretedOption = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.UninterpretedOption = {
+    val __name: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption].name
+    var __identifierValue: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption].identifierValue
+    var __positiveIntValue: _root_.scala.Option[_root_.scala.Long] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption].positiveIntValue
+    var __negativeIntValue: _root_.scala.Option[_root_.scala.Long] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption].negativeIntValue
+    var __doubleValue: _root_.scala.Option[_root_.scala.Double] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption].doubleValue
+    var __stringValue: _root_.scala.Option[_root_.com.google.protobuf.ByteString] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption].stringValue
+    var __aggregateValue: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption].aggregateValue
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -401,11 +356,13 @@ object UninterpretedOption extends scalapb.GeneratedMessageCompanion[_root_.com.
       isExtension = javaPbSource.getIsExtension.booleanValue,
       unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart = {
-      var __requiredFields0: _root_.scala.Long = 0x3L
-      var __namePart: _root_.scala.Predef.String = ""
-      var __isExtension: _root_.scala.Boolean = false
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart = __parseFrom(_input__, null)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart = {
+      var __requiredFields0: _root_.scala.Long = if (_base__ == null) 0x3L else 0L
+      var __namePart: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart].namePart
+      var __isExtension: _root_.scala.Boolean = if (_base__ == null) false else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart].isExtension
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart].unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()
@@ -426,33 +383,6 @@ object UninterpretedOption extends scalapb.GeneratedMessageCompanion[_root_.com.
         }
       }
       if (__requiredFields0 != 0L) { throw _root_.scalapb.LiteParser.missingRequiredFields(scalaDescriptor, _root_.scala.Array[_root_.scala.Long](__requiredFields0)) }
-      _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart(
-          namePart = __namePart,
-          isExtension = __isExtension,
-          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-      )
-    }
-    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart = {
-      var __namePart: _root_.scala.Predef.String = _message__.namePart
-      var __isExtension: _root_.scala.Boolean = _message__.isExtension
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
-      var _done__ = false
-      while (!_done__) {
-        val _tag__ = _input__.readTag()
-        _tag__ match {
-          case 0 => _done__ = true
-          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-          case 10 =>
-            __namePart = _input__.readStringRequireUtf8()
-          case 16 =>
-            __isExtension = _input__.readBool()
-          case tag =>
-            if (_unknownFields__ == null) {
-              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-            }
-            val _ = _unknownFields__.parseField(tag, _input__)
-        }
-      }
       _root_.com.google.protobuf.descriptor.UninterpretedOption.NamePart(
           namePart = __namePart,
           isExtension = __isExtension,

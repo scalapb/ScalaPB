@@ -260,82 +260,21 @@ final case class LazyFieldsNonAscii(
 
 object LazyFieldsNonAscii extends scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.LazyFieldsNonAscii] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.LazyFieldsNonAscii] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LazyFieldsNonAscii = {
-    var __s1: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s2: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s3: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s4: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s5: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s6: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s7: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s8: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s9: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s10: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __nested: _root_.scala.Option[_root_.scalapb.perf.protos.LazyFieldsNonAscii] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 10 =>
-          __s1 = _root_.scalapb.LiteParser.readUtf8Bytes(_input__)
-        case 18 =>
-          __s2 = _root_.scalapb.LiteParser.readUtf8Bytes(_input__)
-        case 26 =>
-          __s3 = _root_.scalapb.LiteParser.readUtf8Bytes(_input__)
-        case 34 =>
-          __s4 = _root_.scalapb.LiteParser.readUtf8Bytes(_input__)
-        case 42 =>
-          __s5 = _root_.scalapb.LiteParser.readUtf8Bytes(_input__)
-        case 50 =>
-          __s6 = _root_.scalapb.LiteParser.readUtf8Bytes(_input__)
-        case 58 =>
-          __s7 = _root_.scalapb.LiteParser.readUtf8Bytes(_input__)
-        case 66 =>
-          __s8 = _root_.scalapb.LiteParser.readUtf8Bytes(_input__)
-        case 74 =>
-          __s9 = _root_.scalapb.LiteParser.readUtf8Bytes(_input__)
-        case 82 =>
-          __s10 = _root_.scalapb.LiteParser.readUtf8Bytes(_input__)
-        case 90 =>
-          __nested = _root_.scala.Option(__nested.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.perf.protos.LazyFieldsNonAscii](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.scalapb.perf.protos.LazyFieldsNonAscii(
-        s1 = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s1.toCustom(__s1),
-        s2 = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s2.toCustom(__s2),
-        s3 = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s3.toCustom(__s3),
-        s4 = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s4.toCustom(__s4),
-        s5 = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s5.toCustom(__s5),
-        s6 = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s6.toCustom(__s6),
-        s7 = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s7.toCustom(__s7),
-        s8 = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s8.toCustom(__s8),
-        s9 = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s9.toCustom(__s9),
-        s10 = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s10.toCustom(__s10),
-        nested = __nested,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.scalapb.perf.protos.LazyFieldsNonAscii, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LazyFieldsNonAscii = {
-    var __s1: _root_.com.google.protobuf.ByteString = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s1.toBase(_message__.s1)
-    var __s2: _root_.com.google.protobuf.ByteString = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s2.toBase(_message__.s2)
-    var __s3: _root_.com.google.protobuf.ByteString = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s3.toBase(_message__.s3)
-    var __s4: _root_.com.google.protobuf.ByteString = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s4.toBase(_message__.s4)
-    var __s5: _root_.com.google.protobuf.ByteString = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s5.toBase(_message__.s5)
-    var __s6: _root_.com.google.protobuf.ByteString = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s6.toBase(_message__.s6)
-    var __s7: _root_.com.google.protobuf.ByteString = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s7.toBase(_message__.s7)
-    var __s8: _root_.com.google.protobuf.ByteString = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s8.toBase(_message__.s8)
-    var __s9: _root_.com.google.protobuf.ByteString = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s9.toBase(_message__.s9)
-    var __s10: _root_.com.google.protobuf.ByteString = _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s10.toBase(_message__.s10)
-    var __nested: _root_.scala.Option[_root_.scalapb.perf.protos.LazyFieldsNonAscii] = _message__.nested
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LazyFieldsNonAscii = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.perf.protos.LazyFieldsNonAscii, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LazyFieldsNonAscii = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.perf.protos.LazyFieldsNonAscii = {
+    var __s1: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s1.toBase(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].s1)
+    var __s2: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s2.toBase(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].s2)
+    var __s3: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s3.toBase(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].s3)
+    var __s4: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s4.toBase(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].s4)
+    var __s5: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s5.toBase(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].s5)
+    var __s6: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s6.toBase(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].s6)
+    var __s7: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s7.toBase(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].s7)
+    var __s8: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s8.toBase(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].s8)
+    var __s9: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s9.toBase(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].s9)
+    var __s10: _root_.com.google.protobuf.ByteString = if (_base__ == null) _root_.com.google.protobuf.ByteString.EMPTY else _root_.scalapb.perf.protos.LazyFieldsNonAscii._typemapper_s10.toBase(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].s10)
+    var __nested: _root_.scala.Option[_root_.scalapb.perf.protos.LazyFieldsNonAscii] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].nested
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.perf.protos.LazyFieldsNonAscii].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

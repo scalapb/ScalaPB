@@ -140,57 +140,16 @@ final case class MethodDescriptorProto(
 
 object MethodDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.MethodDescriptorProto] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.MethodDescriptorProto] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.MethodDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __inputType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __outputType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.MethodOptions] = _root_.scala.None
-    var __clientStreaming: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __serverStreaming: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 10 =>
-          __name = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 18 =>
-          __inputType = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 26 =>
-          __outputType = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 34 =>
-          __options = _root_.scala.Option(__options.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.MethodOptions](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 40 =>
-          __clientStreaming = _root_.scala.Option(_input__.readBool())
-        case 48 =>
-          __serverStreaming = _root_.scala.Option(_input__.readBool())
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.com.google.protobuf.descriptor.MethodDescriptorProto(
-        name = __name,
-        inputType = __inputType,
-        outputType = __outputType,
-        options = __options,
-        clientStreaming = __clientStreaming,
-        serverStreaming = __serverStreaming,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.MethodDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.MethodDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _message__.name
-    var __inputType: _root_.scala.Option[_root_.scala.Predef.String] = _message__.inputType
-    var __outputType: _root_.scala.Option[_root_.scala.Predef.String] = _message__.outputType
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.MethodOptions] = _message__.options
-    var __clientStreaming: _root_.scala.Option[_root_.scala.Boolean] = _message__.clientStreaming
-    var __serverStreaming: _root_.scala.Option[_root_.scala.Boolean] = _message__.serverStreaming
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.MethodDescriptorProto = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.MethodDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.MethodDescriptorProto = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.MethodDescriptorProto = {
+    var __name: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.MethodDescriptorProto].name
+    var __inputType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.MethodDescriptorProto].inputType
+    var __outputType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.MethodDescriptorProto].outputType
+    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.MethodOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.MethodDescriptorProto].options
+    var __clientStreaming: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.MethodDescriptorProto].clientStreaming
+    var __serverStreaming: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.MethodDescriptorProto].serverStreaming
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.MethodDescriptorProto].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.MethodDescriptorProto].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

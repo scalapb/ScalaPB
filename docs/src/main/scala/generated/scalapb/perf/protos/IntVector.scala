@@ -69,40 +69,11 @@ final case class IntVector(
 
 object IntVector extends scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.IntVector] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.IntVector] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.IntVector = {
-    val __ints: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 8 =>
-          __ints += _input__.readInt32()
-        case 10 => {
-          val length = _input__.readRawVarint32()
-          val oldLimit = _input__.pushLimit(length)
-          while (_input__.getBytesUntilLimit > 0) {
-            __ints += _input__.readInt32()
-          }
-          _input__.popLimit(oldLimit)
-        }
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.scalapb.perf.protos.IntVector(
-        ints = __ints.result(),
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.scalapb.perf.protos.IntVector, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.IntVector = {
-    val __ints: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _message__.ints
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.IntVector = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.perf.protos.IntVector, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.IntVector = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.perf.protos.IntVector = {
+    val __ints: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _base__.asInstanceOf[_root_.scalapb.perf.protos.IntVector].ints
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.perf.protos.IntVector].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.perf.protos.IntVector].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

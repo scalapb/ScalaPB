@@ -336,113 +336,24 @@ object FileDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com.
     edition = if (javaPbSource.hasEdition) Some(_root_.com.google.protobuf.descriptor.Edition.fromJavaValue(javaPbSource.getEdition)) else _root_.scala.None,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FileDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __package: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    val __dependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    val __publicDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int]
-    val __weakDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int]
-    val __optionDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    val __messageType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto]
-    val __enumType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto]
-    val __service: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto]
-    val __extension: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto]
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FileOptions] = _root_.scala.None
-    var __sourceCodeInfo: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SourceCodeInfo] = _root_.scala.None
-    var __syntax: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 10 =>
-          __name = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 18 =>
-          __package = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 26 =>
-          __dependency += _input__.readStringRequireUtf8()
-        case 80 =>
-          __publicDependency += _input__.readInt32()
-        case 82 => {
-          val length = _input__.readRawVarint32()
-          val oldLimit = _input__.pushLimit(length)
-          while (_input__.getBytesUntilLimit > 0) {
-            __publicDependency += _input__.readInt32()
-          }
-          _input__.popLimit(oldLimit)
-        }
-        case 88 =>
-          __weakDependency += _input__.readInt32()
-        case 90 => {
-          val length = _input__.readRawVarint32()
-          val oldLimit = _input__.pushLimit(length)
-          while (_input__.getBytesUntilLimit > 0) {
-            __weakDependency += _input__.readInt32()
-          }
-          _input__.popLimit(oldLimit)
-        }
-        case 122 =>
-          __optionDependency += _input__.readStringRequireUtf8()
-        case 34 =>
-          __messageType += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.DescriptorProto](_input__)
-        case 42 =>
-          __enumType += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.EnumDescriptorProto](_input__)
-        case 50 =>
-          __service += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto](_input__)
-        case 58 =>
-          __extension += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FieldDescriptorProto](_input__)
-        case 66 =>
-          __options = _root_.scala.Option(__options.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FileOptions](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 74 =>
-          __sourceCodeInfo = _root_.scala.Option(__sourceCodeInfo.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.SourceCodeInfo](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-        case 98 =>
-          __syntax = _root_.scala.Option(_input__.readStringRequireUtf8())
-        case 112 =>
-          __edition = _root_.scala.Option(_root_.com.google.protobuf.descriptor.Edition.fromValue(_input__.readEnum()))
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.com.google.protobuf.descriptor.FileDescriptorProto(
-        name = __name,
-        `package` = __package,
-        dependency = __dependency.result(),
-        publicDependency = __publicDependency.result(),
-        weakDependency = __weakDependency.result(),
-        optionDependency = __optionDependency.result(),
-        messageType = __messageType.result(),
-        enumType = __enumType.result(),
-        service = __service.result(),
-        extension = __extension.result(),
-        options = __options,
-        sourceCodeInfo = __sourceCodeInfo,
-        syntax = __syntax,
-        edition = __edition,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FileDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FileDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _message__.name
-    var __package: _root_.scala.Option[_root_.scala.Predef.String] = _message__.`package`
-    val __dependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.dependency
-    val __publicDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _message__.publicDependency
-    val __weakDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _message__.weakDependency
-    val __optionDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.optionDependency
-    val __messageType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] ++= _message__.messageType
-    val __enumType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] ++= _message__.enumType
-    val __service: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto] ++= _message__.service
-    val __extension: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] ++= _message__.extension
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FileOptions] = _message__.options
-    var __sourceCodeInfo: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SourceCodeInfo] = _message__.sourceCodeInfo
-    var __syntax: _root_.scala.Option[_root_.scala.Predef.String] = _message__.syntax
-    var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _message__.edition
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FileDescriptorProto = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FileDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FileDescriptorProto = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FileDescriptorProto = {
+    var __name: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].name
+    var __package: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].`package`
+    val __dependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].dependency
+    val __publicDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].publicDependency
+    val __weakDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].weakDependency
+    val __optionDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].optionDependency
+    val __messageType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].messageType
+    val __enumType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].enumType
+    val __service: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].service
+    val __extension: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].extension
+    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FileOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].options
+    var __sourceCodeInfo: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SourceCodeInfo] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].sourceCodeInfo
+    var __syntax: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].syntax
+    var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].edition
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileDescriptorProto].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

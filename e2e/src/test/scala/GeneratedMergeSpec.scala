@@ -1,4 +1,4 @@
-import com.google.protobuf.{CodedInputStream, CodedOutputStream}
+import com.google.protobuf.{CodedInputStream, CodedOutputStream, InvalidProtocolBufferException}
 import com.thesamet.proto.e2e.merge_performance.{MergeHolder, MergeRequired}
 import com.thesamet.proto.e2e.one_of.OneofTest
 import org.scalatest.flatspec.AnyFlatSpec
@@ -45,4 +45,24 @@ class GeneratedMergeSpec extends AnyFlatSpec with Matchers {
       CodedInputStream.newInstance(replacement.toByteArray)
     ) mustBe replacement
   }
+
+  it should "keep fresh parsing independent of a previous merge" in {
+    val base = MergeRequired(id = 7, label = Some("old"), values = Vector(1, 2))
+    MergeRequired.merge(base, CodedInputStream.newInstance(Array.emptyByteArray)) mustBe base
+    intercept[InvalidProtocolBufferException](MergeRequired.parseFrom(Array.emptyByteArray))
+    MergeRequired.parseFrom(wire(_.writeInt32(1, 8))) mustBe MergeRequired(id = 8)
+  }
+
+  it should "distinguish boxed value-class seeds from fresh parsing" in {
+    import com.thesamet.proto.e2e.sealed_oneof_extends.universal.BasketBallPlayer
+    for (value <- Seq(0, 7)) {
+      val base = BasketBallPlayer(value)
+      BasketBallPlayer.merge(base, CodedInputStream.newInstance(Array.emptyByteArray)) mustBe base
+      BasketBallPlayer.merge(base, CodedInputStream.newInstance(wire(_.writeInt32(1, 0)))) mustBe
+        BasketBallPlayer(0)
+    }
+    BasketBallPlayer.parseFrom(Array.emptyByteArray) mustBe BasketBallPlayer(0)
+    BasketBallPlayer.parseFrom(wire(_.writeInt32(1, 9))) mustBe BasketBallPlayer(9)
+  }
+
 }

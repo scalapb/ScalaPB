@@ -4,7 +4,6 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
-- Generate direct message merge parsers to avoid serializing and reparsing accumulated message fields, and accept fragments whose required fields are already supplied by the existing message. Regenerate sources to enable this optimization.
 - Refresh documentation examples, proto3 presence guidance and migration instructions;
   organize customization guides and preserve links to moved sections.
 - Include missing required-field names in binary parse errors, including fields required through auxiliary ScalaPB options.
@@ -42,6 +41,8 @@ Maintenance branches mirror the corresponding entries from this file.
 - Ignore explicitly reserved field names when parsing protobuf text format.
 
 - Implement gRPC `Drainable` in `ProtoInputStream` to avoid intermediate copying while correctly consuming the stream (#2055).
+
+- Share one generated parser between fresh parsing and message merging, avoiding serialization/reparse amplification without duplicating the tag loop. Merge fragments can reuse required fields from the existing message. Regenerate sources to enable this optimization.
 
 - Add message-level `sealed_oneof_style` (`INFER`, `WITH_EMPTY`, `OPTIONAL`) to
   enable sealed oneofs without renaming protobuf oneofs. Existing name-based

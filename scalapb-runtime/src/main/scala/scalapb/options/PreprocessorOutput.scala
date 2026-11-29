@@ -61,32 +61,11 @@ final case class PreprocessorOutput(
 
 object PreprocessorOutput extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.PreprocessorOutput] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.PreprocessorOutput] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput = {
-    val __optionsByFile: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions]] = _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 10 =>
-          __optionsByFile += _root_.scalapb.options.PreprocessorOutput._typemapper_optionsByFile.toCustom(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry](_input__))
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.scalapb.options.PreprocessorOutput(
-        optionsByFile = __optionsByFile.result(),
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.scalapb.options.PreprocessorOutput, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput = {
-    val __optionsByFile: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions]] = _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions] ++= _message__.optionsByFile
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.options.PreprocessorOutput, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.PreprocessorOutput = {
+    val __optionsByFile: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions]] = if (_base__ == null) _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions] else _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions] ++= _base__.asInstanceOf[_root_.scalapb.options.PreprocessorOutput].optionsByFile
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.PreprocessorOutput].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.PreprocessorOutput].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -203,37 +182,12 @@ object PreprocessorOutput extends scalapb.GeneratedMessageCompanion[_root_.scala
   
   object OptionsByFileEntry extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry = {
-      var __key: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      var __value: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions] = _root_.scala.None
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-      var _done__ = false
-      while (!_done__) {
-        val _tag__ = _input__.readTag()
-        _tag__ match {
-          case 0 => _done__ = true
-          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-          case 10 =>
-            __key = _root_.scala.Option(_input__.readStringRequireUtf8())
-          case 18 =>
-            __value = _root_.scala.Option(__value.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.ScalaPbOptions](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
-          case tag =>
-            if (_unknownFields__ == null) {
-              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-            }
-            val _ = _unknownFields__.parseField(tag, _input__)
-        }
-      }
-      _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry(
-          key = __key,
-          value = __value,
-          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-      )
-    }
-    override def merge(`_message__`: _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry = {
-      var __key: _root_.scala.Option[_root_.scala.Predef.String] = _message__.key
-      var __value: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions] = _message__.value
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry = __parseFrom(_input__, null)
+    override def merge(`_message__`: _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry = {
+      var __key: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry].key
+      var __value: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry].value
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry].unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

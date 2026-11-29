@@ -101,42 +101,13 @@ final case class Person(
 
 object Person extends scalapb.GeneratedMessageCompanion[_root_.scalapb.docs.person.Person] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.docs.person.Person] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person = {
-    var __name: _root_.scala.Predef.String = ""
-    var __age: _root_.scala.Int = 0
-    val __addresses: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 10 =>
-          __name = _input__.readStringRequireUtf8()
-        case 16 =>
-          __age = _input__.readInt32()
-        case 26 =>
-          __addresses += _root_.scalapb.LiteParser.readMessage[_root_.scalapb.docs.person.Person.Address](_input__)
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.scalapb.docs.person.Person(
-        name = __name,
-        age = __age,
-        addresses = __addresses.result(),
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.scalapb.docs.person.Person, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person = {
-    var __name: _root_.scala.Predef.String = _message__.name
-    var __age: _root_.scala.Int = _message__.age
-    val __addresses: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address] ++= _message__.addresses
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.docs.person.Person, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.docs.person.Person = {
+    var __name: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.docs.person.Person].name
+    var __age: _root_.scala.Int = if (_base__ == null) 0 else _base__.asInstanceOf[_root_.scalapb.docs.person.Person].age
+    val __addresses: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address] ++= _base__.asInstanceOf[_root_.scalapb.docs.person.Person].addresses
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.docs.person.Person].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.docs.person.Person].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -331,42 +302,13 @@ object Person extends scalapb.GeneratedMessageCompanion[_root_.scalapb.docs.pers
   
   object Address extends scalapb.GeneratedMessageCompanion[_root_.scalapb.docs.person.Person.Address] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.docs.person.Person.Address] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person.Address = {
-      var __addressType: _root_.scalapb.docs.person.Person.AddressType = _root_.scalapb.docs.person.Person.AddressType.HOME
-      var __street: _root_.scala.Predef.String = ""
-      var __city: _root_.scala.Predef.String = ""
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-      var _done__ = false
-      while (!_done__) {
-        val _tag__ = _input__.readTag()
-        _tag__ match {
-          case 0 => _done__ = true
-          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-          case 8 =>
-            __addressType = _root_.scalapb.docs.person.Person.AddressType.fromValue(_input__.readEnum())
-          case 18 =>
-            __street = _input__.readStringRequireUtf8()
-          case 26 =>
-            __city = _input__.readStringRequireUtf8()
-          case tag =>
-            if (_unknownFields__ == null) {
-              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-            }
-            val _ = _unknownFields__.parseField(tag, _input__)
-        }
-      }
-      _root_.scalapb.docs.person.Person.Address(
-          addressType = __addressType,
-          street = __street,
-          city = __city,
-          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-      )
-    }
-    override def merge(`_message__`: _root_.scalapb.docs.person.Person.Address, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person.Address = {
-      var __addressType: _root_.scalapb.docs.person.Person.AddressType = _message__.addressType
-      var __street: _root_.scala.Predef.String = _message__.street
-      var __city: _root_.scala.Predef.String = _message__.city
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person.Address = __parseFrom(_input__, null)
+    override def merge(`_message__`: _root_.scalapb.docs.person.Person.Address, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person.Address = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.docs.person.Person.Address = {
+      var __addressType: _root_.scalapb.docs.person.Person.AddressType = if (_base__ == null) _root_.scalapb.docs.person.Person.AddressType.HOME else _base__.asInstanceOf[_root_.scalapb.docs.person.Person.Address].addressType
+      var __street: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.docs.person.Person.Address].street
+      var __city: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.docs.person.Person.Address].city
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.docs.person.Person.Address].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.docs.person.Person.Address].unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

@@ -24,7 +24,7 @@ private[compiler] class ParseFromGenerator(
       targetName: String,
       typeName: String,
       default: String,
-      accessor: String,
+      accessor: String => String,
       builder: String,
       isRepeated: Boolean
   )
@@ -39,7 +39,8 @@ private[compiler] class ParseFromGenerator(
           field.scalaName.asSymbol,
           s"_root_.scala.Option[${field.baseSingleScalaTypeName}]",
           C.None,
-          s"_root_.scala.Some(${toBaseTypeExpr(field)(s"_message__.${field.scalaName.asSymbol}", EnclosingType.None)})",
+          base =>
+            s"_root_.scala.Some(${toBaseTypeExpr(field)(s"$base.${field.scalaName.asSymbol}", EnclosingType.None)})",
           toCustomTypeExpr(field)(
             s"__${field.scalaName}.getOrElse(${field.getMessageType.scalaType.fullName}.defaultInstance)",
             EnclosingType.None
@@ -52,7 +53,7 @@ private[compiler] class ParseFromGenerator(
           field.scalaName.asSymbol,
           field.baseSingleScalaTypeName,
           defaultValueForGet(field, uncustomized = true),
-          toBaseTypeExpr(field)(s"_message__.${field.scalaName.asSymbol}", EnclosingType.None),
+          base => toBaseTypeExpr(field)(s"$base.${field.scalaName.asSymbol}", EnclosingType.None),
           toCustomTypeExpr(field)(s"__${field.scalaName}", EnclosingType.None),
           field.isRepeated
         )
@@ -62,21 +63,23 @@ private[compiler] class ParseFromGenerator(
         field.scalaName.asSymbol,
         field.scalaTypeName,
         defaultValueForDefaultInstance(field),
-        s"_message__.${field.scalaName.asSymbol}",
+        base => s"$base.${field.scalaName.asSymbol}",
         s"__${field.scalaName}",
         field.isRepeated
       )
     else {
-      val it =
-        if (field.collection.adapter.isDefined)
-          field.collection.iterator(s"_message__.${field.scalaName.asSymbol}", EnclosingType.None)
-        else s"_message__.${field.scalaName.asSymbol}"
       Field(
         s"__${field.scalaName}",
         field.scalaName.asSymbol,
         field.collection.builderType,
         field.collection.newBuilder,
-        s"${field.collection.newBuilder} ++= $it",
+        base => {
+          val it =
+            if (field.collection.adapter.isDefined)
+              field.collection.iterator(s"$base.${field.scalaName.asSymbol}", EnclosingType.None)
+            else s"$base.${field.scalaName.asSymbol}"
+          s"${field.collection.newBuilder} ++= $it"
+        },
         if (field.collection.adapter.isDefined)
           s"__${field.scalaName}.result().fold(throw _, identity(_))"
         else
@@ -90,7 +93,7 @@ private[compiler] class ParseFromGenerator(
       oneof.scalaName.name.asSymbol,
       oneof.scalaType.fullName,
       oneof.empty.fullName,
-      s"_message__.${oneof.scalaName.nameSymbol}",
+      base => s"$base.${oneof.scalaName.nameSymbol}",
       s"__${oneof.scalaName.name}",
       isRepeated = false
     )
@@ -101,7 +104,8 @@ private[compiler] class ParseFromGenerator(
               "unknownFields",
               "_root_.scalapb.UnknownFieldSet.Builder",
               "null",
-              "if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)",
+              base =>
+                s"if ($base.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder($base.unknownFields)",
               s"if (_unknownFields__ == null)${message.V.Then} _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()",
               false
             )
@@ -134,16 +138,15 @@ private[compiler] class ParseFromGenerator(
 
   val myFullScalaName = message.scalaType.fullName
 
-  def generateParseFrom(printer: FunctionalPrinter, merging: Boolean = false): FunctionalPrinter = {
+  def generateParseFrom(printer: FunctionalPrinter): FunctionalPrinter = {
     printer
       .add(
-        if (merging)
-          s"override def merge(`_message__`: $myFullScalaName, `_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = {"
-        else
-          s"def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = {"
+        s"def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = __parseFrom(_input__, null)",
+        s"override def merge(`_message__`: $myFullScalaName, `_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])",
+        s"private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): $myFullScalaName = {"
       )
       .indented(
-        _.when(requiredFieldMap.nonEmpty && !merging) { fp =>
+        _.when(requiredFieldMap.nonEmpty) { fp =>
           // Sets the bit 0...(n-1) inclusive to 1.
           def hexBits(n: Int): String = "0x%xL".format((0 to (n - 1)).map(i => (1L << i)).sum)
           val requiredFieldCount      = requiredFieldMap.size
@@ -152,15 +155,21 @@ private[compiler] class ParseFromGenerator(
             requiredFieldCount - 64 * fullWords
           )
           fp.print(bits.zipWithIndex) { case (fp, (bn, index)) =>
-            fp.add(s"var __requiredFields$index: _root_.scala.Long = $bn")
+            fp.add(
+              s"var __requiredFields$index: _root_.scala.Long = if (_base__ == null)${message.V.Then} $bn else 0L"
+            )
           }
         }
-          .print(fields)((fp, f) =>
+          .print(fields) { (fp, f) =>
+            // A nullable boxed seed handles both case classes and generated value classes.
+            // The cast is evaluated only when merging; fresh parsing allocates no seed wrapper.
+            val accessor =
+              f.accessor(s"_base__.asInstanceOf[$myFullScalaName]")
+            val keyword = if (f.isRepeated) "val" else "var"
             fp.add(
-              s"${if (f.isRepeated) "val"
-                else "var"} ${f.name}: ${f.typeName} = ${if (merging) f.accessor else f.default}"
+              s"$keyword ${f.name}: ${f.typeName} = if (_base__ == null)${message.V.Then} ${f.default} else $accessor"
             )
-          )
+          }
           .when(message.fields.exists(isClosedEnum)) { fp =>
             val fieldNumber =
               if (message.preservesUnknownFields) ", fieldNumber: _root_.scala.Int" else ""
@@ -245,7 +254,7 @@ private[compiler] class ParseFromGenerator(
                 } else if (field.isRepeated) s"__${field.scalaName} += $newVal"
                 else s"__${field.scalaName} = $newVal"
 
-              val update = if (!merging && (field.isRequired || field.noBoxRequired)) {
+              val update = if (field.isRequired || field.noBoxRequired) {
                 val fieldNumber = requiredFieldMap(field)
                 s"$updateOp\n__requiredFields${fieldNumber / 64} &= 0x${"%x".format(~(1L << fieldNumber))}L"
               } else updateOp
@@ -313,7 +322,7 @@ private[compiler] class ParseFromGenerator(
           )
           .add("  }")
           .add("}")
-          .when(requiredFieldMap.nonEmpty && !merging) { p =>
+          .when(requiredFieldMap.nonEmpty) { p =>
             val r = (0 until (requiredFieldMap.size + 63) / 64)
               .map(i => s"__requiredFields$i != 0L")
               .mkString(" || ")
@@ -338,7 +347,6 @@ private[compiler] object ParseFromGenerator {
   def generateParseFrom(implicits: DescriptorImplicits, pb: ProtobufGenerator, message: Descriptor)(
       fp: FunctionalPrinter
   ): FunctionalPrinter = {
-    val parser = new ParseFromGenerator(implicits, pb, message)
-    parser.generateParseFrom(parser.generateParseFrom(fp), merging = true)
+    new ParseFromGenerator(implicits, pb, message).generateParseFrom(fp)
   }
 }

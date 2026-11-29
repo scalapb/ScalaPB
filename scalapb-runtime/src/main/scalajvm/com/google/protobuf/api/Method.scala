@@ -260,67 +260,18 @@ object Method extends scalapb.GeneratedMessageCompanion[_root_.com.google.protob
     edition = javaPbSource.getEdition,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.api.Method = {
-    var __name: _root_.scala.Predef.String = ""
-    var __requestTypeUrl: _root_.scala.Predef.String = ""
-    var __requestStreaming: _root_.scala.Boolean = false
-    var __responseTypeUrl: _root_.scala.Predef.String = ""
-    var __responseStreaming: _root_.scala.Boolean = false
-    val __options: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto]
-    var __syntax: _root_.com.google.protobuf.`type`.Syntax = _root_.com.google.protobuf.`type`.Syntax.SYNTAX_PROTO2
-    var __edition: _root_.scala.Predef.String = ""
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
-    var _done__ = false
-    while (!_done__) {
-      val _tag__ = _input__.readTag()
-      _tag__ match {
-        case 0 => _done__ = true
-        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
-        case 10 =>
-          __name = _input__.readStringRequireUtf8()
-        case 18 =>
-          __requestTypeUrl = _input__.readStringRequireUtf8()
-        case 24 =>
-          __requestStreaming = _input__.readBool()
-        case 34 =>
-          __responseTypeUrl = _input__.readStringRequireUtf8()
-        case 40 =>
-          __responseStreaming = _input__.readBool()
-        case 50 =>
-          __options += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.`type`.OptionProto](_input__)
-        case 56 =>
-          __syntax = _root_.com.google.protobuf.`type`.Syntax.fromValue(_input__.readEnum())
-        case 66 =>
-          __edition = _input__.readStringRequireUtf8()
-        case tag =>
-          if (_unknownFields__ == null) {
-            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
-          }
-          val _ = _unknownFields__.parseField(tag, _input__)
-      }
-    }
-    _root_.com.google.protobuf.api.Method(
-        name = __name,
-        requestTypeUrl = __requestTypeUrl,
-        requestStreaming = __requestStreaming,
-        responseTypeUrl = __responseTypeUrl,
-        responseStreaming = __responseStreaming,
-        options = __options.result(),
-        syntax = __syntax,
-        edition = __edition,
-        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
-    )
-  }
-  override def merge(`_message__`: _root_.com.google.protobuf.api.Method, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.api.Method = {
-    var __name: _root_.scala.Predef.String = _message__.name
-    var __requestTypeUrl: _root_.scala.Predef.String = _message__.requestTypeUrl
-    var __requestStreaming: _root_.scala.Boolean = _message__.requestStreaming
-    var __responseTypeUrl: _root_.scala.Predef.String = _message__.responseTypeUrl
-    var __responseStreaming: _root_.scala.Boolean = _message__.responseStreaming
-    val __options: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] ++= _message__.options
-    var __syntax: _root_.com.google.protobuf.`type`.Syntax = _message__.syntax
-    var __edition: _root_.scala.Predef.String = _message__.edition
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.api.Method = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.api.Method, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.api.Method = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.api.Method = {
+    var __name: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.api.Method].name
+    var __requestTypeUrl: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.api.Method].requestTypeUrl
+    var __requestStreaming: _root_.scala.Boolean = if (_base__ == null) false else _base__.asInstanceOf[_root_.com.google.protobuf.api.Method].requestStreaming
+    var __responseTypeUrl: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.api.Method].responseTypeUrl
+    var __responseStreaming: _root_.scala.Boolean = if (_base__ == null) false else _base__.asInstanceOf[_root_.com.google.protobuf.api.Method].responseStreaming
+    val __options: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.api.Method].options
+    var __syntax: _root_.com.google.protobuf.`type`.Syntax = if (_base__ == null) _root_.com.google.protobuf.`type`.Syntax.SYNTAX_PROTO2 else _base__.asInstanceOf[_root_.com.google.protobuf.api.Method].syntax
+    var __edition: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.api.Method].edition
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.api.Method].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.api.Method].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
