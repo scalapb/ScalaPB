@@ -12,6 +12,10 @@ Uses sbt-projectmatrix for cross-builds across Scala 2.12, 2.13, 3 and JVM/JS/Na
 
 ## Backports and releases
 
+- `CHANGELOG.md` on `master` is authoritative for all release lines. Update its
+  corresponding maintenance-release section whenever changing release notes on
+  a maintenance branch, and keep the maintenance notes in sync.
+
 - Before implementing a maintenance-branch fix, fetch current upstream refs and inspect
   the affected code and history on `origin/master`. Do not rely on a stale local checkout.
 - Prefer `git cherry-pick -x` of existing fixes over recreating them. Identify related
