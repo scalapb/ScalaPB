@@ -194,6 +194,34 @@ The following rules are applied when validating package-scoped options:
   classes that are shipped with ScalaPB already assume certain options, so
   overriding options globally may lead to compilation errors.
 
+### Flat packages and dependencies
+
+Prefer file- or package-scoped `flat_package` options over the generator-wide
+`flatPackage` option. Keeping package layout in the proto configuration makes it
+consistent across builds and avoids changing how unrelated imports are resolved.
+
+The generator option `scalapb.gen(flatPackage = true)` (or `flat_package` on the
+command line) sets the default package layout for both the protos being
+generated and their imports. File- and package-scoped
+`flat_package` settings take precedence. The global option does not change the
+layout of the bundled `google.protobuf` and `scalapb` proto packages.
+
+When importing protos whose Scala classes are already compiled in a dependency,
+the package layout must match the one used to build that dependency. For example,
+a message `Widget` in `model.proto` with package `acme` normally generates
+`acme.model.Widget`. Enabling the global option makes references to that message
+use `acme.Widget` unless the dependency's proto options override it. If the JAR
+contains only `acme.model.Widget`, the generated code will fail to compile.
+
+For libraries that publish protos and generated Scala classes, prefer file- or
+package-scoped options so consumers can use the same layout. Set
+`flat_package: false` explicitly when publishing non-flat classes to prevent a
+consumer's global flag from changing references to them. The package-scoped
+example above enables flat packaging only for `com.mypackage` and its subpackages;
+this scope follows the proto `package`, not `java_package` or ScalaPB's
+`package_name`. Use the publishing instructions below to make those options
+available to downstream builds.
+
 ### Publishing package-scoped options
 
 If you are publishing a library that includes protos with package-scoped
@@ -202,7 +230,8 @@ option proto file so the customizations are applied when they generate code.
 
 Your users can simply import your package-scoped options from any proto file
 in their project to have the settings applied (a single import of
-the package-scoped options file would apply it globally for the code generator).
+the package-scoped options file makes its settings available to matching packages
+throughout that generator invocation).
 However, since ScalaPB 0.10.11 and sbt-protoc 1.0.1, sbt-protoc provides a way to automate this with no
 need to manually import the package-scoped options file. This is accomplished
 by including a special attribute in the manifest of the library you publish. Add the following to
