@@ -247,7 +247,25 @@ private[compiler] class ParseFromGenerator(
               } else updateOp
               val body =
                 if (isClosedEnum(field)) readClosedEnum(field, update)
-                else if (field.isMapField && isClosedEnum(field.mapType.valueField)) {
+                else if (
+                  field.isMapField && isClosedEnum(field.mapType.valueField) &&
+                  (field.mapType.keyField.customSingleScalaTypeName.isDefined ||
+                    field.mapType.valueField.customSingleScalaTypeName.isDefined)
+                ) {
+                  // Preserve per-occurrence validation performed by custom type mappers.
+                  val entryType   = field.getMessageType.scalaType.fullName
+                  val enumType    = field.mapType.valueField.getEnumType.scalaType.fullName
+                  val mappedEntry =
+                    toCustomType(field)(s"$entryType.parseFrom(_entryBytes__.toByteArray())")
+                  val validateKeyUtf8 = field.mapType.keyField.needsUtf8Check()
+                  s"""val _entryBytes__ = _input__.readBytes()
+                     |if (_root_.scalapb.ClosedEnumMapEntry.isUnknown(_entryBytes__, $enumType, $validateKeyUtf8))${message.V.Then} {
+                     |  ${unknownValue(field, "addLengthDelimited", "_entryBytes__")
+                      .replace("\n", "\n  ")}
+                     |} else {
+                     |  __${field.scalaName} += $mappedEntry
+                     |}""".stripMargin
+                } else if (field.isMapField && isClosedEnum(field.mapType.valueField)) {
                   // Decode once, but defer type mappers until the final enum number is known.
                   // Rejected entries retain their exact wire payload. String validation records
                   // malformed overwritten keys too, matching the ordinary entry parser.

@@ -162,6 +162,13 @@ class ClosedEnumsSpec extends AnyFlatSpec with Matchers {
     parsed.unknownFields mustBe scalapb.UnknownFieldSet.empty
   }
 
+  it should "retain custom mapper validation for overwritten recognized values" in {
+    val overwritten = entry(7, -1) ++ enums(2, 1)
+    intercept[IllegalArgumentException](
+      closed.enums.closed_enums.MappedClosedEnums.parseFrom(wire(_.writeByteArray(5, overwritten)))
+    )
+  }
+
   it should "use the last key and validate overwritten UTF-8 keys" in {
     val repeatedKey = wire { out =>
       out.writeString(1, "first")
