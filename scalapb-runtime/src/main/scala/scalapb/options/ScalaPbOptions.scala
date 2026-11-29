@@ -639,44 +639,44 @@ final case class ScalaPbOptions(
 
 object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.ScalaPbOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.ScalaPbOptions] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions = __parseFrom(_input__, null)
-  override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.ScalaPbOptions = {
-    var __packageName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].packageName
-    var __flatPackage: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].flatPackage
-    val __import: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].`import`
-    val __preamble: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].preamble
-    var __singleFile: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].singleFile
-    var __noPrimitiveWrappers: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].noPrimitiveWrappers
-    var __primitiveWrappers: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].primitiveWrappers
-    var __collectionType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].collectionType
-    var __preserveUnknownFields: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].preserveUnknownFields
-    var __objectName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].objectName
-    val __objectAnnotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].objectAnnotations
-    var __scope: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions.OptionsScope] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].scope
-    var __lenses: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].lenses
-    var __retainSourceCodeInfo: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].retainSourceCodeInfo
-    var __mapType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].mapType
-    var __noDefaultValuesInConstructor: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].noDefaultValuesInConstructor
-    var __enumValueNaming: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions.EnumValueNaming] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].enumValueNaming
-    var __enumStripPrefix: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].enumStripPrefix
-    var __bytesType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].bytesType
-    var __javaConversions: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].javaConversions
-    val __auxMessageOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] ++= _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].auxMessageOptions
-    val __auxFieldOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions] ++= _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].auxFieldOptions
-    val __auxEnumOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] ++= _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].auxEnumOptions
-    val __auxEnumValueOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions] ++= _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].auxEnumValueOptions
-    val __preprocessors: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].preprocessors
-    val __fieldTransformations: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.FieldTransformation] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.FieldTransformation] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.FieldTransformation] ++= _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].fieldTransformations
-    var __ignoreAllTransformations: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].ignoreAllTransformations
-    var __getters: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].getters
-    var __scala3Sources: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].scala3Sources
-    var __publicConstructorParameters: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].publicConstructorParameters
-    var __useSchemaUtf8Validation: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].useSchemaUtf8Validation
-    var __lazyUtf8StringFields: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].lazyUtf8StringFields
-    var __proto2ClosedEnums: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].proto2ClosedEnums
-    var __testOnlyNoJavaConversions: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].testOnlyNoJavaConversions
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions].unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions]): _root_.scalapb.options.ScalaPbOptions = {
+    var __packageName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.packageName
+    var __flatPackage: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.flatPackage
+    val __import: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.get.`import`
+    val __preamble: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.get.preamble
+    var __singleFile: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.singleFile
+    var __noPrimitiveWrappers: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.noPrimitiveWrappers
+    var __primitiveWrappers: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.primitiveWrappers
+    var __collectionType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.collectionType
+    var __preserveUnknownFields: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.preserveUnknownFields
+    var __objectName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.objectName
+    val __objectAnnotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.get.objectAnnotations
+    var __scope: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions.OptionsScope] = if (_base__.isEmpty) _root_.scala.None else _base__.get.scope
+    var __lenses: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.lenses
+    var __retainSourceCodeInfo: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.retainSourceCodeInfo
+    var __mapType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.mapType
+    var __noDefaultValuesInConstructor: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.noDefaultValuesInConstructor
+    var __enumValueNaming: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions.EnumValueNaming] = if (_base__.isEmpty) _root_.scala.None else _base__.get.enumValueNaming
+    var __enumStripPrefix: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.enumStripPrefix
+    var __bytesType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.bytesType
+    var __javaConversions: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.javaConversions
+    val __auxMessageOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] ++= _base__.get.auxMessageOptions
+    val __auxFieldOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions] ++= _base__.get.auxFieldOptions
+    val __auxEnumOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] ++= _base__.get.auxEnumOptions
+    val __auxEnumValueOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions] ++= _base__.get.auxEnumValueOptions
+    val __preprocessors: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.get.preprocessors
+    val __fieldTransformations: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.FieldTransformation] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.FieldTransformation] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.FieldTransformation] ++= _base__.get.fieldTransformations
+    var __ignoreAllTransformations: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.ignoreAllTransformations
+    var __getters: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.getters
+    var __scala3Sources: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.scala3Sources
+    var __publicConstructorParameters: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.publicConstructorParameters
+    var __useSchemaUtf8Validation: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.useSchemaUtf8Validation
+    var __lazyUtf8StringFields: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.lazyUtf8StringFields
+    var __proto2ClosedEnums: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.proto2ClosedEnums
+    var __testOnlyNoJavaConversions: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.testOnlyNoJavaConversions
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -1069,12 +1069,12 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
   
   object AuxMessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions = __parseFrom(_input__, null)
-    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions = {
-      var __target: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions].target
-      var __options: _root_.scala.Option[_root_.scalapb.options.MessageOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions].options
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions].unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions]): _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions = {
+      var __target: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.target
+      var __options: _root_.scala.Option[_root_.scalapb.options.MessageOptions] = if (_base__.isEmpty) _root_.scala.None else _base__.get.options
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()
@@ -1222,12 +1222,12 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
   
   object AuxFieldOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions = __parseFrom(_input__, null)
-    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions = {
-      var __target: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions].target
-      var __options: _root_.scala.Option[_root_.scalapb.options.FieldOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions].options
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions].unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions]): _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions = {
+      var __target: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.target
+      var __options: _root_.scala.Option[_root_.scalapb.options.FieldOptions] = if (_base__.isEmpty) _root_.scala.None else _base__.get.options
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()
@@ -1375,12 +1375,12 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
   
   object AuxEnumOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions = __parseFrom(_input__, null)
-    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions = {
-      var __target: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions].target
-      var __options: _root_.scala.Option[_root_.scalapb.options.EnumOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions].options
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions].unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions]): _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions = {
+      var __target: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.target
+      var __options: _root_.scala.Option[_root_.scalapb.options.EnumOptions] = if (_base__.isEmpty) _root_.scala.None else _base__.get.options
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()
@@ -1528,12 +1528,12 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
   
   object AuxEnumValueOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions = __parseFrom(_input__, null)
-    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions = {
-      var __target: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions].target
-      var __options: _root_.scala.Option[_root_.scalapb.options.EnumValueOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions].options
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions].unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions]): _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions = {
+      var __target: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.target
+      var __options: _root_.scala.Option[_root_.scalapb.options.EnumValueOptions] = if (_base__.isEmpty) _root_.scala.None else _base__.get.options
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

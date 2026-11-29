@@ -64,11 +64,11 @@ final case class Duration(
 
 object Duration extends scalapb.GeneratedMessageCompanion[_root_.mytypes.duration.Duration] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.mytypes.duration.Duration] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.mytypes.duration.Duration = __parseFrom(_input__, null)
-  override def merge(`_message__`: _root_.mytypes.duration.Duration, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.mytypes.duration.Duration = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.mytypes.duration.Duration = {
-    var __seconds: _root_.scala.Int = if (_base__ == null) 0 else _base__.asInstanceOf[_root_.mytypes.duration.Duration].seconds
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.mytypes.duration.Duration].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.mytypes.duration.Duration].unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.mytypes.duration.Duration = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.mytypes.duration.Duration, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.mytypes.duration.Duration = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.mytypes.duration.Duration]): _root_.mytypes.duration.Duration = {
+    var __seconds: _root_.scala.Int = if (_base__.isEmpty) 0 else _base__.get.seconds
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

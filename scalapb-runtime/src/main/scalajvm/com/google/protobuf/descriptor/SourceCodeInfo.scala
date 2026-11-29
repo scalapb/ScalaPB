@@ -122,11 +122,11 @@ object SourceCodeInfo extends scalapb.GeneratedMessageCompanion[_root_.com.googl
     location = javaPbSource.getLocationList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location.fromJavaProto(_)).toSeq,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJavaMessage(javaPbSource)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo = __parseFrom(_input__, null)
-  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.SourceCodeInfo, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.SourceCodeInfo = {
-    val __location: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.SourceCodeInfo].location
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.SourceCodeInfo].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.SourceCodeInfo].unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.SourceCodeInfo, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SourceCodeInfo]): _root_.com.google.protobuf.descriptor.SourceCodeInfo = {
+    val __location: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] ++= _base__.get.location
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -422,15 +422,15 @@ object SourceCodeInfo extends scalapb.GeneratedMessageCompanion[_root_.com.googl
       leadingDetachedComments = javaPbSource.getLeadingDetachedCommentsList.asScala.iterator.map(_root_.scala.Predef.identity).toSeq,
       unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location = __parseFrom(_input__, null)
-    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location = {
-      val __path: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location].path
-      val __span: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location].span
-      var __leadingComments: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location].leadingComments
-      var __trailingComments: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location].trailingComments
-      val __leadingDetachedComments: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location].leadingDetachedComments
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location].unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location]): _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location = {
+      val __path: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _base__.get.path
+      val __span: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _base__.get.span
+      var __leadingComments: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.leadingComments
+      var __trailingComments: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.trailingComments
+      val __leadingDetachedComments: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.get.leadingDetachedComments
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()
