@@ -150,6 +150,9 @@ object EnumOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.p
     scalaPbSource.deprecatedLegacyJsonFieldConflicts.foreach(javaPbOut.setDeprecatedLegacyJsonFieldConflicts)
     scalaPbSource.features.map(_root_.com.google.protobuf.descriptor.FeatureSet.toJavaProto(_)).foreach(javaPbOut.setFeatures)
     javaPbOut.addAllUninterpretedOption(_root_.scalapb.internal.compat.toIterable(scalaPbSource.uninterpretedOption.iterator.map(_root_.com.google.protobuf.descriptor.UninterpretedOption.toJavaProto(_))).asJava)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.EnumOptions): _root_.com.google.protobuf.descriptor.EnumOptions = _root_.com.google.protobuf.descriptor.EnumOptions(
@@ -157,7 +160,8 @@ object EnumOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.p
     deprecated = if (javaPbSource.hasDeprecated) Some(javaPbSource.getDeprecated.booleanValue) else _root_.scala.None,
     deprecatedLegacyJsonFieldConflicts = if (javaPbSource.hasDeprecatedLegacyJsonFieldConflicts) Some(javaPbSource.getDeprecatedLegacyJsonFieldConflicts.booleanValue) else _root_.scala.None,
     features = if (javaPbSource.hasFeatures) Some(_root_.com.google.protobuf.descriptor.FeatureSet.fromJavaProto(javaPbSource.getFeatures)) else _root_.scala.None,
-    uninterpretedOption = javaPbSource.getUninterpretedOptionList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.UninterpretedOption.fromJavaProto(_)).toSeq
+    uninterpretedOption = javaPbSource.getUninterpretedOptionList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.UninterpretedOption.fromJavaProto(_)).toSeq,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJavaMessage(javaPbSource)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumOptions = {
     var __allowAlias: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None

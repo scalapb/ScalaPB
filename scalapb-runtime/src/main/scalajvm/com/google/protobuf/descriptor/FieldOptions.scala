@@ -342,6 +342,9 @@ object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.
     scalaPbSource.features.map(_root_.com.google.protobuf.descriptor.FeatureSet.toJavaProto(_)).foreach(javaPbOut.setFeatures)
     scalaPbSource.featureSupport.map(_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport.toJavaProto(_)).foreach(javaPbOut.setFeatureSupport)
     javaPbOut.addAllUninterpretedOption(_root_.scalapb.internal.compat.toIterable(scalaPbSource.uninterpretedOption.iterator.map(_root_.com.google.protobuf.descriptor.UninterpretedOption.toJavaProto(_))).asJava)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FieldOptions): _root_.com.google.protobuf.descriptor.FieldOptions = _root_.com.google.protobuf.descriptor.FieldOptions(
@@ -358,7 +361,8 @@ object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.
     editionDefaults = javaPbSource.getEditionDefaultsList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault.fromJavaProto(_)).toSeq,
     features = if (javaPbSource.hasFeatures) Some(_root_.com.google.protobuf.descriptor.FeatureSet.fromJavaProto(javaPbSource.getFeatures)) else _root_.scala.None,
     featureSupport = if (javaPbSource.hasFeatureSupport) Some(_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport.fromJavaProto(javaPbSource.getFeatureSupport)) else _root_.scala.None,
-    uninterpretedOption = javaPbSource.getUninterpretedOptionList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.UninterpretedOption.fromJavaProto(_)).toSeq
+    uninterpretedOption = javaPbSource.getUninterpretedOptionList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.UninterpretedOption.fromJavaProto(_)).toSeq,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJavaMessage(javaPbSource)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions = {
     var __ctype: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions.CType] = _root_.scala.None
@@ -873,11 +877,15 @@ object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.
       val javaPbOut = com.google.protobuf.DescriptorProtos.FieldOptions.EditionDefault.newBuilder
       scalaPbSource.edition.map(_root_.com.google.protobuf.descriptor.Edition.toJavaValue(_)).foreach(javaPbOut.setEdition)
       scalaPbSource.value.foreach(javaPbOut.setValue)
+      if (!scalaPbSource.unknownFields.isEmpty) {
+        javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      }
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FieldOptions.EditionDefault): _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault = _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault(
       edition = if (javaPbSource.hasEdition) Some(_root_.com.google.protobuf.descriptor.Edition.fromJavaValue(javaPbSource.getEdition)) else _root_.scala.None,
-      value = if (javaPbSource.hasValue) Some(javaPbSource.getValue) else _root_.scala.None
+      value = if (javaPbSource.hasValue) Some(javaPbSource.getValue) else _root_.scala.None,
+      unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
     def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions.EditionDefault = {
       var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _root_.scala.None
@@ -1084,6 +1092,9 @@ object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.
       scalaPbSource.deprecationWarning.foreach(javaPbOut.setDeprecationWarning)
       scalaPbSource.editionRemoved.map(_root_.com.google.protobuf.descriptor.Edition.toJavaValue(_)).foreach(javaPbOut.setEditionRemoved)
       scalaPbSource.removalError.foreach(javaPbOut.setRemovalError)
+      if (!scalaPbSource.unknownFields.isEmpty) {
+        javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      }
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FieldOptions.FeatureSupport): _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport = _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport(
@@ -1091,7 +1102,8 @@ object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.
       editionDeprecated = if (javaPbSource.hasEditionDeprecated) Some(_root_.com.google.protobuf.descriptor.Edition.fromJavaValue(javaPbSource.getEditionDeprecated)) else _root_.scala.None,
       deprecationWarning = if (javaPbSource.hasDeprecationWarning) Some(javaPbSource.getDeprecationWarning) else _root_.scala.None,
       editionRemoved = if (javaPbSource.hasEditionRemoved) Some(_root_.com.google.protobuf.descriptor.Edition.fromJavaValue(javaPbSource.getEditionRemoved)) else _root_.scala.None,
-      removalError = if (javaPbSource.hasRemovalError) Some(javaPbSource.getRemovalError) else _root_.scala.None
+      removalError = if (javaPbSource.hasRemovalError) Some(javaPbSource.getRemovalError) else _root_.scala.None,
+      unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
     def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport = {
       var __editionIntroduced: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _root_.scala.None

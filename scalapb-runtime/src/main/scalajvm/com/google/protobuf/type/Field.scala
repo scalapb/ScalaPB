@@ -284,6 +284,9 @@ object Field extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobu
     javaPbOut.addAllOptions(_root_.scalapb.internal.compat.toIterable(scalaPbSource.options.iterator.map(_root_.com.google.protobuf.`type`.OptionProto.toJavaProto(_))).asJava)
     javaPbOut.setJsonName(scalaPbSource.jsonName)
     javaPbOut.setDefaultValue(scalaPbSource.defaultValue)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Field): _root_.com.google.protobuf.`type`.Field = _root_.com.google.protobuf.`type`.Field(
@@ -296,7 +299,8 @@ object Field extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobu
     packed = javaPbSource.getPacked.booleanValue,
     options = javaPbSource.getOptionsList.asScala.iterator.map(_root_.com.google.protobuf.`type`.OptionProto.fromJavaProto(_)).toSeq,
     jsonName = javaPbSource.getJsonName,
-    defaultValue = javaPbSource.getDefaultValue
+    defaultValue = javaPbSource.getDefaultValue,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Field = {
     var __kind: _root_.com.google.protobuf.`type`.Field.Kind = _root_.com.google.protobuf.`type`.Field.Kind.TYPE_UNKNOWN

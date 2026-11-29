@@ -95,12 +95,16 @@ object EnumValueDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_
     scalaPbSource.name.foreach(javaPbOut.setName)
     scalaPbSource.number.foreach(javaPbOut.setNumber)
     scalaPbSource.options.map(_root_.com.google.protobuf.descriptor.EnumValueOptions.toJavaProto(_)).foreach(javaPbOut.setOptions)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.EnumValueDescriptorProto): _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto = _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto(
     name = if (javaPbSource.hasName) Some(javaPbSource.getName) else _root_.scala.None,
     number = if (javaPbSource.hasNumber) Some(javaPbSource.getNumber.intValue) else _root_.scala.None,
-    options = if (javaPbSource.hasOptions) Some(_root_.com.google.protobuf.descriptor.EnumValueOptions.fromJavaProto(javaPbSource.getOptions)) else _root_.scala.None
+    options = if (javaPbSource.hasOptions) Some(_root_.com.google.protobuf.descriptor.EnumValueOptions.fromJavaProto(javaPbSource.getOptions)) else _root_.scala.None,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto = {
     var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None

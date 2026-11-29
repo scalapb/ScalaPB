@@ -189,11 +189,15 @@ object Timestamp extends scalapb.GeneratedMessageCompanion[_root_.com.google.pro
     val javaPbOut = com.google.protobuf.Timestamp.newBuilder
     javaPbOut.setSeconds(scalaPbSource.seconds)
     javaPbOut.setNanos(scalaPbSource.nanos)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Timestamp): _root_.com.google.protobuf.timestamp.Timestamp = _root_.com.google.protobuf.timestamp.Timestamp(
     seconds = javaPbSource.getSeconds.longValue,
-    nanos = javaPbSource.getNanos.intValue
+    nanos = javaPbSource.getNanos.intValue,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.timestamp.Timestamp = {
     var __seconds: _root_.scala.Long = 0L

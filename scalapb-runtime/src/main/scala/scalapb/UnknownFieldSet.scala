@@ -14,6 +14,10 @@ import scala.collection.compat._
 final case class UnknownFieldSet(
     private[scalapb] val fields: Map[Int, UnknownFieldSet.Field] = Map.empty
 ) {
+
+  /** Whether the set contains no fields. */
+  def isEmpty: Boolean = fields.isEmpty
+
   def getField(fieldNumber: Int): Option[UnknownFieldSet.Field] = fields.get(fieldNumber)
 
   def withField(fieldNumber: Int, value: UnknownFieldSet.Field) =
@@ -249,6 +253,15 @@ object UnknownFieldSet {
         record(WireType.WIRETYPE_LENGTH_DELIMITED)
       }
 
+      private[scalapb] def addAll(field: Field): Unit = {
+        varint ++= field.varint
+        fixed32 ++= field.fixed32
+        fixed64 ++= field.fixed64
+        lengthDelimited ++= field.lengthDelimited
+        group ++= field.group
+        field.foreachWireType(record)
+      }
+
       def result() = {
         val field = Field(
           varint = varint.result(),
@@ -291,12 +304,7 @@ object UnknownFieldSet {
     object Builder {
       def fromField(f: Field): Field.Builder = {
         val b = new Field.Builder
-        b.varint ++= f.varint
-        b.fixed32 ++= f.fixed32
-        b.fixed64 ++= f.fixed64
-        b.lengthDelimited ++= f.lengthDelimited
-        b.group ++= f.group
-        f.foreachWireType(b.record)
+        b.addAll(f)
         b
       }
     }

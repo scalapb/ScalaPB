@@ -77,10 +77,14 @@ object StringValue extends scalapb.GeneratedMessageCompanion[_root_.com.google.p
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.wrappers.StringValue): com.google.protobuf.StringValue = {
     val javaPbOut = com.google.protobuf.StringValue.newBuilder
     javaPbOut.setValue(scalaPbSource.value)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.StringValue): _root_.com.google.protobuf.wrappers.StringValue = _root_.com.google.protobuf.wrappers.StringValue(
-    value = javaPbSource.getValue
+    value = javaPbSource.getValue,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.wrappers.StringValue = {
     var __value: _root_.scala.Predef.String = ""

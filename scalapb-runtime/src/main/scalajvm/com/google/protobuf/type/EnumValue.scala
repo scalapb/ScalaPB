@@ -121,12 +121,16 @@ object EnumValue extends scalapb.GeneratedMessageCompanion[_root_.com.google.pro
     javaPbOut.setName(scalaPbSource.name)
     javaPbOut.setNumber(scalaPbSource.number)
     javaPbOut.addAllOptions(_root_.scalapb.internal.compat.toIterable(scalaPbSource.options.iterator.map(_root_.com.google.protobuf.`type`.OptionProto.toJavaProto(_))).asJava)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.EnumValue): _root_.com.google.protobuf.`type`.EnumValue = _root_.com.google.protobuf.`type`.EnumValue(
     name = javaPbSource.getName,
     number = javaPbSource.getNumber.intValue,
-    options = javaPbSource.getOptionsList.asScala.iterator.map(_root_.com.google.protobuf.`type`.OptionProto.fromJavaProto(_)).toSeq
+    options = javaPbSource.getOptionsList.asScala.iterator.map(_root_.com.google.protobuf.`type`.OptionProto.fromJavaProto(_)).toSeq,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.EnumValue = {
     var __name: _root_.scala.Predef.String = ""

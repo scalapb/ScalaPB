@@ -150,6 +150,9 @@ object CodeGeneratorResponse extends scalapb.GeneratedMessageCompanion[_root_.co
     scalaPbSource.minimumEdition.foreach(javaPbOut.setMinimumEdition)
     scalaPbSource.maximumEdition.foreach(javaPbOut.setMaximumEdition)
     javaPbOut.addAllFile(_root_.scalapb.internal.compat.toIterable(scalaPbSource.file.iterator.map(_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File.toJavaProto(_))).asJava)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.compiler.PluginProtos.CodeGeneratorResponse): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse = _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse(
@@ -157,7 +160,8 @@ object CodeGeneratorResponse extends scalapb.GeneratedMessageCompanion[_root_.co
     supportedFeatures = if (javaPbSource.hasSupportedFeatures) Some(javaPbSource.getSupportedFeatures.longValue) else _root_.scala.None,
     minimumEdition = if (javaPbSource.hasMinimumEdition) Some(javaPbSource.getMinimumEdition.intValue) else _root_.scala.None,
     maximumEdition = if (javaPbSource.hasMaximumEdition) Some(javaPbSource.getMaximumEdition.intValue) else _root_.scala.None,
-    file = javaPbSource.getFileList.asScala.iterator.map(_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File.fromJavaProto(_)).toSeq
+    file = javaPbSource.getFileList.asScala.iterator.map(_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File.fromJavaProto(_)).toSeq,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse = {
     var __error: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
@@ -449,13 +453,17 @@ object CodeGeneratorResponse extends scalapb.GeneratedMessageCompanion[_root_.co
       scalaPbSource.insertionPoint.foreach(javaPbOut.setInsertionPoint)
       scalaPbSource.content.foreach(javaPbOut.setContent)
       scalaPbSource.generatedCodeInfo.map(_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.toJavaProto(_)).foreach(javaPbOut.setGeneratedCodeInfo)
+      if (!scalaPbSource.unknownFields.isEmpty) {
+        javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      }
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.compiler.PluginProtos.CodeGeneratorResponse.File): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File = _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File(
       name = if (javaPbSource.hasName) Some(javaPbSource.getName) else _root_.scala.None,
       insertionPoint = if (javaPbSource.hasInsertionPoint) Some(javaPbSource.getInsertionPoint) else _root_.scala.None,
       content = if (javaPbSource.hasContent) Some(javaPbSource.getContent) else _root_.scala.None,
-      generatedCodeInfo = if (javaPbSource.hasGeneratedCodeInfo) Some(_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.fromJavaProto(javaPbSource.getGeneratedCodeInfo)) else _root_.scala.None
+      generatedCodeInfo = if (javaPbSource.hasGeneratedCodeInfo) Some(_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.fromJavaProto(javaPbSource.getGeneratedCodeInfo)) else _root_.scala.None,
+      unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
     def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File = {
       var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None

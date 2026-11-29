@@ -1,6 +1,12 @@
 # Change Log
 ## [1.0.0] (Not yet released)
 
+- Preserve unknown fields and extension data in Java/Scala conversions, including
+  Java-registered extensions. Regenerate sources to enable this fix. Java conversions
+  retain extensions as unknown fields; reparse with a registry for typed Java access.
+  Add `UnknownFieldSet.isEmpty` for checking whether any fields are present.
+  Fixes #1908.
+
 - Preserve occurrence order across wire types for unknown values sharing a field
   number, including through builder merges and copies, without changing the public
   `UnknownFieldSet.Field` case-class shape or equality contract.

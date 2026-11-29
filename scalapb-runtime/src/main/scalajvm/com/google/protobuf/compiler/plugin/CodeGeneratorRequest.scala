@@ -166,6 +166,9 @@ object CodeGeneratorRequest extends scalapb.GeneratedMessageCompanion[_root_.com
     javaPbOut.addAllProtoFile(_root_.scalapb.internal.compat.toIterable(scalaPbSource.protoFile.iterator.map(_root_.com.google.protobuf.descriptor.FileDescriptorProto.toJavaProto(_))).asJava)
     javaPbOut.addAllSourceFileDescriptors(_root_.scalapb.internal.compat.toIterable(scalaPbSource.sourceFileDescriptors.iterator.map(_root_.com.google.protobuf.descriptor.FileDescriptorProto.toJavaProto(_))).asJava)
     scalaPbSource.compilerVersion.map(_root_.com.google.protobuf.compiler.plugin.Version.toJavaProto(_)).foreach(javaPbOut.setCompilerVersion)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.compiler.PluginProtos.CodeGeneratorRequest): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest = _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest(
@@ -173,7 +176,8 @@ object CodeGeneratorRequest extends scalapb.GeneratedMessageCompanion[_root_.com
     parameter = if (javaPbSource.hasParameter) Some(javaPbSource.getParameter) else _root_.scala.None,
     protoFile = javaPbSource.getProtoFileList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.FileDescriptorProto.fromJavaProto(_)).toSeq,
     sourceFileDescriptors = javaPbSource.getSourceFileDescriptorsList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.FileDescriptorProto.fromJavaProto(_)).toSeq,
-    compilerVersion = if (javaPbSource.hasCompilerVersion) Some(_root_.com.google.protobuf.compiler.plugin.Version.fromJavaProto(javaPbSource.getCompilerVersion)) else _root_.scala.None
+    compilerVersion = if (javaPbSource.hasCompilerVersion) Some(_root_.com.google.protobuf.compiler.plugin.Version.fromJavaProto(javaPbSource.getCompilerVersion)) else _root_.scala.None,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest = {
     val __fileToGenerate: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]

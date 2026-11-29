@@ -85,10 +85,14 @@ object Struct extends scalapb.GeneratedMessageCompanion[_root_.com.google.protob
       .putAllFields(scalaPbSource.fields.iterator.map {
         __kv => (__kv._1, _root_.com.google.protobuf.struct.Value.toJavaProto(__kv._2))
       }.toMap.asJava)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Struct): _root_.com.google.protobuf.struct.Struct = _root_.com.google.protobuf.struct.Struct(
-    fields = javaPbSource.getFieldsMap.asScala.iterator.map(__pv => (__pv._1, _root_.com.google.protobuf.struct.Value.fromJavaProto(__pv._2))).toMap
+    fields = javaPbSource.getFieldsMap.asScala.iterator.map(__pv => (__pv._1, _root_.com.google.protobuf.struct.Value.fromJavaProto(__pv._2))).toMap,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.Struct = {
     val __fields: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.com.google.protobuf.struct.Value), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.com.google.protobuf.struct.Value]] = _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.com.google.protobuf.struct.Value]

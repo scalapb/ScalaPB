@@ -201,6 +201,9 @@ object Type extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf
     scalaPbSource.sourceContext.map(_root_.com.google.protobuf.source_context.SourceContext.toJavaProto(_)).foreach(javaPbOut.setSourceContext)
     javaPbOut.setSyntaxValue(scalaPbSource.syntax.value)
     javaPbOut.setEdition(scalaPbSource.edition)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Type): _root_.com.google.protobuf.`type`.Type = _root_.com.google.protobuf.`type`.Type(
@@ -210,7 +213,8 @@ object Type extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf
     options = javaPbSource.getOptionsList.asScala.iterator.map(_root_.com.google.protobuf.`type`.OptionProto.fromJavaProto(_)).toSeq,
     sourceContext = if (javaPbSource.hasSourceContext) Some(_root_.com.google.protobuf.source_context.SourceContext.fromJavaProto(javaPbSource.getSourceContext)) else _root_.scala.None,
     syntax = _root_.com.google.protobuf.`type`.Syntax.fromValue(javaPbSource.getSyntaxValue.intValue),
-    edition = javaPbSource.getEdition
+    edition = javaPbSource.getEdition,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Type = {
     var __name: _root_.scala.Predef.String = ""

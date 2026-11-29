@@ -881,6 +881,15 @@ class ProtobufGenerator(
       .print(message.fields) { case (printer, field) =>
         printer.add(assignScalaFieldToJava("scalaPbSource", "javaPbOut", field))
       }
+      .when(message.preservesUnknownFields)(
+        _.add(s"if (!scalaPbSource.unknownFields.isEmpty)${message.getFile.V.Then} {")
+          .indented(
+            _.add(
+              "javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))"
+            )
+          )
+          .add("}")
+      )
       .add("javaPbOut.build")
       .outdent
       .add("}")
@@ -915,7 +924,18 @@ class ProtobufGenerator(
           val tail = Seq(s"  case _ => ${oneOf.empty.fullName}", "}")
           Seq(head) ++ body ++ tail
         }
-        printer.addGroupsWithDelimiter(",")(normal ++ oneOfs)
+        val unknownFields =
+          if (message.preservesUnknownFields)
+            Seq(
+              Seq(
+                if (message.isExtendable)
+                  "unknownFields = _root_.scalapb.JavaUnknownFields.fromJavaMessage(javaPbSource)"
+                else
+                  "unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)"
+              )
+            )
+          else Seq.empty
+        printer.addGroupsWithDelimiter(",")(normal ++ oneOfs ++ unknownFields)
       }
       .outdent
       .add(")")

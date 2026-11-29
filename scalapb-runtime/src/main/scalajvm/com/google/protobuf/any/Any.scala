@@ -152,11 +152,15 @@ object Any extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.
     val javaPbOut = com.google.protobuf.Any.newBuilder
     javaPbOut.setTypeUrl(scalaPbSource.typeUrl)
     javaPbOut.setValue(scalaPbSource.value)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Any): _root_.com.google.protobuf.any.Any = _root_.com.google.protobuf.any.Any(
     typeUrl = javaPbSource.getTypeUrl,
-    value = javaPbSource.getValue
+    value = javaPbSource.getValue,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.any.Any = {
     var __typeUrl: _root_.scala.Predef.String = ""

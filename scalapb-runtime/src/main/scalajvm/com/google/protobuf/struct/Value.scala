@@ -138,6 +138,9 @@ object Value extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobu
     scalaPbSource.kind.boolValue.foreach(javaPbOut.setBoolValue)
     scalaPbSource.kind.structValue.map(_root_.com.google.protobuf.struct.Struct.toJavaProto(_)).foreach(javaPbOut.setStructValue)
     scalaPbSource.kind.listValue.map(_root_.com.google.protobuf.struct.ListValue.toJavaProto(_)).foreach(javaPbOut.setListValue)
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Value): _root_.com.google.protobuf.struct.Value = _root_.com.google.protobuf.struct.Value(
@@ -149,7 +152,8 @@ object Value extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobu
       case 5 => _root_.com.google.protobuf.struct.Value.Kind.StructValue(_root_.com.google.protobuf.struct.Struct.fromJavaProto(javaPbSource.getStructValue))
       case 6 => _root_.com.google.protobuf.struct.Value.Kind.ListValue(_root_.com.google.protobuf.struct.ListValue.fromJavaProto(javaPbSource.getListValue))
       case _ => _root_.com.google.protobuf.struct.Value.Kind.Empty
-    }
+    },
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.Value = {
     var __kind: _root_.com.google.protobuf.struct.Value.Kind = _root_.com.google.protobuf.struct.Value.Kind.Empty
