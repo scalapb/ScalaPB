@@ -14,6 +14,10 @@ import scala.collection.compat._
 final case class UnknownFieldSet(
     private[scalapb] val fields: Map[Int, UnknownFieldSet.Field] = Map.empty
 ) {
+
+  /** Whether the set contains no fields. */
+  def isEmpty: Boolean = fields.isEmpty
+
   def getField(fieldNumber: Int): Option[UnknownFieldSet.Field] = fields.get(fieldNumber)
 
   def withField(fieldNumber: Int, value: UnknownFieldSet.Field) =

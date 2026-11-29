@@ -26,7 +26,7 @@ object JavaUnknownFields {
       )
 
   def toJava(fields: UnknownFieldSet): JavaFields = {
-    if (fields.asMap.isEmpty) return JavaFields.getDefaultInstance
+    if (fields.isEmpty) return JavaFields.getDefaultInstance
     val result = JavaFields.newBuilder()
     fields.asMap.foreach { case (number, field) =>
       val builder = JavaFields.Field.newBuilder()

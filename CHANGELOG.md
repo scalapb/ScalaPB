@@ -4,6 +4,7 @@
 - Preserve unknown fields and extension data in Java/Scala conversions, including
   Java-registered extensions. Regenerate sources to enable this fix. Java conversions
   retain extensions as unknown fields; reparse with a registry for typed Java access.
+  Add `UnknownFieldSet.isEmpty` for checking whether any fields are present.
   Fixes #1908.
 
 - Accept URL prefix punctuation and valid percent escapes in expanded Any text format.
