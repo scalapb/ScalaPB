@@ -44,6 +44,9 @@ Maintenance branches mirror the corresponding entries from this file.
   enable sealed oneofs without renaming protobuf oneofs. Existing name-based
   generation remains the default (#578).
 
+- Integrate JVM benchmarks into the main build for local-versus-release comparisons
+  across Scala 2.12, 2.13, and 3, with parameterized repeated-field workloads.
+
 ## [1.0.0-alpha.8]
 
 Changes since `1.0.0-alpha.6`. Pair with `scalapb-json4s` `1.0.0-alpha.4`.

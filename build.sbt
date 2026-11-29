@@ -610,3 +610,47 @@ lazy val docs = project
     )
      */
   )
+
+// Override with -Dscalapb.benchmark.baseline=<released version> when starting sbt.
+val benchmarkBaselineVersion = sys.props.getOrElse("scalapb.benchmark.baseline", "0.11.21")
+
+lazy val benchmarkCompiler = (project in file("benchmarks/compiler"))
+  .settings(
+    publish / skip                                := true,
+    scalaVersion                                  := Scala213,
+    libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % benchmarkBaselineVersion
+  )
+
+lazy val benchmarkSettings = Seq(
+  publish / skip             := true,
+  Compile / PB.protocVersion := protobufCompilerVersion,
+  // Use the same schema for both generators. Older generators ignore unknown ScalaPB options.
+  Compile / PB.includePaths += (LocalRootProject / baseDirectory).value / "protobuf",
+  Compile / PB.targets := Seq(
+    PB.gens.java(protobufCompilerVersion)      -> (Compile / sourceManaged).value,
+    genModule("scalapb.ScalaPbCodeGenerator$") -> (Compile / sourceManaged).value
+  ),
+  libraryDependencies ++= Seq(protobufJava, protobufJava % "protobuf"),
+  Jmh / parallelExecution := false
+)
+
+lazy val benchmarkLocal = (projectMatrix in file("benchmarks"))
+  .defaultAxes()
+  .dependsOn(runtime)
+  .enablePlugins(JmhPlugin, LocalCodeGenPlugin)
+  .jvmPlatform(Seq(Scala212, Scala213, Scala3))
+  .settings(benchmarkSettings)
+  .settings(
+    Compile / unmanagedSourceDirectories += (Compile / sourceDirectory).value / "scala-local",
+    codeGenClasspath := (compilerPluginJVM2_13 / Compile / fullClasspath).value
+  )
+
+lazy val benchmarkBaseline = (projectMatrix in file("benchmarks"))
+  .defaultAxes()
+  .enablePlugins(JmhPlugin, LocalCodeGenPlugin)
+  .jvmPlatform(Seq(Scala212, Scala213, Scala3))
+  .settings(benchmarkSettings)
+  .settings(
+    codeGenClasspath := (benchmarkCompiler / Compile / fullClasspath).value,
+    libraryDependencies += "com.thesamet.scalapb" %% "scalapb-runtime" % benchmarkBaselineVersion
+  )

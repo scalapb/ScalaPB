@@ -1,37 +1,85 @@
 # Benchmarks
 
-## How to run
+Run benchmarks from the repository root with standard JMH options. The main sbt
+build provides two JVM project matrices, each for Scala 2.12, 2.13, and 3:
 
-Execute `run_benchmarks.sc` with [ammonite](https://ammonite.io/):
+- `benchmarkLocalJVM2_13`: this checkout's compiler and runtime.
+- `benchmarkBaselineJVM2_13`: the published compiler and runtime, defaulting to
+  ScalaPB 0.11.21. Replace `2_13` with `2_12` or `3` for the other Scala versions.
 
-```bash
-amm run_benchmarks.sc --help
+The baseline has no dependency on the local runtime. Both matrices use the same
+Scala version, schemas, protoc, and protobuf-java version so comparisons isolate
+ScalaPB changes. The baseline compiler runs on Scala 2.13 regardless of the
+Scala version of its generated code.
+
+## Compare local sources with a release
+
+```sh
+sbt 'benchmarkLocalJVM2_13/Jmh/run -wi 5 -i 5 -f 3 -t 1 .*IntVectorTest.*Scala'
+sbt 'benchmarkBaselineJVM2_13/Jmh/run -wi 5 -i 5 -f 3 -t 1 .*IntVectorTest.*Scala'
 ```
 
-Example:
+To select a different published compiler/runtime pair, start a fresh sbt server:
 
-```bash
-amm run_benchmarks.sc --scalapb 0.11.21 --scala 2.13.18 --java false
+```sh
+sbt shutdown
+sbt -Dscalapb.benchmark.baseline=0.11.20 'benchmarkBaselineJVM2_13/Jmh/run -wi 5 -i 5 -f 3 -t 1 .*IntVectorTest.*Scala'
 ```
 
-Runs all benchmarks for scalapb version 0.11.21 and Scala version 2.13.18 without java benchmarks.
+The chosen release must publish a compiler for Scala 2.13 and a runtime for each
+Scala version you run. Inspect the resolved artifacts with:
 
-## Comparing eager and lazy strings
-
-Use a locally published version containing `lazy_utf8_string_fields` for these benchmarks.
-The ASCII eager/lazy/no-validation variants share one seeded wire payload; the non-ASCII
-eager/lazy variants share another. Java fixtures parse the same bytes as Scala fixtures.
-The proto2 no-validation variant still differs in field presence and allocation, so it
-does not isolate the cost of validation alone.
-
-Benchmark methods return their complete parsed message or serialized byte array for JMH
-to consume. Partial-access benchmarks also consume the accessed string lengths through
-a `Blackhole`. Payload creation and initial parsing happen outside the timed methods.
-
-Validate fixture equality before measuring:
-
-```bash
-sbt 'Test/runMain scalapb.perf.BenchmarkFixturesCheck'
+```sh
+sbt 'show benchmarkCompiler/Compile/dependencyClasspath; show benchmarkBaselineJVM2_13/Compile/dependencyClasspath'
 ```
 
-Results measured before these changes should be rerun before comparing speedups.
+`EnumVectorTest` and `IntVectorTest` cover 0, 1, 100, and 10,000 elements. Use
+`-p size=100` to select one size. Use `Jmh/run -l` to list benchmarks, or `-lp`
+to list their parameters. Run one benchmark project at a time to avoid competing
+for CPU resources.
+
+All existing message workloads are retained, including large messages and lazy
+UTF-8 strings. Both generators receive the current `scalapb.proto`: older
+releases ignore options they do not recognize. In particular, a release without
+lazy UTF-8 support measures eager strings for the `LazyFields*` workloads; it
+is not an implementation of the newer lazy/validation behavior. The partial-access
+`LazyFieldsAccessTest` additionally calls the new lazy-field API and is available
+only in the local matrix.
+
+The eager/lazy ASCII variants share one seeded wire payload, as do the non-ASCII
+variants. The proto2 no-validation variant differs in field presence and allocation,
+so it does not isolate validation cost alone. Validate fixture equality with:
+
+```sh
+sbt 'benchmarkLocalJVM2_13/Test/runMain scalapb.perf.BenchmarkFixturesCheck'
+```
+
+## Measurements and output
+
+Each workload measures parsing, serialization with `toByteArray`, and a
+parse-then-serialize round trip, for both Scala and Java. Methods return their
+results for JMH to consume. Samples are prepared outside timed methods and
+checked for Scala round-trip and Java wire compatibility. Random samples use
+fixed seeds, and measurements retain `AverageTime` in nanoseconds.
+
+Use normal JMH options for profiling and output; for example:
+
+```sh
+mkdir -p benchmarks/results
+sbt 'benchmarkLocalJVM2_13/Jmh/run -wi 5 -i 5 -f 3 -t 1 -p size=100 -prof gc -rf json -rff benchmarks/results/local.json .*IntVectorTest.*Scala'
+```
+
+Results are ignored by git. Use distinct filenames per revision/run and record
+the commit, baseline version, machine, JDK, and JVM flags when sharing results.
+There is no custom runner, profiler requirement, or benchmark-specific GC policy.
+
+For a quick functional check (not performance evidence):
+
+```sh
+sbt 'benchmarkLocalJVM2_13/Jmh/run -wi 0 -i 1 -r 10ms -f 1 -t 1 -foe true .*IntVectorTest.parseScala'
+sbt 'benchmarkBaselineJVM2_13/Jmh/run -wi 0 -i 1 -r 10ms -f 1 -t 1 -foe true .*IntVectorTest.parseScala'
+```
+
+This replaces the former standalone `benchmarks/build.sbt` and Ammonite runner.
+The narrower integration and parameterized workloads were inspired by @ak0rz's
+[PR #1658](https://github.com/scalapb/ScalaPB/pull/1658).
