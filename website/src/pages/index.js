@@ -4,6 +4,8 @@ import Link from '@docusaurus/Link';
 import CodeBlock from '@theme/CodeBlock';
 import styles from './styles.module.css';
 
+const sponsors = ['andrew-selvia', 'bikaras'];
+
 const schema = `syntax = "proto3";
 
 message Person {
@@ -117,8 +119,18 @@ export default function Home() {
             </p>
           </section>
 
-          <aside className={styles.support} aria-label="Support ScalaPB">
-            <p>ScalaPB is open source. Help support its continued development.</p>
+          <aside className={styles.support} aria-labelledby="sponsors">
+            <div>
+              <h2 id="sponsors">Sponsors</h2>
+              <p>Thank you to our sponsors for supporting ScalaPB:</p>
+              <ul className={styles.sponsorList}>
+                {sponsors.map((username) => (
+                  <li key={username}>
+                    <Link href={`https://github.com/${username}`}>{username}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <Link href="https://github.com/sponsors/thesamet">Sponsor ScalaPB</Link>
           </aside>
         </div>

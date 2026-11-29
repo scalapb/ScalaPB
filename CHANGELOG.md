@@ -4,6 +4,7 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
+- Acknowledge active sponsors andrew-selvia and bikaras on the website.
 - Refresh the website with a code-focused homepage, more readable documentation,
   accessible teal link colors, and consistent light and dark themes. Upgrade
   Docusaurus to 3.10.2 and serve fonts locally.

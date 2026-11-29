@@ -130,6 +130,20 @@
   color: var(--scalapb-text-secondary);
 }
 
+.support h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.sponsorList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
 .support a {
   font-weight: 600;
 }
