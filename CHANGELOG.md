@@ -1,5 +1,6 @@
 # Change Log
 ## [1.0.0] (Not yet released)
+- Avoid duplicate output files when `option.proto` contains a message named `Option` (#1462).
 
 - Preserve unknown fields and extension data in Java/Scala conversions, including
   Java-registered extensions. Regenerate sources to enable this fix. Java conversions
