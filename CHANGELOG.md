@@ -4,7 +4,6 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
-- Parse closed-enum maps with built-in key/value types in one pass, retaining rejected payloads without constructing accepted entry messages. Custom mappings retain their per-occurrence validation. Regenerate sources to enable this optimization.
 - Serialize maps with built-in key/value types directly, avoiding temporary map-entry messages. Regenerate sources to enable this optimization.
 - Refresh documentation examples, proto3 presence guidance and migration instructions;
   organize customization guides and preserve links to moved sections.
@@ -12,6 +11,8 @@ Maintenance branches mirror the corresponding entries from this file.
 - Suppress deprecation warnings inside generated code for deprecated proto fields,
   including Java conversions, and mark their generated lenses as deprecated (#1589).
   Regenerate sources to enable this fix.
+
+- Parse closed-enum maps with built-in key/value types in one pass, retaining rejected payloads without constructing accepted entry messages. Custom mappings retain their per-occurrence validation. Regenerate sources to enable this optimization.
 
 - Avoid descriptor object and output filename collisions with renamed messages,
   including a message named `Option` in `option.proto` (#1462).

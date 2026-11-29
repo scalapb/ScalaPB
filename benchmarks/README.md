@@ -54,6 +54,10 @@ so it does not isolate validation cost alone. Validate fixture equality with:
 sbt 'benchmarkLocalJVM2_13/Test/runMain scalapb.perf.BenchmarkFixturesCheck'
 ```
 
+`ClosedEnumMapTest` (local matrix) measures accepted and rejected closed-enum map
+entries with `size` and `unknownPercent` parameters. It retains raw rejected
+entries and checks round-trip equality during setup.
+
 ## Measurements and output
 
 Each workload measures parsing, serialization with `toByteArray`, and a
@@ -83,10 +87,6 @@ sbt 'benchmarkBaselineJVM2_13/Jmh/run -wi 0 -i 1 -r 10ms -f 1 -t 1 -foe true .*I
 This replaces the former standalone `benchmarks/build.sbt` and Ammonite runner.
 The narrower integration and parameterized workloads were inspired by @ak0rz's
 [PR #1658](https://github.com/scalapb/ScalaPB/pull/1658).
-
-`ClosedEnumMapTest` (local matrix) measures accepted and rejected closed-enum map
-entries with `size` and `unknownPercent` parameters. It retains raw rejected
-entries and checks round-trip equality during setup.
 
 `ScalarMapTest` and `MessageMapTest` exercise map parsing, repeated serialization
 with cached parent sizes, and fresh parse/serialize round trips. Use `-p size=1000`
