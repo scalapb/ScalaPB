@@ -60,9 +60,11 @@ final case class MyContainer(
 
 object MyContainer extends scalapb.GeneratedMessageCompanion[_root_.com.thesamet.docs.json.MyContainer] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.thesamet.docs.json.MyContainer] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.thesamet.docs.json.MyContainer = {
-    var __myAny: _root_.scala.Option[_root_.com.google.protobuf.any.Any] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.thesamet.docs.json.MyContainer = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.thesamet.docs.json.MyContainer, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.thesamet.docs.json.MyContainer = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.thesamet.docs.json.MyContainer = {
+    var __myAny: _root_.scala.Option[_root_.com.google.protobuf.any.Any] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.thesamet.docs.json.MyContainer].myAny
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.thesamet.docs.json.MyContainer].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.thesamet.docs.json.MyContainer].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

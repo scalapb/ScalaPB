@@ -172,14 +172,16 @@ object EnumDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com.
     visibility = if (javaPbSource.hasVisibility) Some(_root_.com.google.protobuf.descriptor.SymbolVisibility.fromJavaValue(javaPbSource.getVisibility)) else _root_.scala.None,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    val __value: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto]
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.EnumOptions] = _root_.scala.None
-    val __reservedRange: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange]
-    val __reservedName: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var __visibility: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SymbolVisibility] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumDescriptorProto = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.EnumDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumDescriptorProto = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.EnumDescriptorProto = {
+    var __name: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto].name
+    val __value: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumValueDescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto].value
+    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.EnumOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto].options
+    val __reservedRange: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto].reservedRange
+    val __reservedName: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto].reservedName
+    var __visibility: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SymbolVisibility] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto].visibility
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -351,10 +353,12 @@ object EnumDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com.
       end = if (javaPbSource.hasEnd) Some(javaPbSource.getEnd.intValue) else _root_.scala.None,
       unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange = {
-      var __start: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-      var __end: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange = __parseFrom(_input__, null)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange = {
+      var __start: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange].start
+      var __end: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange].end
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.EnumDescriptorProto.EnumReservedRange].unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

@@ -93,11 +93,13 @@ final case class ServiceDescriptorProto(
 
 object ServiceDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.ServiceDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    val __method: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.MethodDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.MethodDescriptorProto]
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.ServiceOptions] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.ServiceDescriptorProto = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.ServiceDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.ServiceDescriptorProto = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.ServiceDescriptorProto = {
+    var __name: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto].name
+    val __method: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.MethodDescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.MethodDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.MethodDescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto].method
+    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.ServiceOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto].options
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

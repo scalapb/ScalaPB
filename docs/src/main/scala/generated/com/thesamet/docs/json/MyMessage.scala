@@ -64,9 +64,11 @@ final case class MyMessage(
 
 object MyMessage extends scalapb.GeneratedMessageCompanion[_root_.com.thesamet.docs.json.MyMessage] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.thesamet.docs.json.MyMessage] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.thesamet.docs.json.MyMessage = {
-    var __x: _root_.scala.Int = 0
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.thesamet.docs.json.MyMessage = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.thesamet.docs.json.MyMessage, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.thesamet.docs.json.MyMessage = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.thesamet.docs.json.MyMessage = {
+    var __x: _root_.scala.Int = if (_base__ == null) 0 else _base__.asInstanceOf[_root_.com.thesamet.docs.json.MyMessage].x
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.thesamet.docs.json.MyMessage].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.thesamet.docs.json.MyMessage].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

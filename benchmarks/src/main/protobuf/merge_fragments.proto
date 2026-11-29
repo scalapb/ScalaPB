@@ -1,0 +1,5 @@
+syntax = "proto3";
+package scalapb.perf;
+option java_outer_classname = "MergeFragments";
+message MergePayload { repeated int32 values = 1; }
+message MergeEnvelope { MergePayload payload = 1; }

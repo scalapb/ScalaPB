@@ -263,19 +263,21 @@ object DescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com.goog
     visibility = if (javaPbSource.hasVisibility) Some(_root_.com.google.protobuf.descriptor.SymbolVisibility.fromJavaValue(javaPbSource.getVisibility)) else _root_.scala.None,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.DescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    val __field: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto]
-    val __extension: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto]
-    val __nestedType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto]
-    val __enumType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto]
-    val __extensionRange: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange]
-    val __oneofDecl: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.OneofDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.OneofDescriptorProto]
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.MessageOptions] = _root_.scala.None
-    val __reservedRange: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange]
-    val __reservedName: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var __visibility: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SymbolVisibility] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.DescriptorProto = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.DescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.DescriptorProto = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.DescriptorProto = {
+    var __name: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].name
+    val __field: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].field
+    val __extension: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].extension
+    val __nestedType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].nestedType
+    val __enumType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].enumType
+    val __extensionRange: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].extensionRange
+    val __oneofDecl: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.OneofDescriptorProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.OneofDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.OneofDescriptorProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].oneofDecl
+    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.MessageOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].options
+    val __reservedRange: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].reservedRange
+    val __reservedName: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].reservedName
+    var __visibility: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SymbolVisibility] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].visibility
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -489,11 +491,13 @@ object DescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com.goog
       options = if (javaPbSource.hasOptions) Some(_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.fromJavaProto(javaPbSource.getOptions)) else _root_.scala.None,
       unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange = {
-      var __start: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-      var __end: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-      var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions] = _root_.scala.None
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange = __parseFrom(_input__, null)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange = {
+      var __start: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange].start
+      var __end: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange].end
+      var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange].options
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto.ExtensionRange].unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()
@@ -661,10 +665,12 @@ object DescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com.goog
       end = if (javaPbSource.hasEnd) Some(javaPbSource.getEnd.intValue) else _root_.scala.None,
       unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange = {
-      var __start: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-      var __end: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange = __parseFrom(_input__, null)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange = {
+      var __start: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange].start
+      var __end: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange].end
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.DescriptorProto.ReservedRange].unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

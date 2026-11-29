@@ -95,11 +95,13 @@ final case class EnumValueOptions(
 
 object EnumValueOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.EnumValueOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.EnumValueOptions] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.EnumValueOptions = {
-    val __extends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var __scalaName: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    val __annotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.EnumValueOptions = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.options.EnumValueOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.EnumValueOptions = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.EnumValueOptions = {
+    val __extends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.EnumValueOptions].`extends`
+    var __scalaName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.EnumValueOptions].scalaName
+    val __annotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.EnumValueOptions].annotations
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.EnumValueOptions].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.EnumValueOptions].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

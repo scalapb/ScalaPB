@@ -271,18 +271,20 @@ final case class Field(
 
 object Field extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.`type`.Field] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.`type`.Field] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Field = {
-    var __kind: _root_.com.google.protobuf.`type`.Field.Kind = _root_.com.google.protobuf.`type`.Field.Kind.TYPE_UNKNOWN
-    var __cardinality: _root_.com.google.protobuf.`type`.Field.Cardinality = _root_.com.google.protobuf.`type`.Field.Cardinality.CARDINALITY_UNKNOWN
-    var __number: _root_.scala.Int = 0
-    var __name: _root_.scala.Predef.String = ""
-    var __typeUrl: _root_.scala.Predef.String = ""
-    var __oneofIndex: _root_.scala.Int = 0
-    var __packed: _root_.scala.Boolean = false
-    val __options: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto]
-    var __jsonName: _root_.scala.Predef.String = ""
-    var __defaultValue: _root_.scala.Predef.String = ""
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Field = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.`type`.Field, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Field = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.`type`.Field = {
+    var __kind: _root_.com.google.protobuf.`type`.Field.Kind = if (_base__ == null) _root_.com.google.protobuf.`type`.Field.Kind.TYPE_UNKNOWN else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].kind
+    var __cardinality: _root_.com.google.protobuf.`type`.Field.Cardinality = if (_base__ == null) _root_.com.google.protobuf.`type`.Field.Cardinality.CARDINALITY_UNKNOWN else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].cardinality
+    var __number: _root_.scala.Int = if (_base__ == null) 0 else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].number
+    var __name: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].name
+    var __typeUrl: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].typeUrl
+    var __oneofIndex: _root_.scala.Int = if (_base__ == null) 0 else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].oneofIndex
+    var __packed: _root_.scala.Boolean = if (_base__ == null) false else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].packed
+    val __options: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].options
+    var __jsonName: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].jsonName
+    var __defaultValue: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].defaultValue
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.`type`.Field].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

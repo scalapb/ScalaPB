@@ -224,19 +224,21 @@ final case class FieldOptions(
 
 object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.FieldOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.FieldOptions] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.FieldOptions = {
-    var __type: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __scalaName: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __collectionType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __collection: _root_.scala.Option[_root_.scalapb.options.Collection] = _root_.scala.None
-    var __keyType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __valueType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    val __annotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var __mapType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __noDefaultValueInConstructor: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __noBox: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __required: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.FieldOptions = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.options.FieldOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.FieldOptions = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.FieldOptions = {
+    var __type: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].`type`
+    var __scalaName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].scalaName
+    var __collectionType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].collectionType
+    var __collection: _root_.scala.Option[_root_.scalapb.options.Collection] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].collection
+    var __keyType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].keyType
+    var __valueType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].valueType
+    val __annotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].annotations
+    var __mapType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].mapType
+    var __noDefaultValueInConstructor: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].noDefaultValueInConstructor
+    var __noBox: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].noBox
+    var __required: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.FieldOptions].required
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.FieldOptions].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.FieldOptions].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

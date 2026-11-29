@@ -197,14 +197,16 @@ object Enum extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf
     edition = javaPbSource.getEdition,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Enum = {
-    var __name: _root_.scala.Predef.String = ""
-    val __enumvalue: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.EnumValue] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.EnumValue]
-    val __options: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto]
-    var __sourceContext: _root_.scala.Option[_root_.com.google.protobuf.source_context.SourceContext] = _root_.scala.None
-    var __syntax: _root_.com.google.protobuf.`type`.Syntax = _root_.com.google.protobuf.`type`.Syntax.SYNTAX_PROTO2
-    var __edition: _root_.scala.Predef.String = ""
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Enum = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.`type`.Enum, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.`type`.Enum = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.`type`.Enum = {
+    var __name: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Enum].name
+    val __enumvalue: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.EnumValue] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.EnumValue] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.EnumValue] ++= _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Enum].enumvalue
+    val __options: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.`type`.OptionProto] ++= _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Enum].options
+    var __sourceContext: _root_.scala.Option[_root_.com.google.protobuf.source_context.SourceContext] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Enum].sourceContext
+    var __syntax: _root_.com.google.protobuf.`type`.Syntax = if (_base__ == null) _root_.com.google.protobuf.`type`.Syntax.SYNTAX_PROTO2 else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Enum].syntax
+    var __edition: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.com.google.protobuf.`type`.Enum].edition
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.`type`.Enum].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.`type`.Enum].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

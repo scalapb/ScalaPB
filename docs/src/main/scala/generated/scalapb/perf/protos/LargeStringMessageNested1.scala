@@ -76,10 +76,12 @@ final case class LargeStringMessageNested1(
 
 object LargeStringMessageNested1 extends scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.LargeStringMessageNested1] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.LargeStringMessageNested1] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeStringMessageNested1 = {
-    var __level2: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = _root_.scala.None
-    var __nested2: _root_.scala.Option[_root_.scalapb.perf.protos.LargeStringMessageNested2] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeStringMessageNested1 = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.perf.protos.LargeStringMessageNested1, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeStringMessageNested1 = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.perf.protos.LargeStringMessageNested1 = {
+    var __level2: _root_.scala.Option[_root_.scalapb.perf.protos.Strings10] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested1].level2
+    var __nested2: _root_.scala.Option[_root_.scalapb.perf.protos.LargeStringMessageNested2] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested1].nested2
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested1].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.perf.protos.LargeStringMessageNested1].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

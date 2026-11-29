@@ -435,29 +435,31 @@ final case class FileOptions(
 @scala.annotation.nowarn("cat=deprecation")
 object FileOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FileOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FileOptions] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FileOptions = {
-    var __javaPackage: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __javaOuterClassname: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __javaMultipleFiles: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __javaGenerateEqualsAndHash: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __javaStringCheckUtf8: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __optimizeFor: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FileOptions.OptimizeMode] = _root_.scala.None
-    var __goPackage: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __ccGenericServices: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __javaGenericServices: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __pyGenericServices: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __deprecated: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __ccEnableArenas: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __objcClassPrefix: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __csharpNamespace: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __swiftPrefix: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __phpClassPrefix: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __phpNamespace: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __phpMetadataNamespace: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __rubyPackage: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __features: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = _root_.scala.None
-    val __uninterpretedOption: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FileOptions = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FileOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FileOptions = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FileOptions = {
+    var __javaPackage: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].javaPackage
+    var __javaOuterClassname: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].javaOuterClassname
+    var __javaMultipleFiles: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].javaMultipleFiles
+    var __javaGenerateEqualsAndHash: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].javaGenerateEqualsAndHash
+    var __javaStringCheckUtf8: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].javaStringCheckUtf8
+    var __optimizeFor: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FileOptions.OptimizeMode] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].optimizeFor
+    var __goPackage: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].goPackage
+    var __ccGenericServices: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].ccGenericServices
+    var __javaGenericServices: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].javaGenericServices
+    var __pyGenericServices: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].pyGenericServices
+    var __deprecated: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].deprecated
+    var __ccEnableArenas: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].ccEnableArenas
+    var __objcClassPrefix: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].objcClassPrefix
+    var __csharpNamespace: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].csharpNamespace
+    var __swiftPrefix: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].swiftPrefix
+    var __phpClassPrefix: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].phpClassPrefix
+    var __phpNamespace: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].phpNamespace
+    var __phpMetadataNamespace: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].phpMetadataNamespace
+    var __rubyPackage: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].rubyPackage
+    var __features: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].features
+    val __uninterpretedOption: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].uninterpretedOption
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FileOptions].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

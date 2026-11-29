@@ -86,9 +86,11 @@ object FloatValue extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
     value = javaPbSource.getValue.floatValue,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.wrappers.FloatValue = {
-    var __value: _root_.scala.Float = 0.0f
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.wrappers.FloatValue = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.wrappers.FloatValue, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.wrappers.FloatValue = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.wrappers.FloatValue = {
+    var __value: _root_.scala.Float = if (_base__ == null) 0.0f else _base__.asInstanceOf[_root_.com.google.protobuf.wrappers.FloatValue].value
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.wrappers.FloatValue].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.wrappers.FloatValue].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

@@ -82,9 +82,11 @@ object GeneratedCodeInfo extends scalapb.GeneratedMessageCompanion[_root_.com.go
     annotation = javaPbSource.getAnnotationList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation.fromJavaProto(_)).toSeq,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.GeneratedCodeInfo = {
-    val __annotation: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.GeneratedCodeInfo = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.GeneratedCodeInfo, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.GeneratedCodeInfo = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.GeneratedCodeInfo = {
+    val __annotation: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo].annotation
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -285,13 +287,15 @@ object GeneratedCodeInfo extends scalapb.GeneratedMessageCompanion[_root_.com.go
       semantic = if (javaPbSource.hasSemantic) Some(_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation.Semantic.fromJavaValue(javaPbSource.getSemantic)) else _root_.scala.None,
       unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation = {
-      val __path: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int]
-      var __sourceFile: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      var __begin: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-      var __end: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-      var __semantic: _root_.scala.Option[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation.Semantic] = _root_.scala.None
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation = __parseFrom(_input__, null)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation = {
+      val __path: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation].path
+      var __sourceFile: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation].sourceFile
+      var __begin: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation].begin
+      var __end: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation].end
+      var __semantic: _root_.scala.Option[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation.Semantic] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation].semantic
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation].unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

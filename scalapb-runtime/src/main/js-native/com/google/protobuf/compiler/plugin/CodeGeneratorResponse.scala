@@ -142,13 +142,15 @@ final case class CodeGeneratorResponse(
 
 object CodeGeneratorResponse extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse = {
-    var __error: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __supportedFeatures: _root_.scala.Option[_root_.scala.Long] = _root_.scala.None
-    var __minimumEdition: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __maximumEdition: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    val __file: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse = {
+    var __error: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse].error
+    var __supportedFeatures: _root_.scala.Option[_root_.scala.Long] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse].supportedFeatures
+    var __minimumEdition: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse].minimumEdition
+    var __maximumEdition: _root_.scala.Option[_root_.scala.Int] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse].maximumEdition
+    val __file: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File] ++= _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse].file
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -421,12 +423,14 @@ object CodeGeneratorResponse extends scalapb.GeneratedMessageCompanion[_root_.co
   
   object File extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File = {
-      var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      var __insertionPoint: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      var __content: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      var __generatedCodeInfo: _root_.scala.Option[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo] = _root_.scala.None
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File = __parseFrom(_input__, null)
+    override def merge(`_message__`: _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File = {
+      var __name: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File].name
+      var __insertionPoint: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File].insertionPoint
+      var __content: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File].content
+      var __generatedCodeInfo: _root_.scala.Option[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File].generatedCodeInfo
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File].unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

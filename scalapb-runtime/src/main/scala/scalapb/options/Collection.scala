@@ -99,11 +99,13 @@ final case class Collection(
 
 object Collection extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.Collection] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.Collection] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.Collection = {
-    var __type: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __nonEmpty: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __adapter: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.Collection = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.options.Collection, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.Collection = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.options.Collection = {
+    var __type: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.Collection].`type`
+    var __nonEmpty: _root_.scala.Option[_root_.scala.Boolean] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.Collection].nonEmpty
+    var __adapter: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.options.Collection].adapter
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.options.Collection].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.options.Collection].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

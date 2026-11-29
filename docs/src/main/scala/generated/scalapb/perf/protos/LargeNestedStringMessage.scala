@@ -260,19 +260,21 @@ final case class LargeNestedStringMessage(
 
 object LargeNestedStringMessage extends scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.LargeNestedStringMessage] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.LargeNestedStringMessage] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeNestedStringMessage = {
-    var __s1: _root_.scala.Predef.String = ""
-    var __s2: _root_.scala.Predef.String = ""
-    var __s3: _root_.scala.Predef.String = ""
-    var __s4: _root_.scala.Predef.String = ""
-    var __s5: _root_.scala.Predef.String = ""
-    var __s6: _root_.scala.Predef.String = ""
-    var __s7: _root_.scala.Predef.String = ""
-    var __s8: _root_.scala.Predef.String = ""
-    var __s9: _root_.scala.Predef.String = ""
-    var __s10: _root_.scala.Predef.String = ""
-    var __nested: _root_.scala.Option[_root_.scalapb.perf.protos.LargeNestedStringMessage] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeNestedStringMessage = __parseFrom(_input__, null)
+  override def merge(`_message__`: _root_.scalapb.perf.protos.LargeNestedStringMessage, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeNestedStringMessage = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.perf.protos.LargeNestedStringMessage = {
+    var __s1: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].s1
+    var __s2: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].s2
+    var __s3: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].s3
+    var __s4: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].s4
+    var __s5: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].s5
+    var __s6: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].s6
+    var __s7: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].s7
+    var __s8: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].s8
+    var __s9: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].s9
+    var __s10: _root_.scala.Predef.String = if (_base__ == null) "" else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].s10
+    var __nested: _root_.scala.Option[_root_.scalapb.perf.protos.LargeNestedStringMessage] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].nested
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.perf.protos.LargeNestedStringMessage].unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
