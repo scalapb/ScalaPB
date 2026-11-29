@@ -458,6 +458,24 @@ beware of persisting these ASCII representations: unknown fields throw an
 exception, and unlike the binary format, the ASCII format is senstitive to
 renames.
 
+### Extensions in text format
+
+Declarations in the message's own `.proto` file are available automatically. For
+extensions declared in another file, register that file's Scala descriptor:
+
+```scala
+val registry = scalapb.textformat.TypeRegistry.empty
+  .addFile(MyExtensionsProto.scalaDescriptor)
+
+val parsed = scalapb.TextFormat.fromAscii(MyMessage, text, registry)
+val rendered = scalapb.TextFormat.printToString(message, registry, false)
+```
+
+Message-valued extensions also require their payload companion through
+`registry.addMessage(Payload)`. Registering a companion includes declarations
+from its file. Registration is immutable: use the returned registry for parsing
+and printing.
+
 ## Java Conversions
 
 If you are dealing with legacy Java protocol buffer code, while still wanting
