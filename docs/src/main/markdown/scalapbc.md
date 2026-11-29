@@ -65,6 +65,10 @@ The supported parameters are: `flat_package`, `java_conversions`, `grpc` and `si
 
 Those parameters are described in [SBT settings](sbt-settings.md#additional-options-to-the-generator)
 
+`flat_package` also affects references to imported protos. When using precompiled
+Scala dependencies, their package layouts must match; see
+[flat packages and dependencies](customizations.md#flat-packages-and-dependencies).
+
 ## Loading additional generators from Maven
 
 ScalaPBC (starting version 0.10.1) can fetch generators from Maven using
