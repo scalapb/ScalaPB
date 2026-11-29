@@ -1,5 +1,6 @@
 package scalapb.textformat
 
+import java.util.regex.Pattern
 import scalapb.TextFormatException
 import scala.annotation.tailrec
 
@@ -25,8 +26,8 @@ class Parser(text: String, recursionLimit: Int) {
     else {
       val prefix   = name.substring(0, slash)
       val fullName = name.substring(slash + 1)
-      prefix.matches("(?:[a-zA-Z0-9_~!$&()*+,;=./-]|%[0-9a-fA-F]{2})+") &&
-      fullName.matches("[a-zA-Z_][a-zA-Z0-9_]*(\\.[a-zA-Z_][a-zA-Z0-9_]*)*")
+      Parser.urlPrefixPattern.matcher(prefix).matches() &&
+      Parser.fullNamePattern.matcher(fullName).matches()
     }
   }
 
@@ -254,4 +255,11 @@ class Parser(text: String, recursionLimit: Int) {
     )
   }
 
+}
+
+object Parser {
+  private val urlPrefixPattern =
+    Pattern.compile("(?:[a-zA-Z0-9_~!$&()*+,;=./-]|%[0-9a-fA-F]{2})+")
+  private val fullNamePattern =
+    Pattern.compile("[a-zA-Z_][a-zA-Z0-9_]*(\\.[a-zA-Z_][a-zA-Z0-9_]*)*")
 }
