@@ -1,5 +1,6 @@
 # Change Log
 ## [1.0.0] (Not yet released)
+- Avoid duplicate output files when `option.proto` contains a message named `Option` (#1462).
 
 - Preserve occurrence order across wire types for unknown values sharing a field
   number, including through builder merges and copies, without changing the public
