@@ -8,6 +8,7 @@ message JavaUnknownMessage {
 
 message JavaExtensionMessage {
   required int32 value = 1;
+  optional bytes data = 2;
   extensions 100 to max;
 }
 

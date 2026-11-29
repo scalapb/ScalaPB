@@ -110,8 +110,16 @@ final case class SourceCodeInfo(
 
 object SourceCodeInfo extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.SourceCodeInfo] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.SourceCodeInfo, com.google.protobuf.DescriptorProtos.SourceCodeInfo] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.SourceCodeInfo] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.SourceCodeInfo, com.google.protobuf.DescriptorProtos.SourceCodeInfo] = this
-  def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.SourceCodeInfo): com.google.protobuf.DescriptorProtos.SourceCodeInfo = com.google.protobuf.DescriptorProtos.SourceCodeInfo.parseFrom(scalaPbSource.toByteArray)
-  def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.SourceCodeInfo): _root_.com.google.protobuf.descriptor.SourceCodeInfo = parseFrom(javaPbSource.toByteArray)
+  def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.SourceCodeInfo): com.google.protobuf.DescriptorProtos.SourceCodeInfo = {
+    val javaPbOut = com.google.protobuf.DescriptorProtos.SourceCodeInfo.newBuilder
+    javaPbOut.addAllLocation(_root_.scalapb.internal.compat.toIterable(scalaPbSource.location.iterator.map(_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location.toJavaProto(_))).asJava)
+    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    javaPbOut.build
+  }
+  def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.SourceCodeInfo): _root_.com.google.protobuf.descriptor.SourceCodeInfo = _root_.com.google.protobuf.descriptor.SourceCodeInfo(
+    location = javaPbSource.getLocationList.asScala.iterator.map(_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location.fromJavaProto(_)).toSeq,
+    unknownFields = _root_.scalapb.JavaUnknownFields.fromJavaMessage(javaPbSource)
+  )
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo = {
     val __location: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location]
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null

@@ -41,6 +41,29 @@ class UnknownFieldsJavaSpec extends AnyFlatSpec with Matchers {
     JavaUnknownMessage.fromJavaProto(JavaUnknownMessage.toJavaProto(scalaValue)) must be(scalaValue)
   }
 
+  it should "reuse immutable unknown byte payloads rather than serialize them" in {
+    val bytes     = fields.getField(500).getLengthDelimitedList.get(0)
+    val converted = scalapb.JavaUnknownFields.fromJava(fields)
+    (converted.getField(500).get.lengthDelimited.head eq bytes) must be(true)
+    (scalapb.JavaUnknownFields
+      .toJava(converted)
+      .getField(500)
+      .getLengthDelimitedList
+      .get(0) eq bytes) must be(true)
+  }
+
+  it should "keep registered extension values before unknown values with the same number" in {
+    val javaValue = JavaUnknownFields.JavaExtensionMessage
+      .newBuilder()
+      .setValue(42)
+      .setExtension(JavaUnknownFields.javaScalar, Int.box(123))
+      .setUnknownFields(JavaFields.newBuilder().mergeVarintField(100, 456).build())
+      .build()
+    val converted = JavaExtensionMessage.fromJavaProto(javaValue)
+    converted.unknownFields.getField(100).get.varint must be(Seq(123L, 456L))
+    converted must be(JavaExtensionMessage.parseFrom(javaValue.toByteArray))
+  }
+
   it should "respect disabled unknown-field preservation" in {
     val javaValue = JavaUnknownDiscard.JavaDiscardMessage
       .newBuilder()
@@ -60,6 +83,7 @@ class UnknownFieldsJavaSpec extends AnyFlatSpec with Matchers {
     val javaValue = JavaUnknownFields.JavaExtensionMessage
       .newBuilder()
       .setValue(42)
+      .setData(ByteString.copyFromUtf8("declared field"))
       .setUnknownFields(fields)
       .setExtension(JavaUnknownFields.javaScalar, Int.box(123))
       .addExtension(JavaUnknownFields.javaRepeated, Long.box(-7L))
@@ -78,7 +102,15 @@ class UnknownFieldsJavaSpec extends AnyFlatSpec with Matchers {
       .foreach { source =>
         val converted = JavaExtensionMessage.fromJavaProto(source)
         converted must be(expected)
+        // Declared bytes and unknown bytes must not pass through serialization, even when
+        // registered extensions are present in the same message.
+        (converted.getData eq source.getData) must be(true)
+        (converted.unknownFields.getField(500).get.lengthDelimited.head eq
+          source.getUnknownFields.getField(500).getLengthDelimitedList.get(0)) must be(true)
         val back = JavaExtensionMessage.toJavaProto(converted)
+        (back.getData eq converted.getData) must be(true)
+        (back.getUnknownFields.getField(500).getLengthDelimitedList.get(0) eq
+          converted.unknownFields.getField(500).get.lengthDelimited.head) must be(true)
         JavaUnknownFields.JavaExtensionMessage.parseFrom(back.toByteArray, registry) must be(
           javaValue
         )

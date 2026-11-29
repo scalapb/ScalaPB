@@ -859,20 +859,16 @@ class ProtobufGenerator(
     printer.addWithDelimiter(",")(constructorFields(message).map(_.fullString))
   }
 
-  // Extendable messages use wire conversion as well: Java stores registered extensions outside
-  // its UnknownFieldSet, whereas ScalaPB stores all extensions as unknown fields. Parsing without
-  // a Java extension registry preserves their data without requiring a new conversion API.
   // Java's legacy closed-enum API has no numeric setters. A wire conversion also preserves
   // unknown enum values (and whole map entries), and applies each runtime's enum semantics.
-  private def needsWireConversion(message: Descriptor): Boolean =
-    message.isExtendable || (message.getFile.respectsEnumOpenness && message.fields.exists {
-      field =>
-        val value = if (field.isMapField) field.mapType.valueField else field
-        value.isEnum && (value.getEnumType.isClosed || value.legacyEnumFieldTreatedAsClosed())
-    })
+  private def needsEnumWireConversion(message: Descriptor): Boolean =
+    message.getFile.respectsEnumOpenness && message.fields.exists { field =>
+      val value = if (field.isMapField) field.mapType.valueField else field
+      value.isEnum && (value.getEnumType.isClosed || value.legacyEnumFieldTreatedAsClosed())
+    }
 
   def generateToJavaProto(message: Descriptor)(printer: FunctionalPrinter): FunctionalPrinter = {
-    if (needsWireConversion(message))
+    if (needsEnumWireConversion(message))
       return printer.add(
         s"def toJavaProto(scalaPbSource: ${message.scalaType.fullName}): ${message.javaTypeName} = ${message.javaTypeName}.parseFrom(scalaPbSource.toByteArray)"
       )
@@ -896,7 +892,7 @@ class ProtobufGenerator(
   }
 
   def generateFromJavaProto(message: Descriptor)(printer: FunctionalPrinter): FunctionalPrinter = {
-    if (needsWireConversion(message))
+    if (needsEnumWireConversion(message))
       return printer.add(
         s"def fromJavaProto(javaPbSource: ${message.javaTypeName}): ${message.scalaType.fullName} = parseFrom(javaPbSource.toByteArray)"
       )
@@ -928,7 +924,10 @@ class ProtobufGenerator(
           if (message.preservesUnknownFields)
             Seq(
               Seq(
-                "unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)"
+                if (message.isExtendable)
+                  "unknownFields = _root_.scalapb.JavaUnknownFields.fromJavaMessage(javaPbSource)"
+                else
+                  "unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)"
               )
             )
           else Seq.empty
@@ -1812,7 +1811,7 @@ class ProtobufGenerator(
   }
 
   private def messageNeedsJavaConverters(message: Descriptor): Boolean = {
-    (message.javaConversions && !needsWireConversion(message) && message.fields.exists(
+    (message.javaConversions && !needsEnumWireConversion(message) && message.fields.exists(
       _.isRepeated
     )) ||
     message.nestedTypes.exists(messageNeedsJavaConverters)
