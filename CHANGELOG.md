@@ -4,9 +4,9 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
-- Add message-level `sealed_oneof_style` (`INFER`, `WITH_EMPTY`, `OPTIONAL`) to
-  enable sealed oneofs without renaming protobuf oneofs. Existing name-based
-  generation remains the default (#578).
+- Suppress deprecation warnings inside generated code for deprecated proto fields,
+  including Java conversions, and mark their generated lenses as deprecated (#1589).
+  Regenerate sources to enable this fix.
 
 - Avoid descriptor object and output filename collisions with renamed messages,
   including a message named `Option` in `option.proto` (#1462).
@@ -38,6 +38,10 @@ Maintenance branches mirror the corresponding entries from this file.
 - Ignore explicitly reserved field names when parsing protobuf text format.
 
 - Implement gRPC `Drainable` in `ProtoInputStream` to avoid intermediate copying while correctly consuming the stream (#2055).
+
+- Add message-level `sealed_oneof_style` (`INFER`, `WITH_EMPTY`, `OPTIONAL`) to
+  enable sealed oneofs without renaming protobuf oneofs. Existing name-based
+  generation remains the default (#578).
 
 ## [1.0.0-alpha.8]
 

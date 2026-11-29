@@ -27,6 +27,7 @@ package com.google.protobuf.descriptor
   *   The parser stores options it doesn't recognize here. See above.
   */
 @SerialVersionUID(0L)
+@scala.annotation.nowarn("cat=deprecation")
 final case class EnumOptions(
     allowAlias: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None,
     deprecated: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None,
@@ -140,6 +141,7 @@ final case class EnumOptions(
     // @@protoc_insertion_point(GeneratedMessage[google.protobuf.EnumOptions])
 }
 
+@scala.annotation.nowarn("cat=deprecation")
 object EnumOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.EnumOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.EnumOptions] = this
   def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumOptions = {
@@ -217,8 +219,8 @@ object EnumOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.p
     def optionalAllowAlias: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.allowAlias)((c_, f_) => c_.copy(allowAlias = f_))
     def deprecated: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.getDeprecated)((c_, f_) => c_.copy(deprecated = _root_.scala.Option(f_)))
     def optionalDeprecated: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.deprecated)((c_, f_) => c_.copy(deprecated = f_))
-    def deprecatedLegacyJsonFieldConflicts: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.getDeprecatedLegacyJsonFieldConflicts)((c_, f_) => c_.copy(deprecatedLegacyJsonFieldConflicts = _root_.scala.Option(f_)))
-    def optionalDeprecatedLegacyJsonFieldConflicts: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.deprecatedLegacyJsonFieldConflicts)((c_, f_) => c_.copy(deprecatedLegacyJsonFieldConflicts = f_))
+    @scala.deprecated(message="Marked as deprecated in proto file", "") def deprecatedLegacyJsonFieldConflicts: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.getDeprecatedLegacyJsonFieldConflicts)((c_, f_) => c_.copy(deprecatedLegacyJsonFieldConflicts = _root_.scala.Option(f_)))
+    @scala.deprecated(message="Marked as deprecated in proto file", "") def optionalDeprecatedLegacyJsonFieldConflicts: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.deprecatedLegacyJsonFieldConflicts)((c_, f_) => c_.copy(deprecatedLegacyJsonFieldConflicts = f_))
     def features: _root_.scalapb.lenses.Lens[UpperPB, _root_.com.google.protobuf.descriptor.FeatureSet] = field(_.getFeatures)((c_, f_) => c_.copy(features = _root_.scala.Option(f_)))
     def optionalFeatures: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet]] = field(_.features)((c_, f_) => c_.copy(features = f_))
     def uninterpretedOption: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[_root_.com.google.protobuf.descriptor.UninterpretedOption]] = field(_.uninterpretedOption)((c_, f_) => c_.copy(uninterpretedOption = f_))
