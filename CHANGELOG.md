@@ -4,6 +4,9 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
+- Integrate JVM benchmarks into the main build for local-versus-release comparisons
+  across Scala 2.12, 2.13, and 3, with parameterized repeated-field workloads.
+
 - Suppress deprecation warnings inside generated code for deprecated proto fields,
   including Java conversions, and mark their generated lenses as deprecated (#1589).
   Regenerate sources to enable this fix.

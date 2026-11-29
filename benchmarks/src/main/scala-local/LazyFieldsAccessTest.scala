@@ -1,5 +1,6 @@
 package scalapb.perf
 
+import org.openjdk.jmh.annotations.{Level, Scope, Setup, State}
 import org.openjdk.jmh.annotations.Benchmark
 import org.openjdk.jmh.annotations.BenchmarkMode
 import org.openjdk.jmh.annotations.Mode
@@ -14,16 +15,24 @@ import org.openjdk.jmh.infra.Blackhole
   * for the eager (LargeNestedStringMessage) payloads where the strings are already materialized
   * Strings; the Java variants exercise the same accesses through their generated getters.
   *
-  * Deliberately not a TestNames entry: the shared message.scala.tmpl cannot reference concrete
-  * fields, and the payloads of the generated companions are reused as-is.
+  * These accessors require the local compiler/runtime lazy-field API.
   */
+@State(Scope.Thread)
 class LazyFieldsAccessTest {
+  private var ascii: Array[Byte]    = _
+  private var nonAscii: Array[Byte] = _
+
+  @Setup(Level.Trial)
+  def setup(): Unit = {
+    ascii = TestCases.makeLargeNestedStringMessageScala.toByteArray
+    nonAscii = TestCases.makeLargeNestedStringMessageNonAsciiScala.toByteArray
+  }
 
   @Benchmark
   @BenchmarkMode(Array(Mode.AverageTime))
   @OutputTimeUnit(TimeUnit.NANOSECONDS)
   def roundTripAccessEagerScala(blackhole: Blackhole): Array[Byte] = {
-    val msg   = protos.LargeNestedStringMessage.parseFrom(LargeNestedStringMessageTest.bytes)
+    val msg   = protos.LargeNestedStringMessage.parseFrom(ascii)
     var total = 0
     var cur   = msg
     while (cur.nested.isDefined) {
@@ -42,7 +51,7 @@ class LazyFieldsAccessTest {
   @OutputTimeUnit(TimeUnit.NANOSECONDS)
   def roundTripAccessEagerNonAsciiScala(blackhole: Blackhole): Array[Byte] = {
     val msg =
-      protos.LargeNestedStringMessageNonAscii.parseFrom(LargeNestedStringMessageNonAsciiTest.bytes)
+      protos.LargeNestedStringMessageNonAscii.parseFrom(nonAscii)
     var total = 0
     var cur   = msg
     while (cur.nested.isDefined) {
@@ -60,7 +69,7 @@ class LazyFieldsAccessTest {
   @BenchmarkMode(Array(Mode.AverageTime))
   @OutputTimeUnit(TimeUnit.NANOSECONDS)
   def roundTripAccessScala(blackhole: Blackhole): Array[Byte] = {
-    val msg   = protos.LazyFieldsStringMessage.parseFrom(LazyFieldsStringMessageTest.bytes)
+    val msg   = protos.LazyFieldsStringMessage.parseFrom(ascii)
     var total = 0
     var cur   = msg
     while (cur.nested.isDefined) {
@@ -78,7 +87,7 @@ class LazyFieldsAccessTest {
   @BenchmarkMode(Array(Mode.AverageTime))
   @OutputTimeUnit(TimeUnit.NANOSECONDS)
   def roundTripAccessJava(blackhole: Blackhole): Array[Byte] = {
-    val msg   = Protos.LazyFieldsStringMessage.parseFrom(LazyFieldsStringMessageTest.bytes)
+    val msg   = Protos.LazyFieldsStringMessage.parseFrom(ascii)
     var total = 0
     var cur   = msg
     while (cur.hasNested) {
@@ -96,7 +105,7 @@ class LazyFieldsAccessTest {
   @BenchmarkMode(Array(Mode.AverageTime))
   @OutputTimeUnit(TimeUnit.NANOSECONDS)
   def roundTripAccessNonAsciiScala(blackhole: Blackhole): Array[Byte] = {
-    val msg   = protos.LazyFieldsNonAscii.parseFrom(LazyFieldsNonAsciiTest.bytes)
+    val msg   = protos.LazyFieldsNonAscii.parseFrom(nonAscii)
     var total = 0
     var cur   = msg
     while (cur.nested.isDefined) {
@@ -114,7 +123,7 @@ class LazyFieldsAccessTest {
   @BenchmarkMode(Array(Mode.AverageTime))
   @OutputTimeUnit(TimeUnit.NANOSECONDS)
   def roundTripAccessNoValidationScala(blackhole: Blackhole): Array[Byte] = {
-    val msg   = protos.LazyFieldsNoValidation.parseFrom(LazyFieldsNoValidationTest.bytes)
+    val msg   = protos.LazyFieldsNoValidation.parseFrom(ascii)
     var total = 0
     var cur   = msg
     while (cur.nested.isDefined) {
@@ -133,7 +142,7 @@ class LazyFieldsAccessTest {
   @OutputTimeUnit(TimeUnit.NANOSECONDS)
   def roundTripAccessNoValidationJava(blackhole: Blackhole): Array[Byte] = {
     val msg = ProtosNoValidation.LazyFieldsNoValidation.parseFrom(
-      LazyFieldsNoValidationTest.bytes
+      ascii
     )
     var total = 0
     var cur   = msg
@@ -152,7 +161,7 @@ class LazyFieldsAccessTest {
   @BenchmarkMode(Array(Mode.AverageTime))
   @OutputTimeUnit(TimeUnit.NANOSECONDS)
   def roundTripAccessNonAsciiJava(blackhole: Blackhole): Array[Byte] = {
-    val msg   = Protos.LazyFieldsNonAscii.parseFrom(LazyFieldsNonAsciiTest.bytes)
+    val msg   = Protos.LazyFieldsNonAscii.parseFrom(nonAscii)
     var total = 0
     var cur   = msg
     while (cur.hasNested) {

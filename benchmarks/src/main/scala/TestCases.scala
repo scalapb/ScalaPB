@@ -1,17 +1,6 @@
 package scalapb.perf
 
-import org.openjdk.jmh.annotations.Benchmark
-import org.openjdk.jmh.annotations.BenchmarkMode
-import org.openjdk.jmh.annotations.Mode
-import org.openjdk.jmh.annotations.Param
-import org.openjdk.jmh.annotations.State
-import org.openjdk.jmh.annotations.Setup
-import org.openjdk.jmh.annotations.Scope
-import org.openjdk.jmh.annotations.OutputTimeUnit
-import scalapb.perf.{Protos => JavaProtos}
-import scalapb.{GeneratedMessage, LazyField}
 import com.google.protobuf.ByteString
-import com.google.protobuf.{GeneratedMessageV3 => JGeneratedMessage}
 import scala.util.Random
 
 object TestCases {
@@ -45,10 +34,10 @@ object TestCases {
 
   def makeEnumScala = protos.Enum(protos.Color.RED)
 
-  def makeEnumVectorScala =
-    protos.EnumVector(colors = (0 to 1000).map(i => protos.Color.fromValue(i % 4)).toVector)
+  def makeEnumVectorScala(size: Int) =
+    protos.EnumVector(colors = (0 until size).map(i => protos.Color.fromValue(i % 4)).toVector)
 
-  def makeIntVectorScala = protos.IntVector(ints = (0 to 100).toVector)
+  def makeIntVectorScala(size: Int) = protos.IntVector(ints = (0 until size).toVector)
 
   def makeStringMessageScala = protos.StringMessage(
     "foobar",
@@ -56,20 +45,21 @@ object TestCases {
   )
 
   def makeLargeStringMessageScala: protos.LargeStringMessage = {
-    def randomString(len: Int): String = Random.alphanumeric.take(len).mkString
+    val random                         = new Random(2L)
+    def randomString(len: Int): String = random.alphanumeric.take(len).mkString
 
     def makeStrings10(): protos.Strings10 = {
       protos.Strings10(
-        s1 = randomString(10 + Random.nextInt(91)),
-        s2 = randomString(10 + Random.nextInt(91)),
-        s3 = randomString(10 + Random.nextInt(91)),
-        s4 = randomString(10 + Random.nextInt(91)),
-        s5 = randomString(10 + Random.nextInt(91)),
-        s6 = randomString(10 + Random.nextInt(91)),
-        s7 = randomString(10 + Random.nextInt(91)),
-        s8 = randomString(10 + Random.nextInt(91)),
-        s9 = randomString(10 + Random.nextInt(91)),
-        s10 = randomString(10 + Random.nextInt(91))
+        s1 = randomString(10 + random.nextInt(91)),
+        s2 = randomString(10 + random.nextInt(91)),
+        s3 = randomString(10 + random.nextInt(91)),
+        s4 = randomString(10 + random.nextInt(91)),
+        s5 = randomString(10 + random.nextInt(91)),
+        s6 = randomString(10 + random.nextInt(91)),
+        s7 = randomString(10 + random.nextInt(91)),
+        s8 = randomString(10 + random.nextInt(91)),
+        s9 = randomString(10 + random.nextInt(91)),
+        s10 = randomString(10 + random.nextInt(91))
       )
     }
 
@@ -179,24 +169,25 @@ object TestCases {
   }
 
   def makeLargeByteMessageScala: protos.LargeByteMessage = {
+    val random                            = new Random(3L)
     def randomBytes(len: Int): ByteString = {
       val arr = new Array[Byte](len)
-      Random.nextBytes(arr)
+      random.nextBytes(arr)
       ByteString.copyFrom(arr)
     }
 
     def makeBytes10(): protos.Bytes10 = {
       protos.Bytes10(
-        s1 = randomBytes(10 + Random.nextInt(91)),
-        s2 = randomBytes(10 + Random.nextInt(91)),
-        s3 = randomBytes(10 + Random.nextInt(91)),
-        s4 = randomBytes(10 + Random.nextInt(91)),
-        s5 = randomBytes(10 + Random.nextInt(91)),
-        s6 = randomBytes(10 + Random.nextInt(91)),
-        s7 = randomBytes(10 + Random.nextInt(91)),
-        s8 = randomBytes(10 + Random.nextInt(91)),
-        s9 = randomBytes(10 + Random.nextInt(91)),
-        s10 = randomBytes(10 + Random.nextInt(91))
+        s1 = randomBytes(10 + random.nextInt(91)),
+        s2 = randomBytes(10 + random.nextInt(91)),
+        s3 = randomBytes(10 + random.nextInt(91)),
+        s4 = randomBytes(10 + random.nextInt(91)),
+        s5 = randomBytes(10 + random.nextInt(91)),
+        s6 = randomBytes(10 + random.nextInt(91)),
+        s7 = randomBytes(10 + random.nextInt(91)),
+        s8 = randomBytes(10 + random.nextInt(91)),
+        s9 = randomBytes(10 + random.nextInt(91)),
+        s10 = randomBytes(10 + random.nextInt(91))
       )
     }
 

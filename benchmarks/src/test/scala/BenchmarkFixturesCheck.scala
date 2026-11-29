@@ -6,17 +6,42 @@ object BenchmarkFixturesCheck {
     def sameBytes(expected: Array[Byte], actual: Array[Byte]): Unit =
       assert(java.util.Arrays.equals(expected, actual))
 
-    val ascii = LargeNestedStringMessageTest.bytes
-    sameBytes(ascii, LazyFieldsStringMessageTest.bytes)
-    sameBytes(ascii, LazyFieldsNoValidationTest.bytes)
-    sameBytes(ascii, LargeNestedStringMessageTest.java.toByteArray)
-    sameBytes(ascii, LazyFieldsStringMessageTest.java.toByteArray)
-    sameBytes(ascii, LazyFieldsNoValidationTest.java.toByteArray)
+    val ascii = TestCases.makeLargeNestedStringMessageScala.toByteArray
+    sameBytes(ascii, TestCases.makeLazyFieldsStringMessageScala.toByteArray)
+    sameBytes(ascii, TestCases.makeLazyFieldsNoValidationScala.toByteArray)
+    sameBytes(
+      ascii,
+      Protos.LargeNestedStringMessage
+        .parseFrom(TestCases.makeLargeNestedStringMessageScala.toByteArray)
+        .toByteArray
+    )
+    sameBytes(
+      ascii,
+      Protos.LazyFieldsStringMessage
+        .parseFrom(TestCases.makeLazyFieldsStringMessageScala.toByteArray)
+        .toByteArray
+    )
+    sameBytes(
+      ascii,
+      ProtosNoValidation.LazyFieldsNoValidation
+        .parseFrom(TestCases.makeLazyFieldsNoValidationScala.toByteArray)
+        .toByteArray
+    )
 
-    val nonAscii = LargeNestedStringMessageNonAsciiTest.bytes
-    sameBytes(nonAscii, LazyFieldsNonAsciiTest.bytes)
-    sameBytes(nonAscii, LargeNestedStringMessageNonAsciiTest.java.toByteArray)
-    sameBytes(nonAscii, LazyFieldsNonAsciiTest.java.toByteArray)
+    val nonAscii = TestCases.makeLargeNestedStringMessageNonAsciiScala.toByteArray
+    sameBytes(nonAscii, TestCases.makeLazyFieldsNonAsciiScala.toByteArray)
+    sameBytes(
+      nonAscii,
+      Protos.LargeNestedStringMessageNonAscii
+        .parseFrom(TestCases.makeLargeNestedStringMessageNonAsciiScala.toByteArray)
+        .toByteArray
+    )
+    sameBytes(
+      nonAscii,
+      Protos.LazyFieldsNonAscii
+        .parseFrom(TestCases.makeLazyFieldsNonAsciiScala.toByteArray)
+        .toByteArray
+    )
 
     // Unrelated fixture generation must not change the comparison payloads.
     TestCases.makeLargeStringMessageScala
