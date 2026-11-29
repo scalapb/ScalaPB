@@ -159,6 +159,41 @@ object SimpleMessage extends scalapb.GeneratedMessageCompanion[_root_.scalapb.pe
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
+  override def merge(`_message__`: _root_.scalapb.perf.protos.SimpleMessage, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.SimpleMessage = {
+    var __i: _root_.scala.Int = _message__.i
+    var __j: _root_.scala.Int = _message__.j
+    var __k: _root_.com.google.protobuf.ByteString = _message__.k
+    var __color: _root_.scalapb.perf.protos.Color = _message__.color
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    var _done__ = false
+    while (!_done__) {
+      val _tag__ = _input__.readTag()
+      _tag__ match {
+        case 0 => _done__ = true
+        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+        case 8 =>
+          __i = _input__.readInt32()
+        case 16 =>
+          __j = _input__.readInt32()
+        case 26 =>
+          __k = _input__.readBytes()
+        case 32 =>
+          __color = _root_.scalapb.perf.protos.Color.fromValue(_input__.readEnum())
+        case tag =>
+          if (_unknownFields__ == null) {
+            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+          }
+          val _ = _unknownFields__.parseField(tag, _input__)
+      }
+    }
+    _root_.scalapb.perf.protos.SimpleMessage(
+        i = __i,
+        j = __j,
+        k = __k,
+        color = __color,
+        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+    )
+  }
   implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.scalapb.perf.protos.SimpleMessage] = _root_.scalapb.descriptors.Reads{
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")

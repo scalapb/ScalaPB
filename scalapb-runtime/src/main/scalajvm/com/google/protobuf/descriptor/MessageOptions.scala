@@ -290,6 +290,53 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.com.googl
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.MessageOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.MessageOptions = {
+    var __messageSetWireFormat: _root_.scala.Option[_root_.scala.Boolean] = _message__.messageSetWireFormat
+    var __noStandardDescriptorAccessor: _root_.scala.Option[_root_.scala.Boolean] = _message__.noStandardDescriptorAccessor
+    var __deprecated: _root_.scala.Option[_root_.scala.Boolean] = _message__.deprecated
+    var __mapEntry: _root_.scala.Option[_root_.scala.Boolean] = _message__.mapEntry
+    var __deprecatedLegacyJsonFieldConflicts: _root_.scala.Option[_root_.scala.Boolean] = _message__.deprecatedLegacyJsonFieldConflicts
+    var __features: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = _message__.features
+    val __uninterpretedOption: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] ++= _message__.uninterpretedOption
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    var _done__ = false
+    while (!_done__) {
+      val _tag__ = _input__.readTag()
+      _tag__ match {
+        case 0 => _done__ = true
+        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+        case 8 =>
+          __messageSetWireFormat = _root_.scala.Option(_input__.readBool())
+        case 16 =>
+          __noStandardDescriptorAccessor = _root_.scala.Option(_input__.readBool())
+        case 24 =>
+          __deprecated = _root_.scala.Option(_input__.readBool())
+        case 56 =>
+          __mapEntry = _root_.scala.Option(_input__.readBool())
+        case 88 =>
+          __deprecatedLegacyJsonFieldConflicts = _root_.scala.Option(_input__.readBool())
+        case 98 =>
+          __features = _root_.scala.Option(__features.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FeatureSet](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 7994 =>
+          __uninterpretedOption += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.UninterpretedOption](_input__)
+        case tag =>
+          if (_unknownFields__ == null) {
+            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+          }
+          val _ = _unknownFields__.parseField(tag, _input__)
+      }
+    }
+    _root_.com.google.protobuf.descriptor.MessageOptions(
+        messageSetWireFormat = __messageSetWireFormat,
+        noStandardDescriptorAccessor = __noStandardDescriptorAccessor,
+        deprecated = __deprecated,
+        mapEntry = __mapEntry,
+        deprecatedLegacyJsonFieldConflicts = __deprecatedLegacyJsonFieldConflicts,
+        features = __features,
+        uninterpretedOption = __uninterpretedOption.result(),
+        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+    )
+  }
   implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.com.google.protobuf.descriptor.MessageOptions] = _root_.scalapb.descriptors.Reads{
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")

@@ -105,6 +105,29 @@ object GeneratedCodeInfo extends scalapb.GeneratedMessageCompanion[_root_.com.go
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.GeneratedCodeInfo, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.GeneratedCodeInfo = {
+    val __annotation: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation] ++= _message__.annotation
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    var _done__ = false
+    while (!_done__) {
+      val _tag__ = _input__.readTag()
+      _tag__ match {
+        case 0 => _done__ = true
+        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+        case 10 =>
+          __annotation += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation](_input__)
+        case tag =>
+          if (_unknownFields__ == null) {
+            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+          }
+          val _ = _unknownFields__.parseField(tag, _input__)
+      }
+    }
+    _root_.com.google.protobuf.descriptor.GeneratedCodeInfo(
+        annotation = __annotation.result(),
+        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+    )
+  }
   implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo] = _root_.scalapb.descriptors.Reads{
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
@@ -292,6 +315,53 @@ object GeneratedCodeInfo extends scalapb.GeneratedMessageCompanion[_root_.com.go
       var __end: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
       var __semantic: _root_.scala.Option[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation.Semantic] = _root_.scala.None
       var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+      var _done__ = false
+      while (!_done__) {
+        val _tag__ = _input__.readTag()
+        _tag__ match {
+          case 0 => _done__ = true
+          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+          case 8 =>
+            __path += _input__.readInt32()
+          case 10 => {
+            val length = _input__.readRawVarint32()
+            val oldLimit = _input__.pushLimit(length)
+            while (_input__.getBytesUntilLimit > 0) {
+              __path += _input__.readInt32()
+            }
+            _input__.popLimit(oldLimit)
+          }
+          case 18 =>
+            __sourceFile = _root_.scala.Option(_input__.readStringRequireUtf8())
+          case 24 =>
+            __begin = _root_.scala.Option(_input__.readInt32())
+          case 32 =>
+            __end = _root_.scala.Option(_input__.readInt32())
+          case 40 =>
+            __semantic = _root_.scala.Option(_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation.Semantic.fromValue(_input__.readEnum()))
+          case tag =>
+            if (_unknownFields__ == null) {
+              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+            }
+            val _ = _unknownFields__.parseField(tag, _input__)
+        }
+      }
+      _root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation(
+          path = __path.result(),
+          sourceFile = __sourceFile,
+          begin = __begin,
+          end = __end,
+          semantic = __semantic,
+          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+      )
+    }
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation = {
+      val __path: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _message__.path
+      var __sourceFile: _root_.scala.Option[_root_.scala.Predef.String] = _message__.sourceFile
+      var __begin: _root_.scala.Option[_root_.scala.Int] = _message__.begin
+      var __end: _root_.scala.Option[_root_.scala.Int] = _message__.end
+      var __semantic: _root_.scala.Option[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.Annotation.Semantic] = _message__.semantic
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

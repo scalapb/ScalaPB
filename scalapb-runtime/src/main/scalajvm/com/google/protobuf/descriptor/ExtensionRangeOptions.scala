@@ -175,6 +175,41 @@ object ExtensionRangeOptions extends scalapb.GeneratedMessageCompanion[_root_.co
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.ExtensionRangeOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.ExtensionRangeOptions = {
+    val __uninterpretedOption: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] ++= _message__.uninterpretedOption
+    val __declaration: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration] ++= _message__.declaration
+    var __features: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = _message__.features
+    var __verification: _root_.scala.Option[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.VerificationState] = _message__.verification
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    var _done__ = false
+    while (!_done__) {
+      val _tag__ = _input__.readTag()
+      _tag__ match {
+        case 0 => _done__ = true
+        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+        case 7994 =>
+          __uninterpretedOption += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.UninterpretedOption](_input__)
+        case 18 =>
+          __declaration += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration](_input__)
+        case 402 =>
+          __features = _root_.scala.Option(__features.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FeatureSet](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 24 =>
+          __verification = _root_.scala.Option(_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.VerificationState.fromValue(_input__.readEnum()))
+        case tag =>
+          if (_unknownFields__ == null) {
+            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+          }
+          val _ = _unknownFields__.parseField(tag, _input__)
+      }
+    }
+    _root_.com.google.protobuf.descriptor.ExtensionRangeOptions(
+        uninterpretedOption = __uninterpretedOption.result(),
+        declaration = __declaration.result(),
+        features = __features,
+        verification = __verification,
+        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+    )
+  }
   implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.com.google.protobuf.descriptor.ExtensionRangeOptions] = _root_.scalapb.descriptors.Reads{
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
@@ -414,6 +449,45 @@ object ExtensionRangeOptions extends scalapb.GeneratedMessageCompanion[_root_.co
       var __reserved: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
       var __repeated: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
       var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+      var _done__ = false
+      while (!_done__) {
+        val _tag__ = _input__.readTag()
+        _tag__ match {
+          case 0 => _done__ = true
+          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+          case 8 =>
+            __number = _root_.scala.Option(_input__.readInt32())
+          case 18 =>
+            __fullName = _root_.scala.Option(_input__.readStringRequireUtf8())
+          case 26 =>
+            __type = _root_.scala.Option(_input__.readStringRequireUtf8())
+          case 40 =>
+            __reserved = _root_.scala.Option(_input__.readBool())
+          case 48 =>
+            __repeated = _root_.scala.Option(_input__.readBool())
+          case tag =>
+            if (_unknownFields__ == null) {
+              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+            }
+            val _ = _unknownFields__.parseField(tag, _input__)
+        }
+      }
+      _root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration(
+          number = __number,
+          fullName = __fullName,
+          `type` = __type,
+          reserved = __reserved,
+          repeated = __repeated,
+          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+      )
+    }
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration = {
+      var __number: _root_.scala.Option[_root_.scala.Int] = _message__.number
+      var __fullName: _root_.scala.Option[_root_.scala.Predef.String] = _message__.fullName
+      var __type: _root_.scala.Option[_root_.scala.Predef.String] = _message__.`type`
+      var __reserved: _root_.scala.Option[_root_.scala.Boolean] = _message__.reserved
+      var __repeated: _root_.scala.Option[_root_.scala.Boolean] = _message__.repeated
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

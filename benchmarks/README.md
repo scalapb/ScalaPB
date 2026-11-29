@@ -83,3 +83,8 @@ sbt 'benchmarkBaselineJVM2_13/Jmh/run -wi 0 -i 1 -r 10ms -f 1 -t 1 -foe true .*I
 This replaces the former standalone `benchmarks/build.sbt` and Ammonite runner.
 The narrower integration and parameterized workloads were inspired by @ak0rz's
 [PR #1658](https://github.com/scalapb/ScalaPB/pull/1658).
+
+`MergeFragmentsTest` parses repeated wire occurrences of one singular message
+field. Each fragment appends one repeated integer; `fragments` controls the
+number of occurrences. The setup verifies that both Scala and Java retain all
+values. This measures the merge path rather than ordinary repeated messages.

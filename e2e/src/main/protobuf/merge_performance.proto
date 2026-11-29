@@ -1,0 +1,8 @@
+syntax = "proto2";
+package com.thesamet.proto.e2e;
+message MergeRequired {
+  required int32 id = 1;
+  optional string label = 2;
+  repeated int32 values = 3;
+}
+message MergeHolder { optional MergeRequired value = 1; }

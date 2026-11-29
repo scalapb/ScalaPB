@@ -388,6 +388,97 @@ object FileDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com.
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FileDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FileDescriptorProto = {
+    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _message__.name
+    var __package: _root_.scala.Option[_root_.scala.Predef.String] = _message__.`package`
+    val __dependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.dependency
+    val __publicDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _message__.publicDependency
+    val __weakDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _message__.weakDependency
+    val __optionDependency: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.optionDependency
+    val __messageType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.DescriptorProto] ++= _message__.messageType
+    val __enumType: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.EnumDescriptorProto] ++= _message__.enumType
+    val __service: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto] ++= _message__.service
+    val __extension: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] ++= _message__.extension
+    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FileOptions] = _message__.options
+    var __sourceCodeInfo: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SourceCodeInfo] = _message__.sourceCodeInfo
+    var __syntax: _root_.scala.Option[_root_.scala.Predef.String] = _message__.syntax
+    var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = _message__.edition
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    var _done__ = false
+    while (!_done__) {
+      val _tag__ = _input__.readTag()
+      _tag__ match {
+        case 0 => _done__ = true
+        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+        case 10 =>
+          __name = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 18 =>
+          __package = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 26 =>
+          __dependency += _input__.readStringRequireUtf8()
+        case 80 =>
+          __publicDependency += _input__.readInt32()
+        case 82 => {
+          val length = _input__.readRawVarint32()
+          val oldLimit = _input__.pushLimit(length)
+          while (_input__.getBytesUntilLimit > 0) {
+            __publicDependency += _input__.readInt32()
+          }
+          _input__.popLimit(oldLimit)
+        }
+        case 88 =>
+          __weakDependency += _input__.readInt32()
+        case 90 => {
+          val length = _input__.readRawVarint32()
+          val oldLimit = _input__.pushLimit(length)
+          while (_input__.getBytesUntilLimit > 0) {
+            __weakDependency += _input__.readInt32()
+          }
+          _input__.popLimit(oldLimit)
+        }
+        case 122 =>
+          __optionDependency += _input__.readStringRequireUtf8()
+        case 34 =>
+          __messageType += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.DescriptorProto](_input__)
+        case 42 =>
+          __enumType += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.EnumDescriptorProto](_input__)
+        case 50 =>
+          __service += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.ServiceDescriptorProto](_input__)
+        case 58 =>
+          __extension += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FieldDescriptorProto](_input__)
+        case 66 =>
+          __options = _root_.scala.Option(__options.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FileOptions](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 74 =>
+          __sourceCodeInfo = _root_.scala.Option(__sourceCodeInfo.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.SourceCodeInfo](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 98 =>
+          __syntax = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 112 =>
+          __edition = _root_.scala.Option(_root_.com.google.protobuf.descriptor.Edition.fromValue(_input__.readEnum()))
+        case tag =>
+          if (_unknownFields__ == null) {
+            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+          }
+          val _ = _unknownFields__.parseField(tag, _input__)
+      }
+    }
+    _root_.com.google.protobuf.descriptor.FileDescriptorProto(
+        name = __name,
+        `package` = __package,
+        dependency = __dependency.result(),
+        publicDependency = __publicDependency.result(),
+        weakDependency = __weakDependency.result(),
+        optionDependency = __optionDependency.result(),
+        messageType = __messageType.result(),
+        enumType = __enumType.result(),
+        service = __service.result(),
+        extension = __extension.result(),
+        options = __options,
+        sourceCodeInfo = __sourceCodeInfo,
+        syntax = __syntax,
+        edition = __edition,
+        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+    )
+  }
   implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.com.google.protobuf.descriptor.FileDescriptorProto] = _root_.scalapb.descriptors.Reads{
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")

@@ -197,6 +197,45 @@ object CodeGeneratorRequest extends scalapb.GeneratedMessageCompanion[_root_.com
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
+  override def merge(`_message__`: _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest = {
+    val __fileToGenerate: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.fileToGenerate
+    var __parameter: _root_.scala.Option[_root_.scala.Predef.String] = _message__.parameter
+    val __protoFile: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] ++= _message__.protoFile
+    val __sourceFileDescriptors: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] ++= _message__.sourceFileDescriptors
+    var __compilerVersion: _root_.scala.Option[_root_.com.google.protobuf.compiler.plugin.Version] = _message__.compilerVersion
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    var _done__ = false
+    while (!_done__) {
+      val _tag__ = _input__.readTag()
+      _tag__ match {
+        case 0 => _done__ = true
+        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+        case 10 =>
+          __fileToGenerate += _input__.readStringRequireUtf8()
+        case 18 =>
+          __parameter = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 122 =>
+          __protoFile += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FileDescriptorProto](_input__)
+        case 138 =>
+          __sourceFileDescriptors += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.FileDescriptorProto](_input__)
+        case 26 =>
+          __compilerVersion = _root_.scala.Option(__compilerVersion.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.compiler.plugin.Version](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case tag =>
+          if (_unknownFields__ == null) {
+            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+          }
+          val _ = _unknownFields__.parseField(tag, _input__)
+      }
+    }
+    _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest(
+        fileToGenerate = __fileToGenerate.result(),
+        parameter = __parameter,
+        protoFile = __protoFile.result(),
+        sourceFileDescriptors = __sourceFileDescriptors.result(),
+        compilerVersion = __compilerVersion,
+        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+    )
+  }
   implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest] = _root_.scalapb.descriptors.Reads{
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")

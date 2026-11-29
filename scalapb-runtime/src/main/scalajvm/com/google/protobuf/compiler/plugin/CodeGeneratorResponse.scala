@@ -202,6 +202,45 @@ object CodeGeneratorResponse extends scalapb.GeneratedMessageCompanion[_root_.co
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
+  override def merge(`_message__`: _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse = {
+    var __error: _root_.scala.Option[_root_.scala.Predef.String] = _message__.error
+    var __supportedFeatures: _root_.scala.Option[_root_.scala.Long] = _message__.supportedFeatures
+    var __minimumEdition: _root_.scala.Option[_root_.scala.Int] = _message__.minimumEdition
+    var __maximumEdition: _root_.scala.Option[_root_.scala.Int] = _message__.maximumEdition
+    val __file: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File] ++= _message__.file
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    var _done__ = false
+    while (!_done__) {
+      val _tag__ = _input__.readTag()
+      _tag__ match {
+        case 0 => _done__ = true
+        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+        case 10 =>
+          __error = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 16 =>
+          __supportedFeatures = _root_.scala.Option(_input__.readUInt64())
+        case 24 =>
+          __minimumEdition = _root_.scala.Option(_input__.readInt32())
+        case 32 =>
+          __maximumEdition = _root_.scala.Option(_input__.readInt32())
+        case 122 =>
+          __file += _root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File](_input__)
+        case tag =>
+          if (_unknownFields__ == null) {
+            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+          }
+          val _ = _unknownFields__.parseField(tag, _input__)
+      }
+    }
+    _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse(
+        error = __error,
+        supportedFeatures = __supportedFeatures,
+        minimumEdition = __minimumEdition,
+        maximumEdition = __maximumEdition,
+        file = __file.result(),
+        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+    )
+  }
   implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse] = _root_.scalapb.descriptors.Reads{
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
@@ -471,6 +510,41 @@ object CodeGeneratorResponse extends scalapb.GeneratedMessageCompanion[_root_.co
       var __content: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
       var __generatedCodeInfo: _root_.scala.Option[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo] = _root_.scala.None
       var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+      var _done__ = false
+      while (!_done__) {
+        val _tag__ = _input__.readTag()
+        _tag__ match {
+          case 0 => _done__ = true
+          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+          case 10 =>
+            __name = _root_.scala.Option(_input__.readStringRequireUtf8())
+          case 18 =>
+            __insertionPoint = _root_.scala.Option(_input__.readStringRequireUtf8())
+          case 122 =>
+            __content = _root_.scala.Option(_input__.readStringRequireUtf8())
+          case 130 =>
+            __generatedCodeInfo = _root_.scala.Option(__generatedCodeInfo.fold(_root_.scalapb.LiteParser.readMessage[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+          case tag =>
+            if (_unknownFields__ == null) {
+              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+            }
+            val _ = _unknownFields__.parseField(tag, _input__)
+        }
+      }
+      _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File(
+          name = __name,
+          insertionPoint = __insertionPoint,
+          content = __content,
+          generatedCodeInfo = __generatedCodeInfo,
+          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+      )
+    }
+    override def merge(`_message__`: _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File = {
+      var __name: _root_.scala.Option[_root_.scala.Predef.String] = _message__.name
+      var __insertionPoint: _root_.scala.Option[_root_.scala.Predef.String] = _message__.insertionPoint
+      var __content: _root_.scala.Option[_root_.scala.Predef.String] = _message__.content
+      var __generatedCodeInfo: _root_.scala.Option[_root_.com.google.protobuf.descriptor.GeneratedCodeInfo] = _message__.generatedCodeInfo
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

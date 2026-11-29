@@ -794,6 +794,161 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
+  override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions = {
+    var __packageName: _root_.scala.Option[_root_.scala.Predef.String] = _message__.packageName
+    var __flatPackage: _root_.scala.Option[_root_.scala.Boolean] = _message__.flatPackage
+    val __import: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.`import`
+    val __preamble: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.preamble
+    var __singleFile: _root_.scala.Option[_root_.scala.Boolean] = _message__.singleFile
+    var __noPrimitiveWrappers: _root_.scala.Option[_root_.scala.Boolean] = _message__.noPrimitiveWrappers
+    var __primitiveWrappers: _root_.scala.Option[_root_.scala.Boolean] = _message__.primitiveWrappers
+    var __collectionType: _root_.scala.Option[_root_.scala.Predef.String] = _message__.collectionType
+    var __preserveUnknownFields: _root_.scala.Option[_root_.scala.Boolean] = _message__.preserveUnknownFields
+    var __objectName: _root_.scala.Option[_root_.scala.Predef.String] = _message__.objectName
+    val __objectAnnotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.objectAnnotations
+    var __scope: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions.OptionsScope] = _message__.scope
+    var __lenses: _root_.scala.Option[_root_.scala.Boolean] = _message__.lenses
+    var __retainSourceCodeInfo: _root_.scala.Option[_root_.scala.Boolean] = _message__.retainSourceCodeInfo
+    var __mapType: _root_.scala.Option[_root_.scala.Predef.String] = _message__.mapType
+    var __noDefaultValuesInConstructor: _root_.scala.Option[_root_.scala.Boolean] = _message__.noDefaultValuesInConstructor
+    var __enumValueNaming: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions.EnumValueNaming] = _message__.enumValueNaming
+    var __enumStripPrefix: _root_.scala.Option[_root_.scala.Boolean] = _message__.enumStripPrefix
+    var __bytesType: _root_.scala.Option[_root_.scala.Predef.String] = _message__.bytesType
+    var __javaConversions: _root_.scala.Option[_root_.scala.Boolean] = _message__.javaConversions
+    val __auxMessageOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] ++= _message__.auxMessageOptions
+    val __auxFieldOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions] ++= _message__.auxFieldOptions
+    val __auxEnumOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] ++= _message__.auxEnumOptions
+    val __auxEnumValueOptions: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions] ++= _message__.auxEnumValueOptions
+    val __preprocessors: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.preprocessors
+    val __fieldTransformations: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.FieldTransformation] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.options.FieldTransformation] ++= _message__.fieldTransformations
+    var __ignoreAllTransformations: _root_.scala.Option[_root_.scala.Boolean] = _message__.ignoreAllTransformations
+    var __getters: _root_.scala.Option[_root_.scala.Boolean] = _message__.getters
+    var __scala3Sources: _root_.scala.Option[_root_.scala.Boolean] = _message__.scala3Sources
+    var __publicConstructorParameters: _root_.scala.Option[_root_.scala.Boolean] = _message__.publicConstructorParameters
+    var __useSchemaUtf8Validation: _root_.scala.Option[_root_.scala.Boolean] = _message__.useSchemaUtf8Validation
+    var __lazyUtf8StringFields: _root_.scala.Option[_root_.scala.Boolean] = _message__.lazyUtf8StringFields
+    var __proto2ClosedEnums: _root_.scala.Option[_root_.scala.Boolean] = _message__.proto2ClosedEnums
+    var __testOnlyNoJavaConversions: _root_.scala.Option[_root_.scala.Boolean] = _message__.testOnlyNoJavaConversions
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    var _done__ = false
+    while (!_done__) {
+      val _tag__ = _input__.readTag()
+      _tag__ match {
+        case 0 => _done__ = true
+        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+        case 10 =>
+          __packageName = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 16 =>
+          __flatPackage = _root_.scala.Option(_input__.readBool())
+        case 26 =>
+          __import += _input__.readStringRequireUtf8()
+        case 34 =>
+          __preamble += _input__.readStringRequireUtf8()
+        case 40 =>
+          __singleFile = _root_.scala.Option(_input__.readBool())
+        case 56 =>
+          __noPrimitiveWrappers = _root_.scala.Option(_input__.readBool())
+        case 48 =>
+          __primitiveWrappers = _root_.scala.Option(_input__.readBool())
+        case 66 =>
+          __collectionType = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 72 =>
+          __preserveUnknownFields = _root_.scala.Option(_input__.readBool())
+        case 82 =>
+          __objectName = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 266 =>
+          __objectAnnotations += _input__.readStringRequireUtf8()
+        case 88 =>
+          __scope = _root_.scala.Option(_root_.scalapb.options.ScalaPbOptions.OptionsScope.fromValue(_input__.readEnum()))
+        case 96 =>
+          __lenses = _root_.scala.Option(_input__.readBool())
+        case 104 =>
+          __retainSourceCodeInfo = _root_.scala.Option(_input__.readBool())
+        case 114 =>
+          __mapType = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 120 =>
+          __noDefaultValuesInConstructor = _root_.scala.Option(_input__.readBool())
+        case 128 =>
+          __enumValueNaming = _root_.scala.Option(_root_.scalapb.options.ScalaPbOptions.EnumValueNaming.fromValue(_input__.readEnum()))
+        case 136 =>
+          __enumStripPrefix = _root_.scala.Option(_input__.readBool())
+        case 170 =>
+          __bytesType = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 184 =>
+          __javaConversions = _root_.scala.Option(_input__.readBool())
+        case 146 =>
+          __auxMessageOptions += _root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions](_input__)
+        case 154 =>
+          __auxFieldOptions += _root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.ScalaPbOptions.AuxFieldOptions](_input__)
+        case 162 =>
+          __auxEnumOptions += _root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions](_input__)
+        case 178 =>
+          __auxEnumValueOptions += _root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions](_input__)
+        case 194 =>
+          __preprocessors += _input__.readStringRequireUtf8()
+        case 202 =>
+          __fieldTransformations += _root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.FieldTransformation](_input__)
+        case 208 =>
+          __ignoreAllTransformations = _root_.scala.Option(_input__.readBool())
+        case 216 =>
+          __getters = _root_.scala.Option(_input__.readBool())
+        case 224 =>
+          __scala3Sources = _root_.scala.Option(_input__.readBool())
+        case 232 =>
+          __publicConstructorParameters = _root_.scala.Option(_input__.readBool())
+        case 240 =>
+          __useSchemaUtf8Validation = _root_.scala.Option(_input__.readBool())
+        case 248 =>
+          __lazyUtf8StringFields = _root_.scala.Option(_input__.readBool())
+        case 256 =>
+          __proto2ClosedEnums = _root_.scala.Option(_input__.readBool())
+        case 7992 =>
+          __testOnlyNoJavaConversions = _root_.scala.Option(_input__.readBool())
+        case tag =>
+          if (_unknownFields__ == null) {
+            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+          }
+          val _ = _unknownFields__.parseField(tag, _input__)
+      }
+    }
+    _root_.scalapb.options.ScalaPbOptions(
+        packageName = __packageName,
+        flatPackage = __flatPackage,
+        `import` = __import.result(),
+        preamble = __preamble.result(),
+        singleFile = __singleFile,
+        noPrimitiveWrappers = __noPrimitiveWrappers,
+        primitiveWrappers = __primitiveWrappers,
+        collectionType = __collectionType,
+        preserveUnknownFields = __preserveUnknownFields,
+        objectName = __objectName,
+        objectAnnotations = __objectAnnotations.result(),
+        scope = __scope,
+        lenses = __lenses,
+        retainSourceCodeInfo = __retainSourceCodeInfo,
+        mapType = __mapType,
+        noDefaultValuesInConstructor = __noDefaultValuesInConstructor,
+        enumValueNaming = __enumValueNaming,
+        enumStripPrefix = __enumStripPrefix,
+        bytesType = __bytesType,
+        javaConversions = __javaConversions,
+        auxMessageOptions = __auxMessageOptions.result(),
+        auxFieldOptions = __auxFieldOptions.result(),
+        auxEnumOptions = __auxEnumOptions.result(),
+        auxEnumValueOptions = __auxEnumValueOptions.result(),
+        preprocessors = __preprocessors.result(),
+        fieldTransformations = __fieldTransformations.result(),
+        ignoreAllTransformations = __ignoreAllTransformations,
+        getters = __getters,
+        scala3Sources = __scala3Sources,
+        publicConstructorParameters = __publicConstructorParameters,
+        useSchemaUtf8Validation = __useSchemaUtf8Validation,
+        lazyUtf8StringFields = __lazyUtf8StringFields,
+        proto2ClosedEnums = __proto2ClosedEnums,
+        testOnlyNoJavaConversions = __testOnlyNoJavaConversions,
+        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+    )
+  }
   implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.scalapb.options.ScalaPbOptions] = _root_.scalapb.descriptors.Reads{
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
@@ -1094,6 +1249,33 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
           unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
       )
     }
+    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions = {
+      var __target: _root_.scala.Option[_root_.scala.Predef.String] = _message__.target
+      var __options: _root_.scala.Option[_root_.scalapb.options.MessageOptions] = _message__.options
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+      var _done__ = false
+      while (!_done__) {
+        val _tag__ = _input__.readTag()
+        _tag__ match {
+          case 0 => _done__ = true
+          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+          case 10 =>
+            __target = _root_.scala.Option(_input__.readStringRequireUtf8())
+          case 18 =>
+            __options = _root_.scala.Option(__options.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.MessageOptions](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+          case tag =>
+            if (_unknownFields__ == null) {
+              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+            }
+            val _ = _unknownFields__.parseField(tag, _input__)
+        }
+      }
+      _root_.scalapb.options.ScalaPbOptions.AuxMessageOptions(
+          target = __target,
+          options = __options,
+          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+      )
+    }
     implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.scalapb.options.ScalaPbOptions.AuxMessageOptions] = _root_.scalapb.descriptors.Reads{
       case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
         _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
@@ -1222,6 +1404,33 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
       var __target: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
       var __options: _root_.scala.Option[_root_.scalapb.options.FieldOptions] = _root_.scala.None
       var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+      var _done__ = false
+      while (!_done__) {
+        val _tag__ = _input__.readTag()
+        _tag__ match {
+          case 0 => _done__ = true
+          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+          case 10 =>
+            __target = _root_.scala.Option(_input__.readStringRequireUtf8())
+          case 18 =>
+            __options = _root_.scala.Option(__options.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.FieldOptions](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+          case tag =>
+            if (_unknownFields__ == null) {
+              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+            }
+            val _ = _unknownFields__.parseField(tag, _input__)
+        }
+      }
+      _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions(
+          target = __target,
+          options = __options,
+          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+      )
+    }
+    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxFieldOptions = {
+      var __target: _root_.scala.Option[_root_.scala.Predef.String] = _message__.target
+      var __options: _root_.scala.Option[_root_.scalapb.options.FieldOptions] = _message__.options
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()
@@ -1396,6 +1605,33 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
           unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
       )
     }
+    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions = {
+      var __target: _root_.scala.Option[_root_.scala.Predef.String] = _message__.target
+      var __options: _root_.scala.Option[_root_.scalapb.options.EnumOptions] = _message__.options
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+      var _done__ = false
+      while (!_done__) {
+        val _tag__ = _input__.readTag()
+        _tag__ match {
+          case 0 => _done__ = true
+          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+          case 10 =>
+            __target = _root_.scala.Option(_input__.readStringRequireUtf8())
+          case 18 =>
+            __options = _root_.scala.Option(__options.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.EnumOptions](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+          case tag =>
+            if (_unknownFields__ == null) {
+              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+            }
+            val _ = _unknownFields__.parseField(tag, _input__)
+        }
+      }
+      _root_.scalapb.options.ScalaPbOptions.AuxEnumOptions(
+          target = __target,
+          options = __options,
+          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+      )
+    }
     implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.scalapb.options.ScalaPbOptions.AuxEnumOptions] = _root_.scalapb.descriptors.Reads{
       case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
         _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")
@@ -1524,6 +1760,33 @@ object ScalaPbOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
       var __target: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
       var __options: _root_.scala.Option[_root_.scalapb.options.EnumValueOptions] = _root_.scala.None
       var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+      var _done__ = false
+      while (!_done__) {
+        val _tag__ = _input__.readTag()
+        _tag__ match {
+          case 0 => _done__ = true
+          case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+          case 10 =>
+            __target = _root_.scala.Option(_input__.readStringRequireUtf8())
+          case 18 =>
+            __options = _root_.scala.Option(__options.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.EnumValueOptions](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+          case tag =>
+            if (_unknownFields__ == null) {
+              _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+            }
+            val _ = _unknownFields__.parseField(tag, _input__)
+        }
+      }
+      _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions(
+          target = __target,
+          options = __options,
+          unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+      )
+    }
+    override def merge(`_message__`: _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.ScalaPbOptions.AuxEnumValueOptions = {
+      var __target: _root_.scala.Option[_root_.scala.Predef.String] = _message__.target
+      var __options: _root_.scala.Option[_root_.scalapb.options.EnumValueOptions] = _message__.options
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

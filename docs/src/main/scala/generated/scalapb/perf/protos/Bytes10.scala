@@ -303,6 +303,65 @@ object Bytes10 extends scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.pro
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
+  override def merge(`_message__`: _root_.scalapb.perf.protos.Bytes10, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.Bytes10 = {
+    var __s1: _root_.com.google.protobuf.ByteString = _message__.s1
+    var __s2: _root_.com.google.protobuf.ByteString = _message__.s2
+    var __s3: _root_.com.google.protobuf.ByteString = _message__.s3
+    var __s4: _root_.com.google.protobuf.ByteString = _message__.s4
+    var __s5: _root_.com.google.protobuf.ByteString = _message__.s5
+    var __s6: _root_.com.google.protobuf.ByteString = _message__.s6
+    var __s7: _root_.com.google.protobuf.ByteString = _message__.s7
+    var __s8: _root_.com.google.protobuf.ByteString = _message__.s8
+    var __s9: _root_.com.google.protobuf.ByteString = _message__.s9
+    var __s10: _root_.com.google.protobuf.ByteString = _message__.s10
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    var _done__ = false
+    while (!_done__) {
+      val _tag__ = _input__.readTag()
+      _tag__ match {
+        case 0 => _done__ = true
+        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+        case 10 =>
+          __s1 = _input__.readBytes()
+        case 18 =>
+          __s2 = _input__.readBytes()
+        case 26 =>
+          __s3 = _input__.readBytes()
+        case 34 =>
+          __s4 = _input__.readBytes()
+        case 42 =>
+          __s5 = _input__.readBytes()
+        case 50 =>
+          __s6 = _input__.readBytes()
+        case 58 =>
+          __s7 = _input__.readBytes()
+        case 66 =>
+          __s8 = _input__.readBytes()
+        case 74 =>
+          __s9 = _input__.readBytes()
+        case 82 =>
+          __s10 = _input__.readBytes()
+        case tag =>
+          if (_unknownFields__ == null) {
+            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+          }
+          val _ = _unknownFields__.parseField(tag, _input__)
+      }
+    }
+    _root_.scalapb.perf.protos.Bytes10(
+        s1 = __s1,
+        s2 = __s2,
+        s3 = __s3,
+        s4 = __s4,
+        s5 = __s5,
+        s6 = __s6,
+        s7 = __s7,
+        s8 = __s8,
+        s9 = __s9,
+        s10 = __s10,
+        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+    )
+  }
   implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.scalapb.perf.protos.Bytes10] = _root_.scalapb.descriptors.Reads{
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")

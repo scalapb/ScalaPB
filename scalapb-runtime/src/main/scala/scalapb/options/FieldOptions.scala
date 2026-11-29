@@ -287,6 +287,69 @@ object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.opt
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
+  override def merge(`_message__`: _root_.scalapb.options.FieldOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.FieldOptions = {
+    var __type: _root_.scala.Option[_root_.scala.Predef.String] = _message__.`type`
+    var __scalaName: _root_.scala.Option[_root_.scala.Predef.String] = _message__.scalaName
+    var __collectionType: _root_.scala.Option[_root_.scala.Predef.String] = _message__.collectionType
+    var __collection: _root_.scala.Option[_root_.scalapb.options.Collection] = _message__.collection
+    var __keyType: _root_.scala.Option[_root_.scala.Predef.String] = _message__.keyType
+    var __valueType: _root_.scala.Option[_root_.scala.Predef.String] = _message__.valueType
+    val __annotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _message__.annotations
+    var __mapType: _root_.scala.Option[_root_.scala.Predef.String] = _message__.mapType
+    var __noDefaultValueInConstructor: _root_.scala.Option[_root_.scala.Boolean] = _message__.noDefaultValueInConstructor
+    var __noBox: _root_.scala.Option[_root_.scala.Boolean] = _message__.noBox
+    var __required: _root_.scala.Option[_root_.scala.Boolean] = _message__.required
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)
+    var _done__ = false
+    while (!_done__) {
+      val _tag__ = _input__.readTag()
+      _tag__ match {
+        case 0 => _done__ = true
+        case tag if _root_.scalapb.WireType.isEndGroup(tag) => _done__ = true
+        case 10 =>
+          __type = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 18 =>
+          __scalaName = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 26 =>
+          __collectionType = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 66 =>
+          __collection = _root_.scala.Option(__collection.fold(_root_.scalapb.LiteParser.readMessage[_root_.scalapb.options.Collection](_input__))(_root_.scalapb.LiteParser.readMessage(_input__, _)))
+        case 34 =>
+          __keyType = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 42 =>
+          __valueType = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 50 =>
+          __annotations += _input__.readStringRequireUtf8()
+        case 58 =>
+          __mapType = _root_.scala.Option(_input__.readStringRequireUtf8())
+        case 72 =>
+          __noDefaultValueInConstructor = _root_.scala.Option(_input__.readBool())
+        case 240 =>
+          __noBox = _root_.scala.Option(_input__.readBool())
+        case 248 =>
+          __required = _root_.scala.Option(_input__.readBool())
+        case tag =>
+          if (_unknownFields__ == null) {
+            _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
+          }
+          val _ = _unknownFields__.parseField(tag, _input__)
+      }
+    }
+    _root_.scalapb.options.FieldOptions(
+        `type` = __type,
+        scalaName = __scalaName,
+        collectionType = __collectionType,
+        collection = __collection,
+        keyType = __keyType,
+        valueType = __valueType,
+        annotations = __annotations.result(),
+        mapType = __mapType,
+        noDefaultValueInConstructor = __noDefaultValueInConstructor,
+        noBox = __noBox,
+        required = __required,
+        unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
+    )
+  }
   implicit def messageReads: _root_.scalapb.descriptors.Reads[_root_.scalapb.options.FieldOptions] = _root_.scalapb.descriptors.Reads{
     case _root_.scalapb.descriptors.PMessage(__fieldsMap) =>
       _root_.scala.Predef.require(__fieldsMap.keys.forall(_.containingMessage eq scalaDescriptor), "FieldDescriptor does not match message type.")

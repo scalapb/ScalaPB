@@ -101,7 +101,7 @@ private[compiler] class ParseFromGenerator(
               "unknownFields",
               "_root_.scalapb.UnknownFieldSet.Builder",
               "null",
-              "new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)",
+              "if (_message__.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)",
               s"if (_unknownFields__ == null)${message.V.Then} _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()",
               false
             )
@@ -134,13 +134,16 @@ private[compiler] class ParseFromGenerator(
 
   val myFullScalaName = message.scalaType.fullName
 
-  def generateParseFrom(printer: FunctionalPrinter): FunctionalPrinter = {
+  def generateParseFrom(printer: FunctionalPrinter, merging: Boolean = false): FunctionalPrinter = {
     printer
       .add(
-        s"def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = {"
+        if (merging)
+          s"override def merge(`_message__`: $myFullScalaName, `_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = {"
+        else
+          s"def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = {"
       )
       .indented(
-        _.when(requiredFieldMap.nonEmpty) { fp =>
+        _.when(requiredFieldMap.nonEmpty && !merging) { fp =>
           // Sets the bit 0...(n-1) inclusive to 1.
           def hexBits(n: Int): String = "0x%xL".format((0 to (n - 1)).map(i => (1L << i)).sum)
           val requiredFieldCount      = requiredFieldMap.size
@@ -154,7 +157,8 @@ private[compiler] class ParseFromGenerator(
         }
           .print(fields)((fp, f) =>
             fp.add(
-              s"${if (f.isRepeated) "val" else "var"} ${f.name}: ${f.typeName} = ${f.default}"
+              s"${if (f.isRepeated) "val"
+                else "var"} ${f.name}: ${f.typeName} = ${if (merging) f.accessor else f.default}"
             )
           )
           .when(message.fields.exists(isClosedEnum)) { fp =>
@@ -241,7 +245,7 @@ private[compiler] class ParseFromGenerator(
                 } else if (field.isRepeated) s"__${field.scalaName} += $newVal"
                 else s"__${field.scalaName} = $newVal"
 
-              val update = if (field.isRequired || field.noBoxRequired) {
+              val update = if (!merging && (field.isRequired || field.noBoxRequired)) {
                 val fieldNumber = requiredFieldMap(field)
                 s"$updateOp\n__requiredFields${fieldNumber / 64} &= 0x${"%x".format(~(1L << fieldNumber))}L"
               } else updateOp
@@ -309,7 +313,7 @@ private[compiler] class ParseFromGenerator(
           )
           .add("  }")
           .add("}")
-          .when(requiredFieldMap.nonEmpty) { p =>
+          .when(requiredFieldMap.nonEmpty && !merging) { p =>
             val r = (0 until (requiredFieldMap.size + 63) / 64)
               .map(i => s"__requiredFields$i != 0L")
               .mkString(" || ")
@@ -333,6 +337,8 @@ private[compiler] class ParseFromGenerator(
 private[compiler] object ParseFromGenerator {
   def generateParseFrom(implicits: DescriptorImplicits, pb: ProtobufGenerator, message: Descriptor)(
       fp: FunctionalPrinter
-  ): FunctionalPrinter =
-    new ParseFromGenerator(implicits, pb, message).generateParseFrom(fp)
+  ): FunctionalPrinter = {
+    val parser = new ParseFromGenerator(implicits, pb, message)
+    parser.generateParseFrom(parser.generateParseFrom(fp), merging = true)
+  }
 }
