@@ -83,7 +83,6 @@ lazy val runtime = (projectMatrix in file("scalapb-runtime"))
         case Some((2, _)) =>
           Seq(
             "-Wconf:msg=[Uu]nused&origin=scala[.]collection[.]compat._:s",
-            "-Wconf:cat=deprecation&msg=.*[Jj]avaGenerateEqualsAndHash.*deprecated.*:s",
             "-Wconf:cat=deprecation&msg=.*[dD]eprecatedLegacyJsonFieldConflicts:s",
             "-Wconf:cat=deprecation&msg=.*[eE]dition.*deprecated.*:s",
             "-Wconf:cat=deprecation&msg=.*[wW]eak.*:s",
@@ -306,7 +305,6 @@ lazy val proptest = (projectMatrix in file("proptest"))
         case Some((2, _)) =>
           Seq(
             "-Wconf:msg=[Uu]nused&origin=scala[.]collection[.]compat._:s",
-            "-Wconf:cat=deprecation&msg=.*[Jj]avaGenerateEqualsAndHash.*deprecated.*:s",
             "-Wconf:cat=deprecation&msg=.*[dD]eprecatedLegacyJsonFieldConflicts:s",
             "-Wconf:msg=could not find MODULE in enum ElementType:s"
           )
@@ -370,7 +368,6 @@ val e2eCommonSettings = commonSettings ++ Seq(
           "-Wconf:msg=[uU]nused&origin=com.thesamet.pb.MisplacedMapper.weatherMapper:s",
           "-Wconf:cat=deprecation&src=.*custom_options.*:s",
           "-Wconf:cat=deprecation&src=.*CustomAnnotationProto.scala.*:s",
-          "-Wconf:cat=deprecation&src=.*TestDeprecatedFields.scala.*:s",
           "-Wconf:cat=deprecation&origin=.*ServerReflectionProto.*:s",
           "-Wconf:msg=Unused import:s,origin=com.thesamet.proto.e2e.custom_options_use.FooMessage:s",
           "-Wconf:msg=could not find MODULE in enum ElementType:s"
