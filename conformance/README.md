@@ -79,8 +79,9 @@ workstreams; this PR does not change their policies.
 The remaining binary/JSON limitations are oversized tags (six cases) and
 mixed-wire unknown-field ordering (two cases). The tag cases reach the project's
 Java `CodedInputStream.readTag`; ordering is lost when fields of different wire
-types share a field number. Text format ignores reserved names, including nested message and list values.
-Certain expanded Any type-URL prefixes remain unsupported (four legacy cases).
+types share a field number. Text format ignores reserved names, including nested
+message and list values. Expanded Any type-URL prefixes accept the specified
+punctuation and valid percent escapes.
 
 ## Java parity
 
@@ -171,8 +172,8 @@ Documentation passes mdoc and the production Docusaurus build.
 ## Scalar text extensions
 
 The four extension-name whitespace/comment cases now pass through the general
-scalar extension codecs. With this fix alone, the text suite reports 861 successes,
-48 expected failures and no unexpected failures.
+scalar extension codecs. Together with the reserved-name and Any URL fixes, the
+text suite reports 909 successes with no expected or unexpected failures.
 
 The implementation keeps generated extension lenses and public field descriptors
 unchanged. Private declaration metadata resolves names, scalar types and enum
@@ -193,3 +194,8 @@ Reserved names are discarded after syntax parsing; unrelated unknown names and
 malformed values remain errors. All 40 reserved-name cases (20 legacy and 20
 Editions) pass. With this fix alone, the text suite reports 897 successes, 12
 expected failures and no unexpected failures.
+
+## Expanded Any URL prefixes
+
+All eight punctuation/percent-escape cases (four legacy and four Editions) pass.
+Malformed escapes and punctuation in extension names remain rejected. All text-format conformance cases now pass, including scalar extensions.

@@ -1,5 +1,6 @@
 package scalapb.textformat
 
+import java.util.regex.Pattern
 import scalapb.TextFormatException
 import scala.annotation.tailrec
 
@@ -14,6 +15,20 @@ class Parser(text: String, recursionLimit: Int) {
     depth += 1
     try TMessage(it.lastPosition, parseKeyValueList(Some(closer), Nil))
     finally depth -= 1
+  }
+
+  // Whitespace/comments may split bracketed names. Validate the assembled name so a
+  // percent escape must still contain exactly two hex digits, and URL punctuation
+  // is confined to the prefix rather than accepted in an extension/type name.
+  private def validBracketedName(name: String): Boolean = {
+    val slash = name.lastIndexOf('/')
+    if (slash < 0) name.nonEmpty && Tokenizer.isIdentifier(name)
+    else {
+      val prefix   = name.substring(0, slash)
+      val fullName = name.substring(slash + 1)
+      Parser.urlPrefixPattern.matcher(prefix).matches() &&
+      Parser.fullNamePattern.matcher(fullName).matches()
+    }
   }
 
   // Integral tokens can also represent floating-point fields. Keep ample room for
@@ -41,14 +56,14 @@ class Parser(text: String, recursionLimit: Int) {
           val name = if (token == "[") {
             val url = new StringBuilder
             while (it.hasNext && it.currentToken != "]") {
-              val part = it.next()
-              if (!Tokenizer.isIdentifier(part) && part != "/")
-                throw parseException("Invalid Any type URL")
-              url.append(part)
+              url.append(it.next())
             }
             if (!it.hasNext) throw parseException("Unclosed Any type URL")
             it.next()
-            "[" + url.result() + "]"
+            val name = url.result()
+            if (!validBracketedName(name))
+              throw parseException("Invalid Any type URL or extension name")
+            "[" + name + "]"
           } else token
           if (token != "[" && !Tokenizer.isIdentifier(token)) throw {
             throw parseException(s"Expected identifier, got $token")
@@ -240,4 +255,11 @@ class Parser(text: String, recursionLimit: Int) {
     )
   }
 
+}
+
+object Parser {
+  private val urlPrefixPattern =
+    Pattern.compile("(?:[a-zA-Z0-9_~!$&()*+,;=./-]|%[0-9a-fA-F]{2})+")
+  private val fullNamePattern =
+    Pattern.compile("[a-zA-Z_][a-zA-Z0-9_]*(\\.[a-zA-Z_][a-zA-Z0-9_]*)*")
 }
