@@ -196,6 +196,10 @@ The following rules are applied when validating package-scoped options:
 
 ### Flat packages and dependencies
 
+Prefer file- or package-scoped `flat_package` options over the generator-wide
+`flatPackage` option. Keeping package layout in the proto configuration makes it
+consistent across builds and avoids changing how unrelated imports are resolved.
+
 The generator option `scalapb.gen(flatPackage = true)` (or `flat_package` on the
 command line) sets the default package layout for both the protos being
 generated and their imports. File- and package-scoped
