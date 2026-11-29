@@ -147,6 +147,12 @@ class UnknownFieldOrderingSpec extends FunSuite {
       field.lengthDelimited,
       field.group
     )
+    val constructed = UnknownFieldSet().withField(100, canonical)
+    assertEquals(parse(constructed.toByteString), constructed)
+    assertEquals(
+      new UnknownFieldSet.Builder(constructed).result().toByteString,
+      constructed.toByteString
+    )
     assertEquals(field, canonical)
     assertEquals(field.hashCode, canonical.hashCode)
     assertEquals(field.productArity, 5)

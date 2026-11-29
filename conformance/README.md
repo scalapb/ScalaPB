@@ -176,19 +176,19 @@ skips and no unexpected failures; text results are unchanged.
 
 `UnknownFieldSet.Field` retains its constructors, extractors, Product arity,
 separate per-wire-type sequences, equality and hash code. Private metadata records
-serialization order only for mixed-wire fields; homogeneous fields retain the
-existing serialization path without a per-occurrence order vector. The metadata
+serialization order only for mixed-wire fields; homogeneous fields need no
+per-occurrence order vector. The metadata
 is initialized on a new value before it leaves a builder or copy operation and
 never changed afterward. Existing generated code benefits without regeneration.
 
 Copies share the original ordering metadata in constant time without inspecting
 or scanning the sequences. On serialization, current values fill the original
-per-type slots, missing slots are skipped, and extra values follow in canonical
-type order. Successive edits continue to use those original slots. Serialization
+per-type slots, missing slots are skipped, and extra values follow grouped by
+wire type. Successive edits continue to use those original slots. Serialization
 is linear in the retained original slots plus current values, and builder
 insertion is amortized constant time per occurrence. Builder merges append in encounter order;
 builder snapshots remain independent. Values constructed directly from separate
-sequences retain canonical ordering because their original interleaving is unknown.
+sequences are grouped by wire type because their original interleaving is unknown.
 Equality intentionally continues to compare the public sequences, not serialization
 order; reconstructing a Field through its extractor also has only those sequences.
 Ordering across different field numbers is not promised.

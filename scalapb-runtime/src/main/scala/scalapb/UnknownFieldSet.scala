@@ -102,14 +102,18 @@ object UnknownFieldSet {
     // Serialization metadata, deliberately outside the case-class parameters: constructors,
     // extractors, Product and equality retain their existing contracts. Assigned only to a
     // newly constructed Field, before it escapes the builder/copy operation; never mutated later.
+    // Records wire types in encounter order only for fields with mixed wire types.
+    // Empty for directly constructed fields and fields parsed with only one wire type.
     @volatile private var wireOrder: Vector[Int] = Vector.empty
 
+    // Indexed by protobuf wire type. END_GROUP (4) has no value of its own.
     private def counts: Array[Int] =
       Array(varint.size, fixed64.size, lengthDelimited.size, group.size, 0, fixed32.size)
 
     // Interpret the original occurrence slots against the current sequences only when
     // traversing a field. Copies share the immutable metadata without scanning values.
-    // Missing slots are skipped; values beyond the original slots follow in canonical order.
+    // A copy may shorten or extend the sequences: skip missing occurrences and emit
+    // any additional values afterward. No particular order is required for those additions.
     private def foreachWireType(f: Int => Unit): Unit = {
       val remaining = counts
       wireOrder.foreach { wireType =>
@@ -118,7 +122,9 @@ object UnknownFieldSet {
           remaining(wireType) -= 1
         }
       }
-      Seq(0, 5, 1, 2, 3).foreach { wireType =>
+      // Values without recorded positions are grouped by wire type. The zero count
+      // for END_GROUP naturally skips it; no separate wire-type ordering is needed.
+      remaining.indices.foreach { wireType =>
         var count = remaining(wireType)
         while (count > 0) { f(wireType); count -= 1 }
       }
@@ -160,28 +166,21 @@ object UnknownFieldSet {
         value.writeTo(output)
         output.writeTag(fieldNumber, WireType.WIRETYPE_END_GROUP)
       }
-      if (wireOrder.isEmpty) {
-        varint.foreach(output.writeUInt64(fieldNumber, _))
-        fixed32.foreach(output.writeFixed32(fieldNumber, _))
-        fixed64.foreach(output.writeFixed64(fieldNumber, _))
-        lengthDelimited.foreach(output.writeBytes(fieldNumber, _))
-        group.foreach(writeGroup)
-      } else {
-        val varints  = varint.iterator
-        val fixed32s = fixed32.iterator
-        val fixed64s = fixed64.iterator
-        val bytes    = lengthDelimited.iterator
-        val groups   = group.iterator
-        foreachWireType {
-          case WireType.WIRETYPE_VARINT  => output.writeUInt64(fieldNumber, varints.next())
-          case WireType.WIRETYPE_FIXED32 => output.writeFixed32(fieldNumber, fixed32s.next())
-          case WireType.WIRETYPE_FIXED64 => output.writeFixed64(fieldNumber, fixed64s.next())
-          case WireType.WIRETYPE_LENGTH_DELIMITED => output.writeBytes(fieldNumber, bytes.next())
-          case WireType.WIRETYPE_START_GROUP      => writeGroup(groups.next())
-          case wireType => throw new IllegalStateException(s"Invalid stored wire type: $wireType")
-        }
+      val varints  = varint.iterator
+      val fixed32s = fixed32.iterator
+      val fixed64s = fixed64.iterator
+      val bytes    = lengthDelimited.iterator
+      val groups   = group.iterator
+      foreachWireType {
+        case WireType.WIRETYPE_VARINT           => output.writeUInt64(fieldNumber, varints.next())
+        case WireType.WIRETYPE_FIXED32          => output.writeFixed32(fieldNumber, fixed32s.next())
+        case WireType.WIRETYPE_FIXED64          => output.writeFixed64(fieldNumber, fixed64s.next())
+        case WireType.WIRETYPE_LENGTH_DELIMITED => output.writeBytes(fieldNumber, bytes.next())
+        case WireType.WIRETYPE_START_GROUP      => writeGroup(groups.next())
+        case wireType => throw new IllegalStateException(s"Invalid stored wire type: $wireType")
       }
     }
+
     def serializedSize(fieldNumber: Int): Int = {
       varint.map(CodedOutputStream.computeUInt64Size(fieldNumber, _)).sum +
         fixed32.map(CodedOutputStream.computeFixed32Size(fieldNumber, _)).sum +
@@ -220,7 +219,8 @@ object UnknownFieldSet {
       private val lengthDelimited = Vector.newBuilder[ByteString]
       private val group           = Vector.newBuilder[UnknownFieldSet]
 
-      // Homogeneous fields need no per-occurrence ordering allocation.
+      // A single wire type needs no ordering metadata: its value sequence already
+      // preserves encounter order. Allocate metadata only when a second type appears.
       private var firstWireType                                                 = -1
       private var firstRunLength                                                = 0
       private var wireOrder: scala.collection.mutable.Builder[Int, Vector[Int]] = null
