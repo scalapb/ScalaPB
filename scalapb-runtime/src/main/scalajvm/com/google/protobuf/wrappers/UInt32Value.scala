@@ -77,7 +77,9 @@ object UInt32Value extends scalapb.GeneratedMessageCompanion[_root_.com.google.p
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.wrappers.UInt32Value): com.google.protobuf.UInt32Value = {
     val javaPbOut = com.google.protobuf.UInt32Value.newBuilder
     javaPbOut.setValue(scalaPbSource.value)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.UInt32Value): _root_.com.google.protobuf.wrappers.UInt32Value = _root_.com.google.protobuf.wrappers.UInt32Value(

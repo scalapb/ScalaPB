@@ -70,7 +70,9 @@ object ListValue extends scalapb.GeneratedMessageCompanion[_root_.com.google.pro
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.struct.ListValue): com.google.protobuf.ListValue = {
     val javaPbOut = com.google.protobuf.ListValue.newBuilder
     javaPbOut.addAllValues(_root_.scalapb.internal.compat.toIterable(scalaPbSource.values.iterator.map(_root_.com.google.protobuf.struct.Value.toJavaProto(_))).asJava)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.ListValue): _root_.com.google.protobuf.struct.ListValue = _root_.com.google.protobuf.struct.ListValue(

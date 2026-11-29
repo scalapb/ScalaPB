@@ -152,7 +152,9 @@ object Any extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.
     val javaPbOut = com.google.protobuf.Any.newBuilder
     javaPbOut.setTypeUrl(scalaPbSource.typeUrl)
     javaPbOut.setValue(scalaPbSource.value)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Any): _root_.com.google.protobuf.any.Any = _root_.com.google.protobuf.any.Any(

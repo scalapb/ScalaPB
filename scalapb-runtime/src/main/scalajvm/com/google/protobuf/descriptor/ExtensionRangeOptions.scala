@@ -128,7 +128,9 @@ object ExtensionRangeOptions extends scalapb.GeneratedMessageCompanion[_root_.co
     javaPbOut.addAllDeclaration(_root_.scalapb.internal.compat.toIterable(scalaPbSource.declaration.iterator.map(_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration.toJavaProto(_))).asJava)
     scalaPbSource.features.map(_root_.com.google.protobuf.descriptor.FeatureSet.toJavaProto(_)).foreach(javaPbOut.setFeatures)
     scalaPbSource.verification.map(_root_.com.google.protobuf.descriptor.ExtensionRangeOptions.VerificationState.toJavaValue(_)).foreach(javaPbOut.setVerification)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.ExtensionRangeOptions): _root_.com.google.protobuf.descriptor.ExtensionRangeOptions = _root_.com.google.protobuf.descriptor.ExtensionRangeOptions(
@@ -392,7 +394,9 @@ object ExtensionRangeOptions extends scalapb.GeneratedMessageCompanion[_root_.co
       scalaPbSource.`type`.foreach(javaPbOut.setType)
       scalaPbSource.reserved.foreach(javaPbOut.setReserved)
       scalaPbSource.repeated.foreach(javaPbOut.setRepeated)
-      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      if (!scalaPbSource.unknownFields.isEmpty) {
+        javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      }
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.ExtensionRangeOptions.Declaration): _root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration = _root_.com.google.protobuf.descriptor.ExtensionRangeOptions.Declaration(

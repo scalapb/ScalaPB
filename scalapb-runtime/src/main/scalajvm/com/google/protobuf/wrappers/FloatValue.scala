@@ -77,7 +77,9 @@ object FloatValue extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.wrappers.FloatValue): com.google.protobuf.FloatValue = {
     val javaPbOut = com.google.protobuf.FloatValue.newBuilder
     javaPbOut.setValue(scalaPbSource.value)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.FloatValue): _root_.com.google.protobuf.wrappers.FloatValue = _root_.com.google.protobuf.wrappers.FloatValue(

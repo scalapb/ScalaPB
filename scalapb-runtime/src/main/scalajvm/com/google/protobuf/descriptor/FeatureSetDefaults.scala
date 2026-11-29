@@ -107,7 +107,9 @@ object FeatureSetDefaults extends scalapb.GeneratedMessageCompanion[_root_.com.g
     javaPbOut.addAllDefaults(_root_.scalapb.internal.compat.toIterable(scalaPbSource.defaults.iterator.map(_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault.toJavaProto(_))).asJava)
     scalaPbSource.minimumEdition.map(_root_.com.google.protobuf.descriptor.Edition.toJavaValue(_)).foreach(javaPbOut.setMinimumEdition)
     scalaPbSource.maximumEdition.map(_root_.com.google.protobuf.descriptor.Edition.toJavaValue(_)).foreach(javaPbOut.setMaximumEdition)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSetDefaults): _root_.com.google.protobuf.descriptor.FeatureSetDefaults = _root_.com.google.protobuf.descriptor.FeatureSetDefaults(
@@ -283,7 +285,9 @@ object FeatureSetDefaults extends scalapb.GeneratedMessageCompanion[_root_.com.g
       scalaPbSource.edition.map(_root_.com.google.protobuf.descriptor.Edition.toJavaValue(_)).foreach(javaPbOut.setEdition)
       scalaPbSource.overridableFeatures.map(_root_.com.google.protobuf.descriptor.FeatureSet.toJavaProto(_)).foreach(javaPbOut.setOverridableFeatures)
       scalaPbSource.fixedFeatures.map(_root_.com.google.protobuf.descriptor.FeatureSet.toJavaProto(_)).foreach(javaPbOut.setFixedFeatures)
-      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      if (!scalaPbSource.unknownFields.isEmpty) {
+        javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      }
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefault): _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault = _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault(

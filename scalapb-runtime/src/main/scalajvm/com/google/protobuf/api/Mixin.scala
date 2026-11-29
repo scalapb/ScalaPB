@@ -173,7 +173,9 @@ object Mixin extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobu
     val javaPbOut = com.google.protobuf.Mixin.newBuilder
     javaPbOut.setName(scalaPbSource.name)
     javaPbOut.setRoot(scalaPbSource.root)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Mixin): _root_.com.google.protobuf.api.Mixin = _root_.com.google.protobuf.api.Mixin(

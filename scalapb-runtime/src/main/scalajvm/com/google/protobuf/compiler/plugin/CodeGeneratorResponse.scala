@@ -150,7 +150,9 @@ object CodeGeneratorResponse extends scalapb.GeneratedMessageCompanion[_root_.co
     scalaPbSource.minimumEdition.foreach(javaPbOut.setMinimumEdition)
     scalaPbSource.maximumEdition.foreach(javaPbOut.setMaximumEdition)
     javaPbOut.addAllFile(_root_.scalapb.internal.compat.toIterable(scalaPbSource.file.iterator.map(_root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File.toJavaProto(_))).asJava)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.compiler.PluginProtos.CodeGeneratorResponse): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse = _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse(
@@ -451,7 +453,9 @@ object CodeGeneratorResponse extends scalapb.GeneratedMessageCompanion[_root_.co
       scalaPbSource.insertionPoint.foreach(javaPbOut.setInsertionPoint)
       scalaPbSource.content.foreach(javaPbOut.setContent)
       scalaPbSource.generatedCodeInfo.map(_root_.com.google.protobuf.descriptor.GeneratedCodeInfo.toJavaProto(_)).foreach(javaPbOut.setGeneratedCodeInfo)
-      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      if (!scalaPbSource.unknownFields.isEmpty) {
+        javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      }
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.compiler.PluginProtos.CodeGeneratorResponse.File): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File = _root_.com.google.protobuf.compiler.plugin.CodeGeneratorResponse.File(

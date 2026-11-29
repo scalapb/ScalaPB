@@ -188,7 +188,9 @@ object FeatureSet extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
     scalaPbSource.enforceNamingStyle.map(_root_.com.google.protobuf.descriptor.FeatureSet.EnforceNamingStyle.toJavaValue(_)).foreach(javaPbOut.setEnforceNamingStyle)
     scalaPbSource.defaultSymbolVisibility.map(_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature.DefaultSymbolVisibility.toJavaValue(_)).foreach(javaPbOut.setDefaultSymbolVisibility)
     scalaPbSource.enforceProtoLimits.map(_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.toJavaValue(_)).foreach(javaPbOut.setEnforceProtoLimits)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSet): _root_.com.google.protobuf.descriptor.FeatureSet = _root_.com.google.protobuf.descriptor.FeatureSet(
@@ -724,7 +726,9 @@ object FeatureSet extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature, com.google.protobuf.DescriptorProtos.FeatureSet.VisibilityFeature] = this
     def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature): com.google.protobuf.DescriptorProtos.FeatureSet.VisibilityFeature = {
       val javaPbOut = com.google.protobuf.DescriptorProtos.FeatureSet.VisibilityFeature.newBuilder
-      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      if (!scalaPbSource.unknownFields.isEmpty) {
+        javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      }
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSet.VisibilityFeature): _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature = _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature(
@@ -887,7 +891,9 @@ object FeatureSet extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature, com.google.protobuf.DescriptorProtos.FeatureSet.ProtoLimitsFeature] = this
     def toJavaProto(scalaPbSource: _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature): com.google.protobuf.DescriptorProtos.FeatureSet.ProtoLimitsFeature = {
       val javaPbOut = com.google.protobuf.DescriptorProtos.FeatureSet.ProtoLimitsFeature.newBuilder
-      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      if (!scalaPbSource.unknownFields.isEmpty) {
+        javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+      }
       javaPbOut.build
     }
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSet.ProtoLimitsFeature): _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature = _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature(

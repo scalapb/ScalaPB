@@ -159,7 +159,9 @@ object Duration extends scalapb.GeneratedMessageCompanion[_root_.com.google.prot
     val javaPbOut = com.google.protobuf.Duration.newBuilder
     javaPbOut.setSeconds(scalaPbSource.seconds)
     javaPbOut.setNanos(scalaPbSource.nanos)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Duration): _root_.com.google.protobuf.duration.Duration = _root_.com.google.protobuf.duration.Duration(

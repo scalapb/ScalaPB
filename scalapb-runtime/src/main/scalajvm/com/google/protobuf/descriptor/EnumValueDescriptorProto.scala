@@ -95,7 +95,9 @@ object EnumValueDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_
     scalaPbSource.name.foreach(javaPbOut.setName)
     scalaPbSource.number.foreach(javaPbOut.setNumber)
     scalaPbSource.options.map(_root_.com.google.protobuf.descriptor.EnumValueOptions.toJavaProto(_)).foreach(javaPbOut.setOptions)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.EnumValueDescriptorProto): _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto = _root_.com.google.protobuf.descriptor.EnumValueDescriptorProto(

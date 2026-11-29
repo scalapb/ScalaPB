@@ -148,7 +148,9 @@ object EnumValueOptions extends scalapb.GeneratedMessageCompanion[_root_.com.goo
     scalaPbSource.debugRedact.foreach(javaPbOut.setDebugRedact)
     scalaPbSource.featureSupport.map(_root_.com.google.protobuf.descriptor.FieldOptions.FeatureSupport.toJavaProto(_)).foreach(javaPbOut.setFeatureSupport)
     javaPbOut.addAllUninterpretedOption(_root_.scalapb.internal.compat.toIterable(scalaPbSource.uninterpretedOption.iterator.map(_root_.com.google.protobuf.descriptor.UninterpretedOption.toJavaProto(_))).asJava)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.EnumValueOptions): _root_.com.google.protobuf.descriptor.EnumValueOptions = _root_.com.google.protobuf.descriptor.EnumValueOptions(

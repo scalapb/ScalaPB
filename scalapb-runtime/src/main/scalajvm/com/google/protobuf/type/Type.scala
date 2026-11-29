@@ -201,7 +201,9 @@ object Type extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf
     scalaPbSource.sourceContext.map(_root_.com.google.protobuf.source_context.SourceContext.toJavaProto(_)).foreach(javaPbOut.setSourceContext)
     javaPbOut.setSyntaxValue(scalaPbSource.syntax.value)
     javaPbOut.setEdition(scalaPbSource.edition)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Type): _root_.com.google.protobuf.`type`.Type = _root_.com.google.protobuf.`type`.Type(

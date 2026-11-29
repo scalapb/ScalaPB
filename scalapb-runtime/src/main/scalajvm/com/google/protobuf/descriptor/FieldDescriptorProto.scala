@@ -263,7 +263,9 @@ object FieldDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com
     scalaPbSource.jsonName.foreach(javaPbOut.setJsonName)
     scalaPbSource.options.map(_root_.com.google.protobuf.descriptor.FieldOptions.toJavaProto(_)).foreach(javaPbOut.setOptions)
     scalaPbSource.proto3Optional.foreach(javaPbOut.setProto3Optional)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FieldDescriptorProto): _root_.com.google.protobuf.descriptor.FieldDescriptorProto = _root_.com.google.protobuf.descriptor.FieldDescriptorProto(

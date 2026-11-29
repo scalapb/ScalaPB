@@ -47,7 +47,9 @@ object Empty extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobu
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.empty.Empty] with scalapb.JavaProtoSupport[_root_.com.google.protobuf.empty.Empty, com.google.protobuf.Empty] = this
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.empty.Empty): com.google.protobuf.Empty = {
     val javaPbOut = com.google.protobuf.Empty.newBuilder
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Empty): _root_.com.google.protobuf.empty.Empty = _root_.com.google.protobuf.empty.Empty(

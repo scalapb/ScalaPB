@@ -148,7 +148,9 @@ object MethodDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.co
     scalaPbSource.options.map(_root_.com.google.protobuf.descriptor.MethodOptions.toJavaProto(_)).foreach(javaPbOut.setOptions)
     scalaPbSource.clientStreaming.foreach(javaPbOut.setClientStreaming)
     scalaPbSource.serverStreaming.foreach(javaPbOut.setServerStreaming)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.MethodDescriptorProto): _root_.com.google.protobuf.descriptor.MethodDescriptorProto = _root_.com.google.protobuf.descriptor.MethodDescriptorProto(

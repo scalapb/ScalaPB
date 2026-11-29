@@ -77,7 +77,9 @@ object StringValue extends scalapb.GeneratedMessageCompanion[_root_.com.google.p
   def toJavaProto(scalaPbSource: _root_.com.google.protobuf.wrappers.StringValue): com.google.protobuf.StringValue = {
     val javaPbOut = com.google.protobuf.StringValue.newBuilder
     javaPbOut.setValue(scalaPbSource.value)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.StringValue): _root_.com.google.protobuf.wrappers.StringValue = _root_.com.google.protobuf.wrappers.StringValue(

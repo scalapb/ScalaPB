@@ -138,7 +138,9 @@ object Value extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobu
     scalaPbSource.kind.boolValue.foreach(javaPbOut.setBoolValue)
     scalaPbSource.kind.structValue.map(_root_.com.google.protobuf.struct.Struct.toJavaProto(_)).foreach(javaPbOut.setStructValue)
     scalaPbSource.kind.listValue.map(_root_.com.google.protobuf.struct.ListValue.toJavaProto(_)).foreach(javaPbOut.setListValue)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Value): _root_.com.google.protobuf.struct.Value = _root_.com.google.protobuf.struct.Value(

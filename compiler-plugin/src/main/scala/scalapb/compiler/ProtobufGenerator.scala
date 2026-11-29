@@ -882,9 +882,13 @@ class ProtobufGenerator(
         printer.add(assignScalaFieldToJava("scalaPbSource", "javaPbOut", field))
       }
       .when(message.preservesUnknownFields)(
-        _.add(
-          "javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))"
-        )
+        _.add(s"if (!scalaPbSource.unknownFields.isEmpty)${message.getFile.V.Then} {")
+          .indented(
+            _.add(
+              "javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))"
+            )
+          )
+          .add("}")
       )
       .add("javaPbOut.build")
       .outdent

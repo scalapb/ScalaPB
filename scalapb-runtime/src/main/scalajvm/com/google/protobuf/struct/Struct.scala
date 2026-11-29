@@ -85,7 +85,9 @@ object Struct extends scalapb.GeneratedMessageCompanion[_root_.com.google.protob
       .putAllFields(scalaPbSource.fields.iterator.map {
         __kv => (__kv._1, _root_.com.google.protobuf.struct.Value.toJavaProto(__kv._2))
       }.toMap.asJava)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.Struct): _root_.com.google.protobuf.struct.Struct = _root_.com.google.protobuf.struct.Struct(

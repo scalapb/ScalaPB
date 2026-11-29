@@ -112,7 +112,9 @@ object Version extends scalapb.GeneratedMessageCompanion[_root_.com.google.proto
     scalaPbSource.minor.foreach(javaPbOut.setMinor)
     scalaPbSource.patch.foreach(javaPbOut.setPatch)
     scalaPbSource.suffix.foreach(javaPbOut.setSuffix)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.compiler.PluginProtos.Version): _root_.com.google.protobuf.compiler.plugin.Version = _root_.com.google.protobuf.compiler.plugin.Version(

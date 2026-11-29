@@ -166,7 +166,9 @@ object CodeGeneratorRequest extends scalapb.GeneratedMessageCompanion[_root_.com
     javaPbOut.addAllProtoFile(_root_.scalapb.internal.compat.toIterable(scalaPbSource.protoFile.iterator.map(_root_.com.google.protobuf.descriptor.FileDescriptorProto.toJavaProto(_))).asJava)
     javaPbOut.addAllSourceFileDescriptors(_root_.scalapb.internal.compat.toIterable(scalaPbSource.sourceFileDescriptors.iterator.map(_root_.com.google.protobuf.descriptor.FileDescriptorProto.toJavaProto(_))).asJava)
     scalaPbSource.compilerVersion.map(_root_.com.google.protobuf.compiler.plugin.Version.toJavaProto(_)).foreach(javaPbOut.setCompilerVersion)
-    javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    if (!scalaPbSource.unknownFields.isEmpty) {
+      javaPbOut.setUnknownFields(_root_.scalapb.JavaUnknownFields.toJava(scalaPbSource.unknownFields))
+    }
     javaPbOut.build
   }
   def fromJavaProto(javaPbSource: com.google.protobuf.compiler.PluginProtos.CodeGeneratorRequest): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest = _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest(
