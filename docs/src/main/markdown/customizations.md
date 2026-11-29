@@ -298,7 +298,7 @@ applied to all the entities in the file or package (depending on the `scope` opt
 
 ### Making third-party models package-private
 
-Since ScalaPB 1.0.0, enum `companion_annotations` and file-level
+Since ScalaPB 0.11.22 (and 1.0.0), enum `companion_annotations` and file-level
 `object_annotations` complement the message annotation options. Include a
 `package.proto` like this in the generation request alongside the third-party
 protos:
