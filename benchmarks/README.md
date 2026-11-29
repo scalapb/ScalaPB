@@ -87,3 +87,7 @@ The narrower integration and parameterized workloads were inspired by @ak0rz's
 `ClosedEnumMapTest` (local matrix) measures accepted and rejected closed-enum map
 entries with `size` and `unknownPercent` parameters. It retains raw rejected
 entries and checks round-trip equality during setup.
+
+`ScalarMapTest` and `MessageMapTest` exercise map parsing, repeated serialization
+with cached parent sizes, and fresh parse/serialize round trips. Use `-p size=1000`
+and `-prof gc` to expose temporary entry-message allocation.
