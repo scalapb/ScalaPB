@@ -5,11 +5,15 @@ import org.scalatest.matchers.must.Matchers
 
 class FileDescriptorNameSpec extends AnyFlatSpec with Matchers with ProtocInvocationHelper {
   "File descriptor objects" should "avoid generated message names" in {
-    val files = generateFileSet(
-      Seq("option.proto" -> """syntax = "proto3"; package test; message Option {}""")
-    )
     for (flatPackage <- Seq(false, true)) {
-      val params    = GeneratorParams(flatPackage = flatPackage)
+      val files = generateFileSet(
+        Seq("option.proto" -> s"""syntax = "proto3";
+                                 |package test;
+                                 |import "scalapb/scalapb.proto";
+                                 |option (scalapb.options).flat_package = $flatPackage;
+                                 |message Option {}""".stripMargin)
+      )
+      val params    = GeneratorParams()
       val implicits = new DescriptorImplicits(params, files, SecondaryOutputProvider.empty)
       import implicits._
 

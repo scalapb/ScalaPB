@@ -4,6 +4,10 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
+- Remove the global flat-package generator option. Migrate to file- or package-scoped
+  `flat_package` options; the default layout is unchanged. Old boolean API arguments
+  retain their position but reject `true` with migration guidance (#873).
+
 - Avoid descriptor object and output filename collisions with renamed messages,
   including a message named `Option` in `option.proto` (#1462).
 
@@ -205,6 +209,10 @@ binary compatibility. Detailed changes and migration notes follow below.
 ## [0.11.22] (Not yet released)
 
 Changes since [0.11.21](https://github.com/scalapb/ScalaPB/releases/tag/v0.11.21).
+
+- Deprecate the global flat-package generator option ahead of its removal in 1.0.
+  Existing generation is preserved with warnings; migrate to file- or package-scoped
+  `flat_package` options. See the customizations guide (#873).
 
 - Add enum `companion_annotations` and file-level `object_annotations`, including
   package-scoped use, to hide generated message, enum, and file descriptor

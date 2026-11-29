@@ -48,7 +48,7 @@ To generate both Scala code and Java code along with Java conversions:
 ## Passing generator parameters
 
 If you would like to pass additional options, like `java_conversions`,
-`flat_package`, or `single_line_to_proto_string`, it can be done like this:
+`java_conversions`, or `single_line_to_proto_string`, it can be done like this:
 
 ```bash
 bin/scalapbc my.proto --scala_out=OPT1,OPT2:path/to/output/dir/
@@ -58,10 +58,10 @@ where OPT1,OPT2 is a comma-separated list of options, followed by a colon
 (`:`) and then the output directory. For example:
 
 ```bash
-bin/scalapbc my.proto --scala_out=flat_package,java_conversions:protos/src/scala/main/
+bin/scalapbc my.proto --scala_out=java_conversions:protos/src/scala/main/
 ```
 
-The supported parameters are: `flat_package`, `java_conversions`, `grpc` and `single_line_to_proto_string`, `no_lenses`, `retain_source_code_info`.
+The supported parameters are: `java_conversions`, `grpc` and `single_line_to_proto_string`, `no_lenses`, `retain_source_code_info`.
 
 Those parameters are described in [SBT settings](sbt-settings.md#additional-options-to-the-generator)
 

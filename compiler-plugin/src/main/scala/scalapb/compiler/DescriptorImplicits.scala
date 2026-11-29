@@ -994,15 +994,7 @@ class DescriptorImplicits private[compiler] (
 
     def javaOuterClassName: String = GeneratorNames.getFileClassName(file)
 
-    private def isFlatPackage = {
-      // Disable flat-package for these two packages, even if a generator
-      // option is given:
-      val isFlatPackageSpecialCase =
-        (file.getPackage == "google.protobuf") || (file.getPackage == "scalapb")
-
-      if (scalaOptions.hasFlatPackage()) scalaOptions.getFlatPackage()
-      else (params.flatPackage && !isFlatPackageSpecialCase)
-    }
+    private def isFlatPackage = scalaOptions.getFlatPackage()
 
     private def scalaPackageParts: Seq[String] = {
       val requestedPackageName: Seq[String] =

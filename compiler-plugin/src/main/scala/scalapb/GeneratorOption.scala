@@ -3,10 +3,6 @@ package scalapb
 sealed trait GeneratorOption extends Product with Serializable
 
 object GeneratorOption {
-  case object FlatPackage extends GeneratorOption {
-    override def toString = "flat_package"
-  }
-
   case object JavaConversions extends GeneratorOption {
     override def toString = "java_conversions"
   }

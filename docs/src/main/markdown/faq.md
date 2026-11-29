@@ -23,7 +23,7 @@ generator parameters. The example already enables gRPC with `<outputOptions>grpc
 For example, to also enable Java conversions and flat packages, use:
 
 ```xml
-<outputOptions>grpc,java_conversions,flat_package</outputOptions>
+<outputOptions>grpc,java_conversions</outputOptions>
 ```
 
 Java conversions also require the generated Java classes. Add a Java output target
@@ -281,7 +281,7 @@ protobuf {
       task.plugins {
           scalapb {
             // add any ScalaPB generator options here. See: https://scalapb.github.io/docs/scalapbc/#passing-generator-parameters
-            // option 'flat_package'
+            // Flat packaging is configured through package-scoped proto options.
           }
       }
     }

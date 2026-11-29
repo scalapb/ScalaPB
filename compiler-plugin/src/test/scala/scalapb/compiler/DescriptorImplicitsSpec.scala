@@ -41,35 +41,6 @@ class DescriptorImplicitsSpec extends AnyFlatSpec with Matchers with ProtocInvoc
          |""".stripMargin
   )
 
-  "flat package" should "be overridable to false when set as generator parameter" in {
-    val files     = generateFileSet(base)
-    val implicits = new DescriptorImplicits(
-      GeneratorParams(flatPackage = true),
-      files,
-      SecondaryOutputProvider.empty
-    )
-    import implicits._
-
-    files
-      .find(_.getFullName() == "inside_disable_flat.proto")
-      .get
-      .findMessageTypeByName("A")
-      .scalaType
-      .fullName must be("_root_.disable_flat.inside_disable_flat.A")
-    files
-      .find(_.getFullName() == "inside_enable_flat.proto")
-      .get
-      .findMessageTypeByName("B")
-      .scalaType
-      .fullName must be("_root_.enable_flat.B")
-    files
-      .find(_.getFullName() == "outside.proto")
-      .get
-      .findMessageTypeByName("C")
-      .scalaType
-      .fullName must be("_root_.outside.C")
-  }
-
   "flat package" should "be overridable when not set as generator parameter" in {
     val files     = generateFileSet(base)
     val implicits = new DescriptorImplicits(

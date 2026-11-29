@@ -8,7 +8,6 @@ import scalapb.GeneratorOption._
 class DefaultOptionsSpec extends AnyFlatSpec with Matchers {
   "grpc" should "be enabled by default" in {
     scalapb.gen()._2 must be(Seq("grpc"))
-    scalapb.gen(flatPackage = true)._2 must contain theSameElementsAs (Seq("grpc", "flat_package"))
     scalapb.gen(lenses = false)._2 must be(Seq("grpc", "no_lenses"))
   }
 
@@ -20,6 +19,5 @@ class DefaultOptionsSpec extends AnyFlatSpec with Matchers {
   "grpc" should "be explicitly passed when using GeneratorOptions" in {
     scalapb.gen(Grpc, NoLenses)._2 must contain theSameElementsAs (Seq("grpc", "no_lenses"))
     scalapb.gen(NoLenses)._2 must contain theSameElementsAs (Seq("no_lenses"))
-    scalapb.gen(FlatPackage)._2 must contain theSameElementsAs (Seq("flat_package"))
   }
 }

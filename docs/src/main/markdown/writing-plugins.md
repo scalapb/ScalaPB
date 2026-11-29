@@ -147,7 +147,7 @@ The `registerExtensions` method is called when parsing the request and used to i
 
 The main action happens at the `process` method that takes a `CodeGenRequest` and returns a `CodeGenResponse`. These classes are simple wrappers around  the Java based protobufs `CodeGeneratorRequest` and `CodeGeneratorResponse` and are provided by a helper project called [protocgen](https://github.com/scalapb/protoc-bridge/tree/master/protoc-gen/src/main/scala/protocgen). This is the place you would normally start to customize from.  The template starts by parsing the parameters given in the request, then it creates a `DescriptorImplicits` object that provides us with ScalaPB-specific information about the protobuf entities such as the names of generated Scala types.
 
-It is important to pass ScalaPB's parameters to DescriptorImplicits rather than the default since parameters such as `flat_package` change the package name and thus the generated code may not compile due to trying to use a symbol that doesn't exist.
+Pass ScalaPB's parameters to DescriptorImplicits rather than the defaults so custom plugins use the same generator configuration. Package names are determined by the proto's file- and package-scoped options; include the corresponding options protos in the request.
 
 The code instantiates a `MessagePrinter` for each message. We use a class rather than a method here so we only import the implicits in a single place:
 

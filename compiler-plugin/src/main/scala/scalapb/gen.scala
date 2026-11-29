@@ -27,6 +27,7 @@ object gen {
   def apply(): (SandboxedJvmGenerator, Seq[String]) =
     apply(grpc = true)
 
+  // flatPackage retains its position for compatibility; use package-scoped proto options.
   def apply(
       flatPackage: Boolean = false,
       javaConversions: Boolean = false,
@@ -37,9 +38,7 @@ object gen {
       scala3Sources: Boolean = false
   ): (SandboxedJvmGenerator, Seq[String]) = {
     val optionsBuilder = Set.newBuilder[GeneratorOption]
-    if (flatPackage) {
-      optionsBuilder += FlatPackage
-    }
+    scalapb.compiler.FlatPackageMigration.check(flatPackage)
     if (javaConversions) {
       optionsBuilder += JavaConversions
     }

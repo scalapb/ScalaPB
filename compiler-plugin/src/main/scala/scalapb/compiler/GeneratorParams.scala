@@ -9,7 +9,10 @@ case class GeneratorParams(
     lenses: Boolean = true,
     retainSourceCodeInfo: Boolean = false,
     scala3Sources: Boolean = false
-)
+) {
+  // Keep this argument in place so positional boolean arguments cannot change meaning.
+  FlatPackageMigration.check(flatPackage)
+}
 
 object GeneratorParams {
   def fromString(params: String): Either[String, GeneratorParams] =
@@ -41,7 +44,7 @@ object GeneratorParams {
         case (Right((params, unrecognized)), str) =>
           str match {
             case "java_conversions" => Right((params.copy(javaConversions = true), unrecognized))
-            case "flat_package"     => Right((params.copy(flatPackage = true), unrecognized))
+            case "flat_package"     => Left(FlatPackageMigration.message)
             case "grpc"             => Right((params.copy(grpc = true), unrecognized))
             case "single_line_to_proto_string" =>
               Right((params.copy(singleLineToProtoString = true), unrecognized))
