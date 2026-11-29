@@ -118,13 +118,13 @@ object FeatureSetDefaults extends scalapb.GeneratedMessageCompanion[_root_.com.g
     maximumEdition = if (javaPbSource.hasMaximumEdition) Some(_root_.com.google.protobuf.descriptor.Edition.fromJavaValue(javaPbSource.getMaximumEdition)) else _root_.scala.None,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSetDefaults = __parseFrom(_input__, null)
-  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FeatureSetDefaults, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSetDefaults = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FeatureSetDefaults = {
-    val __defaults: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault] = if (_base__ == null) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault] ++= _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSetDefaults].defaults
-    var __minimumEdition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSetDefaults].minimumEdition
-    var __maximumEdition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSetDefaults].maximumEdition
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSetDefaults].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSetDefaults].unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSetDefaults = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FeatureSetDefaults, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSetDefaults = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSetDefaults]): _root_.com.google.protobuf.descriptor.FeatureSetDefaults = {
+    val __defaults: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault] ++= _base__.get.defaults
+    var __minimumEdition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__.isEmpty) _root_.scala.None else _base__.get.minimumEdition
+    var __maximumEdition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__.isEmpty) _root_.scala.None else _base__.get.maximumEdition
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -298,13 +298,13 @@ object FeatureSetDefaults extends scalapb.GeneratedMessageCompanion[_root_.com.g
       fixedFeatures = if (javaPbSource.hasFixedFeatures) Some(_root_.com.google.protobuf.descriptor.FeatureSet.fromJavaProto(javaPbSource.getFixedFeatures)) else _root_.scala.None,
       unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault = __parseFrom(_input__, null)
-    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault = {
-      var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault].edition
-      var __overridableFeatures: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault].overridableFeatures
-      var __fixedFeatures: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault].fixedFeatures
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault].unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault]): _root_.com.google.protobuf.descriptor.FeatureSetDefaults.FeatureSetEditionDefault = {
+      var __edition: _root_.scala.Option[_root_.com.google.protobuf.descriptor.Edition] = if (_base__.isEmpty) _root_.scala.None else _base__.get.edition
+      var __overridableFeatures: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = if (_base__.isEmpty) _root_.scala.None else _base__.get.overridableFeatures
+      var __fixedFeatures: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = if (_base__.isEmpty) _root_.scala.None else _base__.get.fixedFeatures
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

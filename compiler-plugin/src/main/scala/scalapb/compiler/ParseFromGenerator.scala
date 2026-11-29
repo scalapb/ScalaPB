@@ -141,9 +141,9 @@ private[compiler] class ParseFromGenerator(
   def generateParseFrom(printer: FunctionalPrinter): FunctionalPrinter = {
     printer
       .add(
-        s"def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = __parseFrom(_input__, null)",
-        s"override def merge(`_message__`: $myFullScalaName, `_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])",
-        s"private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): $myFullScalaName = {"
+        s"def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = __parseFrom(_input__, _root_.scala.None)",
+        s"override def merge(`_message__`: $myFullScalaName, `_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = __parseFrom(_input__, _root_.scala.Some(_message__))",
+        s"private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[$myFullScalaName]): $myFullScalaName = {"
       )
       .indented(
         _.when(requiredFieldMap.nonEmpty) { fp =>
@@ -156,18 +156,18 @@ private[compiler] class ParseFromGenerator(
           )
           fp.print(bits.zipWithIndex) { case (fp, (bn, index)) =>
             fp.add(
-              s"var __requiredFields$index: _root_.scala.Long = if (_base__ == null)${message.V.Then} $bn else 0L"
+              s"var __requiredFields$index: _root_.scala.Long = if (_base__.isEmpty)${message.V.Then} $bn else 0L"
             )
           }
         }
           .print(fields) { (fp, f) =>
-            // A nullable boxed seed handles both case classes and generated value classes.
-            // The cast is evaluated only when merging; fresh parsing allocates no seed wrapper.
+            // An optional seed handles both case classes and generated value classes.
+            // Fresh parsing uses None; merging initializes fields from the existing message.
             val accessor =
-              f.accessor(s"_base__.asInstanceOf[$myFullScalaName]")
+              f.accessor("_base__.get")
             val keyword = if (f.isRepeated) "val" else "var"
             fp.add(
-              s"$keyword ${f.name}: ${f.typeName} = if (_base__ == null)${message.V.Then} ${f.default} else $accessor"
+              s"$keyword ${f.name}: ${f.typeName} = if (_base__.isEmpty)${message.V.Then} ${f.default} else $accessor"
             )
           }
           .when(message.fields.exists(isClosedEnum)) { fp =>

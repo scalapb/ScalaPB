@@ -76,12 +76,12 @@ final case class LargeByteMessage(
 
 object LargeByteMessage extends scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.LargeByteMessage] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.LargeByteMessage] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeByteMessage = __parseFrom(_input__, null)
-  override def merge(`_message__`: _root_.scalapb.perf.protos.LargeByteMessage, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeByteMessage = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.scalapb.perf.protos.LargeByteMessage = {
-    var __level1: _root_.scala.Option[_root_.scalapb.perf.protos.Bytes10] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeByteMessage].level1
-    var __nested1: _root_.scala.Option[_root_.scalapb.perf.protos.LargeByteMessageNested1] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.scalapb.perf.protos.LargeByteMessage].nested1
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.scalapb.perf.protos.LargeByteMessage].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.scalapb.perf.protos.LargeByteMessage].unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeByteMessage = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.scalapb.perf.protos.LargeByteMessage, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.LargeByteMessage = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.perf.protos.LargeByteMessage]): _root_.scalapb.perf.protos.LargeByteMessage = {
+    var __level1: _root_.scala.Option[_root_.scalapb.perf.protos.Bytes10] = if (_base__.isEmpty) _root_.scala.None else _base__.get.level1
+    var __nested1: _root_.scala.Option[_root_.scalapb.perf.protos.LargeByteMessageNested1] = if (_base__.isEmpty) _root_.scala.None else _base__.get.nested1
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

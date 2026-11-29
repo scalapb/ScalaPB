@@ -205,19 +205,19 @@ object FeatureSet extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
     enforceProtoLimits = if (javaPbSource.hasEnforceProtoLimits) Some(_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits.fromJavaValue(javaPbSource.getEnforceProtoLimits)) else _root_.scala.None,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJavaMessage(javaPbSource)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet = __parseFrom(_input__, null)
-  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FeatureSet, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FeatureSet = {
-    var __fieldPresence: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.FieldPresence] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].fieldPresence
-    var __enumType: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.EnumType] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].enumType
-    var __repeatedFieldEncoding: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.RepeatedFieldEncoding] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].repeatedFieldEncoding
-    var __utf8Validation: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.Utf8Validation] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].utf8Validation
-    var __messageEncoding: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.MessageEncoding] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].messageEncoding
-    var __jsonFormat: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.JsonFormat] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].jsonFormat
-    var __enforceNamingStyle: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.EnforceNamingStyle] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].enforceNamingStyle
-    var __defaultSymbolVisibility: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature.DefaultSymbolVisibility] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].defaultSymbolVisibility
-    var __enforceProtoLimits: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits] = if (_base__ == null) _root_.scala.None else _base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].enforceProtoLimits
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet].unknownFields)
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FeatureSet, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet]): _root_.com.google.protobuf.descriptor.FeatureSet = {
+    var __fieldPresence: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.FieldPresence] = if (_base__.isEmpty) _root_.scala.None else _base__.get.fieldPresence
+    var __enumType: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.EnumType] = if (_base__.isEmpty) _root_.scala.None else _base__.get.enumType
+    var __repeatedFieldEncoding: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.RepeatedFieldEncoding] = if (_base__.isEmpty) _root_.scala.None else _base__.get.repeatedFieldEncoding
+    var __utf8Validation: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.Utf8Validation] = if (_base__.isEmpty) _root_.scala.None else _base__.get.utf8Validation
+    var __messageEncoding: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.MessageEncoding] = if (_base__.isEmpty) _root_.scala.None else _base__.get.messageEncoding
+    var __jsonFormat: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.JsonFormat] = if (_base__.isEmpty) _root_.scala.None else _base__.get.jsonFormat
+    var __enforceNamingStyle: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.EnforceNamingStyle] = if (_base__.isEmpty) _root_.scala.None else _base__.get.enforceNamingStyle
+    var __defaultSymbolVisibility: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature.DefaultSymbolVisibility] = if (_base__.isEmpty) _root_.scala.None else _base__.get.defaultSymbolVisibility
+    var __enforceProtoLimits: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits] = if (_base__.isEmpty) _root_.scala.None else _base__.get.enforceProtoLimits
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -736,10 +736,10 @@ object FeatureSet extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSet.VisibilityFeature): _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature = _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature(
       unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature = __parseFrom(_input__, null)
-    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature = {
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature].unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature]): _root_.com.google.protobuf.descriptor.FeatureSet.VisibilityFeature = {
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()
@@ -903,10 +903,10 @@ object FeatureSet extends scalapb.GeneratedMessageCompanion[_root_.com.google.pr
     def fromJavaProto(javaPbSource: com.google.protobuf.DescriptorProtos.FeatureSet.ProtoLimitsFeature): _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature = _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature(
       unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
     )
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature = __parseFrom(_input__, null)
-    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature = __parseFrom(_input__, _message__.asInstanceOf[_root_.scala.AnyRef])
-    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.AnyRef): _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature = {
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__ == null) null else if (_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature].unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.asInstanceOf[_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature].unknownFields)
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature]): _root_.com.google.protobuf.descriptor.FeatureSet.ProtoLimitsFeature = {
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

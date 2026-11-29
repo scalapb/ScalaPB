@@ -50,7 +50,7 @@ Maintenance branches mirror the corresponding entries from this file.
 
 - Implement gRPC `Drainable` in `ProtoInputStream` to avoid intermediate copying while correctly consuming the stream (#2055).
 
-- Share one generated parser between fresh parsing and message merging, avoiding serialization/reparse amplification without duplicating the tag loop. Merge fragments can reuse required fields from the existing message. Regenerate sources to enable this optimization.
+- Share one generated parser between fresh parsing and message merging, avoiding serialization/reparse amplification without duplicating the tag loop. Merge fragments can reuse required fields from the existing message. The private parser uses a typed optional seed for both ordinary messages and value classes. Regenerate sources to enable this optimization.
 
 - Add message-level `sealed_oneof_style` (`INFER`, `WITH_EMPTY`, `OPTIONAL`) to
   enable sealed oneofs without renaming protobuf oneofs. Existing name-based
