@@ -4,6 +4,8 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
+- Refresh documentation examples, proto3 presence guidance and migration instructions;
+  organize customization guides and preserve links to moved sections.
 - Include missing required-field names in binary parse errors, including fields required through auxiliary ScalaPB options.
 - Suppress deprecation warnings inside generated code for deprecated proto fields,
   including Java conversions, and mark their generated lenses as deprecated (#1589).

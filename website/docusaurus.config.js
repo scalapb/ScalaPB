@@ -63,10 +63,6 @@ module.exports = {
               href: 'https://stackoverflow.com/questions/tagged/scalapb',
             },
             {
-              label: 'Gitter',
-              href: 'https://gitter.im/ScalaPB/community',
-            },
-            {
               label: 'Google Groups',
               href: 'https://groups.google.com/g/scalapb',
             },
@@ -96,11 +92,10 @@ module.exports = {
       {
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
-          // mdoc generates to website/docs. The edit url makes it point at
-          // the
+          // Read the documentation rendered by docs/mdoc.
           path: '../docs/target/mdoc',
-          // editUrl:
-          //   'https://github.com/scalapb/ScalaPB/edit/master/docs/',
+          editUrl: ({docPath}) =>
+            `https://github.com/scalapb/ScalaPB/edit/master/docs/src/main/markdown/${docPath}`,
         },
         blog: false,
         theme: {

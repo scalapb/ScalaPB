@@ -16,7 +16,7 @@ A protoc plugin is a program that gets invoked by protoc (the protobuf compiler)
 
 ## When to write a protoc plugin?
 
-Generally, write a protoc plugin whenever you want to generate code that corresponds to the structure of protobufs. For example, ScalaPB’s code protoc plugin generates case classes for each protobuf message. The protoc plugins shipped with [akka-grpc](https://doc.akka.io/docs/akka-grpc/current/), [pekko-grpc](https://pekko.apache.org/docs/pekko-grpc/current/), [fs2-grpc](https://github.com/typelevel/fs2-grpc) and [zio-grpc](https://scalapb.github.io/zio-grpc/) generate Scala traits with methods that correspond to protobuf service methods.
+Generally, write a protoc plugin whenever you want to generate code that corresponds to the structure of protobufs. For example, ScalaPB’s protoc plugin generates case classes for each protobuf message. The protoc plugins shipped with [akka-grpc](https://doc.akka.io/docs/akka-grpc/current/), [pekko-grpc](https://pekko.apache.org/docs/pekko-grpc/current/), [fs2-grpc](https://github.com/typelevel/fs2-grpc) and [zio-grpc](https://scalapb.github.io/zio-grpc/) generate Scala traits with methods that correspond to protobuf service methods.
 
 Plugins can also be used to generate code that validates messages (see  [scalapb-validate](https://github.com/scalapb/scalapb-validate)), or convert protobufs to a different format.
 
@@ -52,7 +52,7 @@ The project that is generated is an sbt multiproject with the following director
 * `core`: is an optional Scala library that the generated code can depend on. For example, if you find that the generator code is producing a large block of code, you might want to move it to this library, and call it from there.
 * `e2e`: an integration test for your plugin. The `e2e` project contains a test protobuf in `src/main/protobuf`, and you should add some more based on what needs to be tested for your plugin. The project also has an munit test suite to exercise the generated code. Each time you run the tests, the code generator will be recompiled, and code for the protobufs will be regenerated and compiled. This flow results in very productive edit-test iterations.
 
-Now, start `sbt` and type `projects`. You will something like this:
+Now, start `sbt` and type `projects`. You will see something like this:
 ```
 [info] In file:/tmp/my-cool-plugin/
 [info]     codeGenJVM2_12
@@ -72,7 +72,7 @@ You might wonder why we have different synthetic sub-projects for different vers
 :::
 
 
-The `protoc-gen-*` projects are used for publishing artifcats and will be described in a later section.
+The `protoc-gen-*` projects are used for publishing artifacts and will be described in a later section.
 
 ## Running the tests
 
@@ -103,7 +103,7 @@ object CodeGenerator extends CodeGenApp {
   }
 
   // When your code generator will be invoked from SBT via sbt-protoc,
-  // this will add the following artifact to your users build whenver
+  // this will add the following artifact to your users build whenever
 
   // the generator is used in `PB.targets`:
   override def suggestedDependencies: Seq[Artifact] =
@@ -211,7 +211,6 @@ private val MessageObject =
 ```
 
  Then run `e2eJVM2_12/test`. The code in `e2e` will be regenerated, and you’ll see a compilation error, since the tests still use the old names. You can open the generated code under `target/scala_2.12` directory to see the modified generated code. To finish this exercise on a positive note, make the tests in `e2e/src/test/scala` pass by updating the reference to the new class name.
-Publishing the code generator
 
 ## Adding custom options
 
@@ -254,7 +253,7 @@ via options. To add custom options, follow this process:
    )
    ```
 
-3. The core project will only need the Java version of the new protobuf.
+3. The code generator project will only need the Java version of the new protobuf.
    Update its settings as follows:
 
    ```scala
@@ -283,7 +282,7 @@ via options. To add custom options, follow this process:
 5. Now you are able to extract the extension value in your generator using the standard protobuf-java
    APIs:
 
-   ```scsala
+   ```scala
    messageDescriptor.getOptions.getExtension(myorg.myplugin.Myplugin.myopts).getMyOption
    ```
 
@@ -295,7 +294,7 @@ via options. To add custom options, follow this process:
    import "myplugin.proto";
 
    message MyMessage {
-     option (myplugin.myopts).my_option = false;
+     option (myorg.myplugin.myopts).my_option = false;
    }
    ```
 
@@ -303,7 +302,9 @@ via options. To add custom options, follow this process:
 
 The project can be published to Maven using the “publish” command. We recommend to use the excellent [sbt-ci-release](https://github.com/olafurpg/sbt-ci-release) plugin to automatically build a snapshot on each commit, and a full release when pushing a git tag.
 
-SBT users of your code generators will add your plugin to the build by adding it to their `project/plugins.sbt` like this:
+SBT users add your published code generator as a library dependency in
+`project/plugins.sbt`, using its organization, artifact name and version. They
+then add your generator to `PB.targets` in `build.sbt`:
 
 ```scala
 Compile / PB.targets := Seq(
@@ -331,7 +332,7 @@ JVM-based plugins that are executed in the same JVM that spawns protoc (like the
 
 Other plugins that are invoked directly by protoc can find the secondary output directory by inspecting the `SCALAPB_SECONDARY_OUTPUT_DIR` environment variable.
 
-`protoc-bridge` takes care of creating the temporary directory and setting up the environment variable before invoking `protoc`. If `protoc` is ran manually (for example, through the CLI), it is the user's responsibility to create a directory for secondary outputs and pass it as an environment variable to `protoc`. It's worth noting that ScalaPB only looks for secondary output directory if a preprocessor is requested, and therefore for the most part users do not need to worry about secondary output directories.
+`protoc-bridge` takes care of creating the temporary directory and setting up the environment variable before invoking `protoc`. If `protoc` is run manually (for example, through the CLI), it is the user's responsibility to create a directory for secondary outputs and pass it as an environment variable to `protoc`. It's worth noting that ScalaPB only looks for secondary output directory if a preprocessor is requested, and therefore for the most part users do not need to worry about secondary output directories.
 
 In ScalaPB's code base, [SecondaryOutputProvider](https://github.com/scalapb/ScalaPB/blob/75ad2323b8fc35f005c40471fa714a0eca0afd6d/compiler-plugin/src/main/scala/scalapb/compiler/SecondaryOutputProvider.scala#L78-L83) provides a method to find the secondary output directory as described above.
 
@@ -349,6 +350,6 @@ Preprocessors are protoc plugins that provide [secondary outputs](#secondary-out
 
 If you followed this guide all the way to here, then congratulations for creating your first protoc plugin in Scala!
 
-If you have any questions, feel free to reach out to us on Gitter or Github.
+If you have any questions, feel free to reach out to us through the [Google Group](https://groups.google.com/g/scalapb) or [GitHub](https://github.com/scalapb/ScalaPB/issues).
 
-Did you write an interesting protoc plugin? Let us know on our gitter channel or our Google group and we'd love to mention it here!
+Did you write an interesting protoc plugin? Let us know on our [Google Group](https://groups.google.com/g/scalapb) and we'd love to mention it here!

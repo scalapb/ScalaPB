@@ -20,8 +20,8 @@ const features = [
     title: <>Supports proto2 and proto3</>,
     description: (
       <>
-        ScalaPB is built as a protoc plugin and has perfect compatibility
-        with the protobuf language specification.
+        ScalaPB is built as a protoc plugin and generates Scala code
+        from your protocol buffer definitions.
       </>
     ),
   },
@@ -29,7 +29,7 @@ const features = [
     title: <>Nested updates</>,
     description: (
       <>
-        Updating immutable nested structure is made easy by an optional
+        Updating immutable nested structures is easy with optional
         lenses support. <a href="docs/generated-code#updating-messages">Learn more.</a>
       </>
     ),
@@ -59,7 +59,7 @@ const features = [
       <>
         Build gRPC servers and clients with ScalaPB. ScalaPB ships with its
         own wrapper around the official gRPC Java implementation. There are gRPC
-        libraries for ZIO, Cats Effect and Akka. <a href="docs/grpc"></a>
+        libraries for ZIO, Cats Effect and Akka. <a href="docs/grpc">Learn more.</a>
       </>
     ),
   },
@@ -100,7 +100,7 @@ function Home() {
       description="ScalaPB compiles protocol buffers into Scala case classes.">
       <header className={clsx('hero hero--primary', styles.heroBanner)}>
         <div className="container">
-          <img src={img} width="80%"/>
+          <img src={img} width="80%" alt="ScalaPB"/>
           <p className="hero__subtitle">{siteConfig.tagline}</p>
           <div className={styles.buttons}>
             <Link
