@@ -71,13 +71,9 @@ object JavaUnknownFields {
       result.updated(
         number,
         result.get(number).fold(field) { first =>
-          UnknownFieldSet.Field(
-            varint = first.varint ++ field.varint,
-            fixed64 = first.fixed64 ++ field.fixed64,
-            fixed32 = first.fixed32 ++ field.fixed32,
-            lengthDelimited = first.lengthDelimited ++ field.lengthDelimited,
-            group = first.group ++ field.group
-          )
+          val merged = UnknownFieldSet.Field.Builder.fromField(first)
+          merged.addAll(field)
+          merged.result()
         }
       )
     })

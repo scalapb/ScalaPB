@@ -64,6 +64,19 @@ class UnknownFieldsJavaSpec extends AnyFlatSpec with Matchers {
     converted must be(JavaExtensionMessage.parseFrom(javaValue.toByteArray))
   }
 
+  it should "keep packed registered values before unpacked unknown values" in {
+    val javaValue = JavaUnknownFields.JavaExtensionMessage
+      .newBuilder()
+      .setValue(42)
+      .addExtension(JavaUnknownFields.javaRepeated, Long.box(7L))
+      .setUnknownFields(JavaFields.newBuilder().mergeVarintField(101, 18).build())
+      .build()
+    val converted = JavaExtensionMessage.fromJavaProto(javaValue)
+    converted.unknownFields.toByteString must be(
+      JavaExtensionMessage.parseFrom(javaValue.toByteArray).unknownFields.toByteString
+    )
+  }
+
   it should "respect disabled unknown-field preservation" in {
     val javaValue = JavaUnknownDiscard.JavaDiscardMessage
       .newBuilder()
