@@ -79,14 +79,9 @@ workstreams; this PR does not change their policies.
 The remaining binary/JSON limitation is oversized tags (six legacy cases plus
 six Editions cases), which reach the project's Java `CodedInputStream.readTag`.
 Unknown values sharing a field number retain their occurrence order across wire
-types, including mixed packed/unpacked values. Text format still rejects reserved names (20 cases)
-and certain expanded Any type-URL prefixes (four cases).
-The remaining binary/JSON limitations are oversized tags (six cases) and
-mixed-wire unknown-field ordering (two cases). The tag cases reach the project's
-Java `CodedInputStream.readTag`; ordering is lost when fields of different wire
-types share a field number. Text format ignores reserved names, including nested
-message and list values. Expanded Any type-URL prefixes accept the specified
-punctuation and valid percent escapes.
+types, including mixed packed/unpacked values. Text format ignores reserved names,
+including nested message and list values. Expanded Any type-URL prefixes accept
+the specified punctuation and valid percent escapes.
 
 ## Java parity
 
@@ -173,7 +168,6 @@ compiler compatibility diagnostics. Comparing with the conformance base's
 compiled classes produces exactly the same diagnostics; this Editions series
 adds none to that baseline. The JSON matrix's own MiMa checks pass.
 Documentation passes mdoc and the production Docusaurus build.
-<<<<<<< HEAD
 
 ## Unknown-field occurrence order
 
@@ -199,8 +193,6 @@ sequences are grouped by wire type because their original interleaving is unknow
 Equality intentionally continues to compare the public sequences, not serialization
 order; reconstructing a Field through its extractor also has only those sequences.
 Ordering across different field numbers is not promised.
-||||||| d03896ec
-=======
 
 ## Reserved text field names
 
@@ -215,4 +207,3 @@ All eight punctuation/percent-escape cases (four legacy and four Editions) pass.
 Malformed escapes and punctuation in extension names remain rejected. Together
 with the reserved-name fix, the text suite reports 905 successes, four expected
 scalar-extension failures and no unexpected failures.
->>>>>>> origin/master
