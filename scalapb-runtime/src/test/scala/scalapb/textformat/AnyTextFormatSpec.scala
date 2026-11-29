@@ -85,4 +85,85 @@ class AnyTextFormatSpec extends FunSuite {
     assert(TextFormat.fromAscii(Any, nested, registry, 2).isRight)
     assert(TextFormat.fromAscii(Any, nested, registry, 1).isLeft)
   }
+
+  test("printing expands registered Any payloads and preserves custom URLs") {
+    for (prefix <- Seq("type.googleapis.com", "example.com/types", "example.com/%2F")) {
+      val url     = prefix + "/google.protobuf.Int32Value"
+      val message = Any(url, Int32Value(42).toByteString)
+      val text    = TextFormat.printToString(message, registry, false)
+      assertEquals(text, s"[$url] {\n  value: 42\n}\n")
+      assertEquals(TextFormat.fromAscii(Any, text, registry), Right(message))
+    }
+    assertEquals(
+      TextFormat.printToString(Any.pack(Int32Value()), registry, false),
+      "[type.googleapis.com/google.protobuf.Int32Value] {\n}\n"
+    )
+  }
+
+  test("printing passes the registry through nested Any payloads") {
+    val message = Any.pack(Any.pack(Int32Value(42)))
+    val text    = TextFormat.printToString(message, registry, false)
+    assertEquals(
+      text,
+      "[type.googleapis.com/google.protobuf.Any] {\n" +
+        "  [type.googleapis.com/google.protobuf.Int32Value] {\n    value: 42\n  }\n}\n"
+    )
+    assertEquals(TextFormat.fromAscii(Any, text, registry), Right(message))
+    assertEquals(
+      Printer.printToString(message, true, true, false, registry),
+      "[type.googleapis.com/google.protobuf.Any] { " +
+        "[type.googleapis.com/google.protobuf.Int32Value] { value: 42 } }"
+    )
+  }
+
+  test("printing falls back for unregistered types, invalid URLs and malformed payloads") {
+    val valid = Any.pack(Int32Value(42))
+    assertEquals(
+      TextFormat.printToString(valid, TypeRegistry.empty, false),
+      TextFormat.printToString(valid)
+    )
+    for (
+      message <- Seq(
+        Any(),
+        valid.withTypeUrl("type.googleapis.com/Unknown"),
+        valid.withTypeUrl("google.protobuf.Int32Value"),
+        valid.withValue(com.google.protobuf.ByteString.copyFrom(Array[Byte](8))),
+        valid.withValue(com.google.protobuf.ByteString.copyFrom(Array[Byte](0)))
+      )
+    ) {
+      assertEquals(
+        TextFormat.printToString(message, registry, false),
+        TextFormat.printToString(message)
+      )
+    }
+  }
+
+  test("expanded printing honors unknown fields in both the payload and wrapper") {
+    val unknown = scalapb.UnknownFieldSet(
+      Map(123 -> scalapb.UnknownFieldSet.Field(varint = Seq(7L)))
+    )
+    val message = Any.pack(Int32Value(42).withUnknownFields(unknown)).withUnknownFields(unknown)
+    assertEquals(
+      TextFormat.printToString(message, registry, false),
+      "[type.googleapis.com/google.protobuf.Int32Value] {\n  value: 42\n}\n"
+    )
+    assertEquals(
+      TextFormat.printToString(message, registry, true),
+      "[type.googleapis.com/google.protobuf.Int32Value] {\n  value: 42\n  123: 7\n}\n123: 7\n"
+    )
+  }
+
+  test("printing expands Any in ordinary fields, repeated fields and extensions") {
+    import scalapb.textformat.fixtures.AnyHolder
+    val text = "value { " + expanded + " } values { " + expanded + " } " +
+      "[scalapb.textformat.fixtures.any_extension] { " + expanded + " }"
+    val message  = TextFormat.fromAscii(AnyHolder, text, registry).toOption.get
+    val rendered = TextFormat.printToString(message, registry, false)
+    assertEquals(
+      rendered.sliding("[type.googleapis.com/".length).count(_ == "[type.googleapis.com/"),
+      3
+    )
+    assertEquals(TextFormat.fromAscii(AnyHolder, rendered, registry), Right(message))
+  }
+
 }

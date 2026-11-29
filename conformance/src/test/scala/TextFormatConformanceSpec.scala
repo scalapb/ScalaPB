@@ -24,7 +24,16 @@ class TextFormatConformanceSpec extends FunSuite {
       } else {
         assert(response.result.isTextPayload, response.toString)
         val parsed = DynamicMessage.newBuilder(TestAllTypesProto3.javaDescriptor)
-        JavaTextFormat.getParser.merge(response.getTextPayload, parsed)
+        JavaTextFormat.Parser
+          .newBuilder()
+          .setTypeRegistry(
+            com.google.protobuf.TypeRegistry
+              .newBuilder()
+              .add(TestAllTypesProto3.javaDescriptor)
+              .build()
+          )
+          .build()
+          .merge(response.getTextPayload, parsed)
         assertEquals(
           parsed.build(),
           DynamicMessage.parseFrom(TestAllTypesProto3.javaDescriptor, expected.toByteArray)

@@ -1,0 +1,13 @@
+syntax = "proto2";
+package scalapb.textformat.fixtures;
+import "google/protobuf/any.proto";
+import "scalapb/scalapb.proto";
+option (scalapb.options) = { flat_package: true };
+message AnyHolder {
+  optional google.protobuf.Any value = 1;
+  repeated google.protobuf.Any values = 2;
+  extensions 100 to 199;
+}
+extend AnyHolder {
+  optional google.protobuf.Any any_extension = 100;
+}

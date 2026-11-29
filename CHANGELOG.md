@@ -2,6 +2,10 @@
 ## [1.0.0] (Not yet released)
 - Avoid duplicate output files when `option.proto` contains a message named `Option` (#1462).
 
+- Print expanded `google.protobuf.Any` values using registered payload types in
+  `TextFormat.printToString`, including nested values and custom type URLs. Fall
+  back to ordinary fields for unregistered types or malformed payloads (#927).
+
 - Preserve unknown fields and extension data in Java/Scala conversions, including
   Java-registered extensions. Regenerate sources to enable this fix. Java conversions
   retain extensions as unknown fields; reparse with a registry for typed Java access.
