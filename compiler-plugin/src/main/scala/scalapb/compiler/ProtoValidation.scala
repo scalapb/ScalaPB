@@ -55,18 +55,13 @@ class ProtoValidation(implicits: DescriptorImplicits) {
     m.getNestedTypes.asScala.foreach(validateMessage)
     m.getFields.asScala.foreach(validateField)
     if (m.isSealedOneofType) {
-      val oneof = m.getRealOneofs.get(0)
+      val oneof = m.sealedOneofDescriptor
       if (m.getFields.size() != oneof.getFields.size()) {
         throw new GeneratorException(
           s"${m.getFullName}: sealed oneofs must have all their fields inside a single oneof"
         )
       }
       val fields = oneof.getFields.asScala
-      fields.find(!_.isMessage).foreach { field =>
-        throw new GeneratorException(
-          s"${m.getFullName}.${field.getName}: sealed oneofs must have all their fields be message types"
-        )
-      }
       fields.find(_.getMessageType.isSealedOneofType).foreach { field =>
         throw new GeneratorException(
           s"${m.getFullName}.${field.getName}: sealed oneofs may not be a case within another sealed oneof"

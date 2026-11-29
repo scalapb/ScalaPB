@@ -36,6 +36,9 @@ package scalapb.options
   * @param lazyUtf8StringFields
   *   If true, string fields are generated as LazyField[String] to avoid
   *   allocations when parsing. If set, this overrides the file-level setting.
+  * @param sealedOneofStyle
+  *   Explicit styles enable sealed oneofs regardless of the oneof's name and
+  *   override the naming convention. The existing sealed-oneof rules still apply.
   */
 @SerialVersionUID(0L)
 final case class MessageOptions(
@@ -53,6 +56,7 @@ final case class MessageOptions(
     sealedOneofDerives: _root_.scala.Seq[_root_.scala.Predef.String] = _root_.scala.Vector.empty,
     sealedOneofEmptyExtends: _root_.scala.Seq[_root_.scala.Predef.String] = _root_.scala.Vector.empty,
     lazyUtf8StringFields: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None,
+    sealedOneofStyle: _root_.scala.Option[_root_.scalapb.options.MessageOptions.SealedOneofStyle] = _root_.scala.None,
     override val unknownFields: _root_.scalapb.UnknownFieldSet = _root_.scalapb.UnknownFieldSet.empty
     ) extends scalapb.GeneratedMessage with scalapb.lenses.Updatable[MessageOptions] with _root_.scalapb.ExtendableMessage[MessageOptions] {
     @transient
@@ -114,6 +118,10 @@ final case class MessageOptions(
       if (lazyUtf8StringFields.isDefined) {
         val __value = lazyUtf8StringFields.get
         __size += _root_.com.google.protobuf.CodedOutputStream.computeBoolSize(14, __value)
+      };
+      if (sealedOneofStyle.isDefined) {
+        val __value = sealedOneofStyle.get.value
+        __size += _root_.com.google.protobuf.CodedOutputStream.computeEnumSize(15, __value)
       };
       __size += unknownFields.serializedSize
       __size
@@ -184,6 +192,10 @@ final case class MessageOptions(
         val __m = __v
         _output__.writeBool(14, __m)
       };
+      sealedOneofStyle.foreach { __v =>
+        val __m = __v.value
+        _output__.writeEnum(15, __m)
+      };
       unknownFields.writeTo(_output__)
     }
     def clearExtends = copy(`extends` = _root_.scala.Vector.empty)
@@ -238,6 +250,9 @@ final case class MessageOptions(
     def getLazyUtf8StringFields: _root_.scala.Boolean = lazyUtf8StringFields.getOrElse(false)
     def clearLazyUtf8StringFields: MessageOptions = copy(lazyUtf8StringFields = _root_.scala.None)
     def withLazyUtf8StringFields(__v: _root_.scala.Boolean): MessageOptions = copy(lazyUtf8StringFields = _root_.scala.Option(__v))
+    def getSealedOneofStyle: _root_.scalapb.options.MessageOptions.SealedOneofStyle = sealedOneofStyle.getOrElse(_root_.scalapb.options.MessageOptions.SealedOneofStyle.INFER)
+    def clearSealedOneofStyle: MessageOptions = copy(sealedOneofStyle = _root_.scala.None)
+    def withSealedOneofStyle(__v: _root_.scalapb.options.MessageOptions.SealedOneofStyle): MessageOptions = copy(sealedOneofStyle = _root_.scala.Option(__v))
     def withUnknownFields(__v: _root_.scalapb.UnknownFieldSet) = copy(unknownFields = __v)
     def discardUnknownFields = copy(unknownFields = _root_.scalapb.UnknownFieldSet.empty)
     def getFieldByNumber(__fieldNumber: _root_.scala.Int): _root_.scala.Any = {
@@ -256,6 +271,7 @@ final case class MessageOptions(
         case 12 => sealedOneofDerives
         case 13 => sealedOneofEmptyExtends
         case 14 => lazyUtf8StringFields.orNull
+        case 15 => sealedOneofStyle.map(_.javaValueDescriptor).orNull
       }
     }
     def getField(__field: _root_.scalapb.descriptors.FieldDescriptor): _root_.scalapb.descriptors.PValue = {
@@ -275,6 +291,7 @@ final case class MessageOptions(
         case 12 => _root_.scalapb.descriptors.PRepeated(sealedOneofDerives.iterator.map(_root_.scalapb.descriptors.PString(_)).toVector)
         case 13 => _root_.scalapb.descriptors.PRepeated(sealedOneofEmptyExtends.iterator.map(_root_.scalapb.descriptors.PString(_)).toVector)
         case 14 => lazyUtf8StringFields.map(_root_.scalapb.descriptors.PBoolean(_)).getOrElse(_root_.scalapb.descriptors.PEmpty)
+        case 15 => sealedOneofStyle.map(__e => _root_.scalapb.descriptors.PEnum(__e.scalaValueDescriptor)).getOrElse(_root_.scalapb.descriptors.PEmpty)
       }
     }
     def toProtoString: _root_.scala.Predef.String = _root_.scalapb.TextFormat.printToUnicodeString(this)
@@ -299,6 +316,7 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
     val __sealedOneofDerives: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
     val __sealedOneofEmptyExtends: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
     var __lazyUtf8StringFields: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
+    var __sealedOneofStyle: _root_.scala.Option[_root_.scalapb.options.MessageOptions.SealedOneofStyle] = _root_.scala.None
     var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
     var _done__ = false
     while (!_done__) {
@@ -334,6 +352,8 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
           __sealedOneofEmptyExtends += _input__.readStringRequireUtf8()
         case 112 =>
           __lazyUtf8StringFields = _root_.scala.Option(_input__.readBool())
+        case 120 =>
+          __sealedOneofStyle = _root_.scala.Option(_root_.scalapb.options.MessageOptions.SealedOneofStyle.fromValue(_input__.readEnum()))
         case tag =>
           if (_unknownFields__ == null) {
             _unknownFields__ = new _root_.scalapb.UnknownFieldSet.Builder()
@@ -356,6 +376,7 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
         sealedOneofDerives = __sealedOneofDerives.result(),
         sealedOneofEmptyExtends = __sealedOneofEmptyExtends.result(),
         lazyUtf8StringFields = __lazyUtf8StringFields,
+        sealedOneofStyle = __sealedOneofStyle,
         unknownFields = if (_unknownFields__ == null) _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()
     )
   }
@@ -376,7 +397,8 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
         derives = __fieldsMap.get(scalaDescriptor.findFieldByNumber(11).get).map(_.as[_root_.scala.Seq[_root_.scala.Predef.String]]).getOrElse(_root_.scala.Seq.empty),
         sealedOneofDerives = __fieldsMap.get(scalaDescriptor.findFieldByNumber(12).get).map(_.as[_root_.scala.Seq[_root_.scala.Predef.String]]).getOrElse(_root_.scala.Seq.empty),
         sealedOneofEmptyExtends = __fieldsMap.get(scalaDescriptor.findFieldByNumber(13).get).map(_.as[_root_.scala.Seq[_root_.scala.Predef.String]]).getOrElse(_root_.scala.Seq.empty),
-        lazyUtf8StringFields = __fieldsMap.get(scalaDescriptor.findFieldByNumber(14).get).flatMap(_.as[_root_.scala.Option[_root_.scala.Boolean]])
+        lazyUtf8StringFields = __fieldsMap.get(scalaDescriptor.findFieldByNumber(14).get).flatMap(_.as[_root_.scala.Option[_root_.scala.Boolean]]),
+        sealedOneofStyle = __fieldsMap.get(scalaDescriptor.findFieldByNumber(15).get).flatMap(_.as[_root_.scala.Option[_root_.scalapb.descriptors.EnumValueDescriptor]]).map(__e => _root_.scalapb.options.MessageOptions.SealedOneofStyle.fromValue(__e.number))
       )
     case _ => throw new RuntimeException("Expected PMessage")
   }
@@ -384,7 +406,11 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
   def scalaDescriptor: _root_.scalapb.descriptors.Descriptor = _root_.scalapb.options.ScalapbProto.scalaDescriptor.messages(1)
   def messageCompanionForFieldNumber(__number: _root_.scala.Int): _root_.scalapb.GeneratedMessageCompanion[_] = throw new MatchError(__number)
   lazy val nestedMessagesCompanions: Seq[_root_.scalapb.GeneratedMessageCompanion[_ <: _root_.scalapb.GeneratedMessage]] = Seq.empty
-  def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = throw new MatchError(__fieldNumber)
+  def enumCompanionForFieldNumber(__fieldNumber: _root_.scala.Int): _root_.scalapb.GeneratedEnumCompanion[_] = {
+    (__fieldNumber: @_root_.scala.unchecked) match {
+      case 15 => _root_.scalapb.options.MessageOptions.SealedOneofStyle
+    }
+  }
   lazy val defaultInstance = _root_.scalapb.options.MessageOptions(
     `extends` = _root_.scala.Vector.empty,
     companionExtends = _root_.scala.Vector.empty,
@@ -399,8 +425,62 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
     derives = _root_.scala.Vector.empty,
     sealedOneofDerives = _root_.scala.Vector.empty,
     sealedOneofEmptyExtends = _root_.scala.Vector.empty,
-    lazyUtf8StringFields = _root_.scala.None
+    lazyUtf8StringFields = _root_.scala.None,
+    sealedOneofStyle = _root_.scala.None
   )
+  sealed abstract class SealedOneofStyle(val value: _root_.scala.Int) extends _root_.scalapb.GeneratedEnum {
+    type EnumType = _root_.scalapb.options.MessageOptions.SealedOneofStyle
+    type RecognizedType = _root_.scalapb.options.MessageOptions.SealedOneofStyle.Recognized
+    def isInfer: _root_.scala.Boolean = false
+    def isWithEmpty: _root_.scala.Boolean = false
+    def isOptional: _root_.scala.Boolean = false
+    def companion: _root_.scalapb.GeneratedEnumCompanion[SealedOneofStyle] = _root_.scalapb.options.MessageOptions.SealedOneofStyle
+    final def asRecognized: _root_.scala.Option[_root_.scalapb.options.MessageOptions.SealedOneofStyle.Recognized] = if (isUnrecognized) _root_.scala.None else _root_.scala.Some(this.asInstanceOf[_root_.scalapb.options.MessageOptions.SealedOneofStyle.Recognized])
+  }
+  
+  object SealedOneofStyle extends _root_.scalapb.GeneratedEnumCompanion[SealedOneofStyle] {
+    sealed trait Recognized extends SealedOneofStyle
+    implicit def enumCompanion: _root_.scalapb.GeneratedEnumCompanion[SealedOneofStyle] = this
+    
+    /** Preserve name-based detection: sealed_value or sealed_value_optional.
+      */
+    @SerialVersionUID(0L)
+    case object INFER extends SealedOneofStyle(0) with SealedOneofStyle.Recognized {
+      val index = 0
+      val name = "INFER"
+      override def isInfer: _root_.scala.Boolean = true
+    }
+    
+    /** Generate a sealed trait with an Empty case representing absence.
+      */
+    @SerialVersionUID(0L)
+    case object WITH_EMPTY extends SealedOneofStyle(1) with SealedOneofStyle.Recognized {
+      val index = 1
+      val name = "WITH_EMPTY"
+      override def isWithEmpty: _root_.scala.Boolean = true
+    }
+    
+    /** Generate a sealed trait whose absence is represented by Option.
+      */
+    @SerialVersionUID(0L)
+    case object OPTIONAL extends SealedOneofStyle(2) with SealedOneofStyle.Recognized {
+      val index = 2
+      val name = "OPTIONAL"
+      override def isOptional: _root_.scala.Boolean = true
+    }
+    
+    @SerialVersionUID(0L)
+    final case class Unrecognized(unrecognizedValue: _root_.scala.Int) extends SealedOneofStyle(unrecognizedValue) with _root_.scalapb.UnrecognizedEnum
+    lazy val values: _root_.scala.collection.immutable.Seq[_root_.scalapb.options.MessageOptions.SealedOneofStyle.Recognized] = _root_.scala.collection.immutable.Seq(INFER, WITH_EMPTY, OPTIONAL)
+    def fromValue(__value: _root_.scala.Int): SealedOneofStyle = __value match {
+      case 0 => INFER
+      case 1 => WITH_EMPTY
+      case 2 => OPTIONAL
+      case __other => Unrecognized(__other)
+    }
+    def javaDescriptor: _root_.com.google.protobuf.Descriptors.EnumDescriptor = _root_.scalapb.options.MessageOptions.javaDescriptor.getEnumTypes().get(0)
+    def scalaDescriptor: _root_.scalapb.descriptors.EnumDescriptor = _root_.scalapb.options.MessageOptions.scalaDescriptor.enums(0)
+  }
   implicit class MessageOptionsLens[UpperPB](_l: _root_.scalapb.lenses.Lens[UpperPB, _root_.scalapb.options.MessageOptions]) extends _root_.scalapb.lenses.ObjectLens[UpperPB, _root_.scalapb.options.MessageOptions](_l) {
     def `extends`: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[_root_.scala.Predef.String]] = field(_.`extends`)((c_, f_) => c_.copy(`extends` = f_))
     def companionExtends: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[_root_.scala.Predef.String]] = field(_.companionExtends)((c_, f_) => c_.copy(companionExtends = f_))
@@ -420,6 +500,8 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
     def sealedOneofEmptyExtends: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Seq[_root_.scala.Predef.String]] = field(_.sealedOneofEmptyExtends)((c_, f_) => c_.copy(sealedOneofEmptyExtends = f_))
     def lazyUtf8StringFields: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Boolean] = field(_.getLazyUtf8StringFields)((c_, f_) => c_.copy(lazyUtf8StringFields = _root_.scala.Option(f_)))
     def optionalLazyUtf8StringFields: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scala.Boolean]] = field(_.lazyUtf8StringFields)((c_, f_) => c_.copy(lazyUtf8StringFields = f_))
+    def sealedOneofStyle: _root_.scalapb.lenses.Lens[UpperPB, _root_.scalapb.options.MessageOptions.SealedOneofStyle] = field(_.getSealedOneofStyle)((c_, f_) => c_.copy(sealedOneofStyle = _root_.scala.Option(f_)))
+    def optionalSealedOneofStyle: _root_.scalapb.lenses.Lens[UpperPB, _root_.scala.Option[_root_.scalapb.options.MessageOptions.SealedOneofStyle]] = field(_.sealedOneofStyle)((c_, f_) => c_.copy(sealedOneofStyle = f_))
   }
   final val EXTENDS_FIELD_NUMBER = 1
   final val COMPANION_EXTENDS_FIELD_NUMBER = 2
@@ -435,6 +517,7 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
   final val SEALED_ONEOF_DERIVES_FIELD_NUMBER = 12
   final val SEALED_ONEOF_EMPTY_EXTENDS_FIELD_NUMBER = 13
   final val LAZY_UTF8_STRING_FIELDS_FIELD_NUMBER = 14
+  final val SEALED_ONEOF_STYLE_FIELD_NUMBER = 15
   def of(
     `extends`: _root_.scala.Seq[_root_.scala.Predef.String],
     companionExtends: _root_.scala.Seq[_root_.scala.Predef.String],
@@ -449,7 +532,8 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
     derives: _root_.scala.Seq[_root_.scala.Predef.String],
     sealedOneofDerives: _root_.scala.Seq[_root_.scala.Predef.String],
     sealedOneofEmptyExtends: _root_.scala.Seq[_root_.scala.Predef.String],
-    lazyUtf8StringFields: _root_.scala.Option[_root_.scala.Boolean]
+    lazyUtf8StringFields: _root_.scala.Option[_root_.scala.Boolean],
+    sealedOneofStyle: _root_.scala.Option[_root_.scalapb.options.MessageOptions.SealedOneofStyle]
   ): _root_.scalapb.options.MessageOptions = _root_.scalapb.options.MessageOptions(
     `extends`,
     companionExtends,
@@ -464,7 +548,8 @@ object MessageOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.o
     derives,
     sealedOneofDerives,
     sealedOneofEmptyExtends,
-    lazyUtf8StringFields
+    lazyUtf8StringFields,
+    sealedOneofStyle
   )
   // @@protoc_insertion_point(GeneratedMessageCompanion[scalapb.MessageOptions])
 }

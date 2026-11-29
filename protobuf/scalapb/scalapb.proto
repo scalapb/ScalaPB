@@ -270,6 +270,19 @@ message MessageOptions {
   // allocations when parsing. If set, this overrides the file-level setting.
   optional bool lazy_utf8_string_fields = 14;
 
+  enum SealedOneofStyle {
+    // Preserve name-based detection: sealed_value or sealed_value_optional.
+    INFER = 0;
+    // Generate a sealed trait with an Empty case representing absence.
+    WITH_EMPTY = 1;
+    // Generate a sealed trait whose absence is represented by Option.
+    OPTIONAL = 2;
+  }
+
+  // Explicit styles enable sealed oneofs regardless of the oneof's name and
+  // override the naming convention. The existing sealed-oneof rules still apply.
+  optional SealedOneofStyle sealed_oneof_style = 15 [default = INFER];
+
   extensions 1000 to max;
 }
 

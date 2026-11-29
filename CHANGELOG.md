@@ -39,6 +39,10 @@ Maintenance branches mirror the corresponding entries from this file.
 
 - Implement gRPC `Drainable` in `ProtoInputStream` to avoid intermediate copying while correctly consuming the stream (#2055).
 
+- Add message-level `sealed_oneof_style` (`INFER`, `WITH_EMPTY`, `OPTIONAL`) to
+  enable sealed oneofs without renaming protobuf oneofs. Existing name-based
+  generation remains the default (#578).
+
 ## [1.0.0-alpha.8]
 
 Changes since `1.0.0-alpha.6`. Pair with `scalapb-json4s` `1.0.0-alpha.4`.
