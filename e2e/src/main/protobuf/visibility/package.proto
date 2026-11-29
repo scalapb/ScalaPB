@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package scalapb.e2e.visibility;
+
+import "scalapb/scalapb.proto";
+
+option (scalapb.options) = {
+  scope: PACKAGE
+  package_name: "scalapb.e2e.visibility"
+  object_annotations: "private[visibility]"
+  aux_message_options: [{
+    target: "*"
+    options: {
+      annotations: "private[visibility]"
+      companion_annotations: "private[visibility]"
+    }
+  }]
+  aux_enum_options: [{
+    target: "*"
+    options: {
+      base_annotations: "private[visibility]"
+      companion_annotations: "private[visibility]"
+    }
+  }]
+};

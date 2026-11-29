@@ -52,6 +52,7 @@ class ProtobufGenerator(
       .when(e.getOptions.getDeprecated) {
         _.add(ProtobufGenerator.deprecatedAnnotation)
       }
+      .seq(e.scalaOptions.getCompanionAnnotationsList.asScala.toSeq)
       .add(s"object $name extends ${e.companionExtends.mkString(" with ")} {")
       .indent
       .seq(e.recognizedAnnotationList)
@@ -1787,9 +1788,11 @@ class ProtobufGenerator(
   }
 
   def generateFileObject(file: FileDescriptor)(fp: FunctionalPrinter): FunctionalPrinter = {
-    fp.add(
-      s"object ${file.fileDescriptorObject.nameSymbol} extends _root_.scalapb.GeneratedFileObject {"
-    ).indent
+    fp.seq(file.scalaOptions.getObjectAnnotationsList.asScala.toSeq)
+      .add(
+        s"object ${file.fileDescriptorObject.nameSymbol} extends _root_.scalapb.GeneratedFileObject {"
+      )
+      .indent
       .when(file.getDependencies.isEmpty) {
         _.add("lazy val dependencies: Seq[_root_.scalapb.GeneratedFileObject] = Seq.empty")
       }
