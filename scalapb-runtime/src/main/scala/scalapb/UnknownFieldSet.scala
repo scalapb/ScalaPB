@@ -186,11 +186,17 @@ object UnknownFieldSet {
     }
 
     def serializedSize(fieldNumber: Int): Int = {
-      varint.map(CodedOutputStream.computeUInt64Size(fieldNumber, _)).sum +
-        fixed32.map(CodedOutputStream.computeFixed32Size(fieldNumber, _)).sum +
-        fixed64.map(CodedOutputStream.computeFixed64Size(fieldNumber, _)).sum +
-        lengthDelimited.map(CodedOutputStream.computeBytesSize(fieldNumber, _)).sum +
-        group.map(_.serializedSize + 2 * CodedOutputStream.computeTagSize(fieldNumber)).sum
+      var size = 0
+      varint.foreach(value => size += CodedOutputStream.computeUInt64Size(fieldNumber, value))
+      fixed32.foreach(value => size += CodedOutputStream.computeFixed32Size(fieldNumber, value))
+      fixed64.foreach(value => size += CodedOutputStream.computeFixed64Size(fieldNumber, value))
+      lengthDelimited.foreach(value =>
+        size += CodedOutputStream.computeBytesSize(fieldNumber, value)
+      )
+      group.foreach(value =>
+        size += value.serializedSize + 2 * CodedOutputStream.computeTagSize(fieldNumber)
+      )
+      size
     }
   }
 

@@ -178,6 +178,28 @@ class UnknownFieldOrderingSpec extends FunSuite {
     assertEquals(parse(encode(Vector(1, 6))).toByteString, encode(Vector(1, 6)))
   }
 
+  test("unordered fields use wire-type order and retain every value") {
+    val field = UnknownFieldSet.Field(
+      varint = List(1L, 2L),
+      fixed64 = List(3L),
+      fixed32 = List(4),
+      lengthDelimited = List(ByteString.copyFromUtf8("x")),
+      group = List(UnknownFieldSet.empty)
+    )
+    val expected = bytes { out =>
+      out.writeUInt64(100, 1L)
+      out.writeUInt64(100, 2L)
+      out.writeFixed64(100, 3L)
+      out.writeBytes(100, ByteString.copyFromUtf8("x"))
+      out.writeTag(100, WireType.WIRETYPE_START_GROUP)
+      out.writeTag(100, WireType.WIRETYPE_END_GROUP)
+      out.writeFixed32(100, 4)
+    }
+    val fields = UnknownFieldSet().withField(100, field)
+    assertEquals(fields.serializedSize, expected.size)
+    assertEquals(fields.toByteString, expected)
+  }
+
   test("forwarding unknown packed and unpacked values preserves the eventual repeated values") {
     val input = bytes { out =>
       out.writeBytes(100, ByteString.copyFrom(Array[Byte](1, 2)))
