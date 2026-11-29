@@ -83,3 +83,7 @@ sbt 'benchmarkBaselineJVM2_13/Jmh/run -wi 0 -i 1 -r 10ms -f 1 -t 1 -foe true .*I
 This replaces the former standalone `benchmarks/build.sbt` and Ammonite runner.
 The narrower integration and parameterized workloads were inspired by @ak0rz's
 [PR #1658](https://github.com/scalapb/ScalaPB/pull/1658).
+
+`ScalarMapTest` and `MessageMapTest` exercise map parsing, repeated serialization
+with cached parent sizes, and fresh parse/serialize round trips. Use `-p size=1000`
+and `-prof gc` to expose temporary entry-message allocation.
