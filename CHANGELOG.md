@@ -4,6 +4,8 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
+- Restore the homepage hero logo and sponsor acknowledgments, and illustrate gRPC,
+  custom types, and shared Scala code across JVM, Scala.js and Scala Native.
 - Refresh the website with a code-focused homepage, more readable documentation,
   accessible teal link colors, and consistent light and dark themes. Upgrade
   Docusaurus to 3.10.2 and serve fonts locally.
