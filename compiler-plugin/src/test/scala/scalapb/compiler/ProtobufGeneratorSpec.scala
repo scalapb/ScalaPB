@@ -26,7 +26,7 @@ class ProtobufGeneratorSpec extends AnyFlatSpec with Matchers with ProtocInvocat
 
   "Required-field diagnostics" should "embed effective requiredness for every supported syntax" in {
     for (syntax <- Seq("proto2", "proto3", "editions")) {
-      val header   = if (syntax == "editions") "edition = \"2023\";" else s"syntax = \"$syntax\";"
+      val header   = if (syntax == "editions") "edition = \"2023\";" else s"""syntax = "$syntax";"""
       val optional = if (syntax == "proto2") "optional " else ""
       val required =
         if (syntax == "proto2") "required int32 native_required = 8;"
