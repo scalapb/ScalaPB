@@ -83,3 +83,8 @@ sbt 'benchmarkBaselineJVM2_13/Jmh/run -wi 0 -i 1 -r 10ms -f 1 -t 1 -foe true .*I
 This replaces the former standalone `benchmarks/build.sbt` and Ammonite runner.
 The narrower integration and parameterized workloads were inspired by @ak0rz's
 [PR #1658](https://github.com/scalapb/ScalaPB/pull/1658).
+
+`UnknownFieldsTest` (local matrix) measures uncached unknown-field sizing,
+writing into a reusable output array, and parse/serialize round trips. Its
+`layout` parameter exercises homogeneous varints and mixed wire types, and
+`size` controls the occurrence count. Use `-prof gc` to compare allocation.
