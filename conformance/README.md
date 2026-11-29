@@ -79,8 +79,9 @@ workstreams; this PR does not change their policies.
 The remaining binary/JSON limitations are oversized tags (six cases) and
 mixed-wire unknown-field ordering (two cases). The tag cases reach the project's
 Java `CodedInputStream.readTag`; ordering is lost when fields of different wire
-types share a field number. Text format ignores reserved names, including nested message and list values.
-Certain expanded Any type-URL prefixes remain unsupported (four legacy cases).
+types share a field number. Text format ignores reserved names, including nested
+message and list values. Expanded Any type-URL prefixes accept the specified
+punctuation and valid percent escapes.
 
 ## Java parity
 
@@ -174,3 +175,10 @@ Reserved names are discarded after syntax parsing; unrelated unknown names and
 malformed values remain errors. All 40 reserved-name cases (20 legacy and 20
 Editions) pass. With this fix alone, the text suite reports 897 successes, 12
 expected failures and no unexpected failures.
+
+## Expanded Any URL prefixes
+
+All eight punctuation/percent-escape cases (four legacy and four Editions) pass.
+Malformed escapes and punctuation in extension names remain rejected. Together
+with the reserved-name fix, the text suite reports 905 successes, four expected
+scalar-extension failures and no unexpected failures.

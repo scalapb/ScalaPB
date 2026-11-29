@@ -1,6 +1,8 @@
 # Change Log
 ## [1.0.0] (Not yet released)
 
+- Accept URL prefix punctuation and valid percent escapes in expanded Any text format.
+
 - Ignore explicitly reserved field names when parsing protobuf text format.
 
 ## [1.0.0-alpha.8]
