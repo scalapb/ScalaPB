@@ -1,22 +1,77 @@
 # Change Log
 
-## [Unreleased]
+The [master changelog](https://github.com/scalapb/ScalaPB/blob/master/CHANGELOG.md)
+is authoritative for all release lines. The maintenance notes below mirror it.
+
+## [0.11.22] (Not yet released)
+
+Changes since [0.11.21](https://github.com/scalapb/ScalaPB/releases/tag/v0.11.21).
+
 - Add enum `companion_annotations` and file-level `object_annotations`, including
-  package-scoped use, to allow hiding generated message, enum, and file
-  descriptor declarations from third-party protos (#1778).
-- Avoid duplicate output files when `option.proto` contains a message named `Option` (#1462).
-- Upgrade protoc-gen and protoc-cache-coursier to 0.10.0 together with their Coursier compatibility fixes.
-- Make dependency-update CI more reliable and require a website build before automatically merging Scala Steward and Dependabot updates.
-- Backport Coursier XML compatibility and handle the newer dependency API deprecation in compiler tests.
-- Backport Coursier transitive dependency and documentation/test dependency security updates, including the maintained LZ4 artifact; run documentation checks on JDK 17.
-- Upgrade the CLI commons-lang3 dependency to 3.21.0.
+  package-scoped use, to hide generated message, enum, and file descriptor
+  declarations from third-party protos without rewriting generated sources (#1778).
+- Avoid descriptor object and output filename collisions with renamed messages,
+  including a message named `Option` in `option.proto` (#1462).
 - Omit unused JavaConverters imports from generated gRPC services (#358).
-- Correct Maven setup documentation to match the protoc-jar-maven-plugin example (#892).
-- Upgrade gRPC to 1.84.2 and protobuf to 3.25.9, retaining the protobuf 3 API.
-- Build on Java 11 while retaining Java 8 bytecode and Scala 3.3 compatibility.
-- Upgrade sbt-scalafmt to 2.5.6 and example/benchmark builds to sbt 1.13.0.
-- Update Scala.js to 1.22.0 and pin MUnit 1.3.6 and munit-scalacheck 1.3.1 independently.
 - Upgrade protobuf-runtime-scala to 0.9.0 for corrected strict UTF-8 validation.
+- Upgrade gRPC to 1.86.0 and protobuf-java/runtime protoc to 3.25.9, retaining the
+  protobuf 3 API. The compiler plugin's protobuf dependency remains 3.19.6.
+- Upgrade protoc-gen and protoc-cache-coursier to 0.10.0; retain Coursier's required
+  scala-xml dependency and Scala 2.12 CLI support with Coursier 2.1.24.
+- Update security-sensitive transitive dependencies: Netty 4.2.21.Final for gRPC,
+  commons-lang3 3.22.0, commons-codec 1.23.0, plexus-utils 4.2.0, jsoup 1.24.1,
+  and aircompressor 2.0.3. Refresh documentation/test dependencies, including
+  Jackson, JLine, Guava, Undertow, ZooKeeper, Log4j and the maintained LZ4 artifact.
+- Update Scala 3 to 3.3.9, Scala.js to 1.23.0, Scala Native to 0.5.13, and
+  scala-collection-compat to 2.14.0. Scala 2.12.21 and 2.13.18 remain supported.
+- Build on Java 11 while retaining Java 8 bytecode; run documentation checks on
+  JDK 17. Update sbt to 1.13.1, sbt-scalafmt to 2.6.2 and sbt-mdoc to 2.10.0,
+  refresh packaging/signing/native-image plugins and example/benchmark builds,
+  and pin MUnit 1.3.6 and munit-scalacheck 1.3.1 independently.
+- Correct Maven plugin setup and document the Java output needed for Java
+  conversions (#892).
+- Repair maintenance dependency-update CI and automatic merging, require website
+  builds, limit dependency download concurrency, and avoid canceling unrelated
+  workflow runs. Use the installed GraalVM for native release assets.
+
+## [0.11.21]
+
+- Fix packed enum writes in Scala 3 source output and regenerate bundled sources.
+- Fix compilerplugin dependency selection for Scala 3 and sbt 2 (#2112, #2228),
+  and align protoc cache dependencies in property tests.
+- Update Scala to 2.12.21, 2.13.18 and 3.3.8, Scala.js to 1.20.1, Scala Native to
+  0.5.12, protoc-gen to 0.9.10, and commons-codec to 1.22.1.
+- Refresh build/test dependencies and exclude generated documentation sources
+  from scalafmt.
+
+[Full changes](https://github.com/scalapb/ScalaPB/compare/v0.11.20...v0.11.21).
+
+## [0.11.20]
+
+- Resolve oneof field name conflicts with imported packages (#1947).
+- Update commons-codec to 1.19.0 and refresh build/test dependencies and release CI.
+
+[Full changes](https://github.com/scalapb/ScalaPB/compare/v0.11.19...v0.11.20).
+
+## [0.11.19]
+
+- Emit the required `using` keyword in generated Scala 3 gRPC unary handlers (#1854).
+- Keep the compiler plugin on protobuf-java 3.19.6 while the runtime uses 3.25.8.
+- Update Coursier to 2.1.24, Scala 2.12 to 2.12.20, Scala.js to 1.19.0,
+  scala-collection-compat to 2.13.0, commons-codec to 1.18.0, and build/test plugins.
+
+[Full changes](https://github.com/scalapb/ScalaPB/compare/v0.11.18...v0.11.19).
+
+## [0.11.18]
+
+- Fully qualify descriptor references to avoid name collisions (#1724).
+- Improve Scala 3 source compatibility, remove deprecated syntax, and replace
+  the silencer plugin with compiler warning configuration.
+- Update protobuf-java to 3.25.8, protoc-gen to 0.9.9, sbt-protoc to 1.0.8,
+  Scala 2.13 to 2.13.16, Scala 3 to 3.3.6, and Scala Native to 0.5.8.
+- Repair CI setup and end-to-end/Scala 3 compatibility test invocation.
+
+[Full changes](https://github.com/scalapb/ScalaPB/compare/v0.11.17...v0.11.18).
 
 ## [0.11.17]
 - Update to Scala 2.13.14
