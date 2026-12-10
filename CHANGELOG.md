@@ -7,6 +7,8 @@ is authoritative for all release lines. The maintenance notes below mirror it.
 
 Changes since [0.11.21](https://github.com/scalapb/ScalaPB/releases/tag/v0.11.21).
 
+- Enforce the configured recursion limit (100 by default) when parsing embedded
+  binary messages. Existing generated classes pick up the check with the runtime upgrade.
 - Add enum `companion_annotations` and file-level `object_annotations`, including
   package-scoped use, to hide generated message, enum, and file descriptor
   declarations from third-party protos without rewriting generated sources (#1778).
