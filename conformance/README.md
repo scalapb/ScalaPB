@@ -37,8 +37,9 @@ the extension payload companion so bracketed extension names can be resolved.
 
 `upstream/editions/` contains the unmodified upstream Edition 2023 and 2026
 schemas from `conformance/test_protos/`, the proto2/proto3 migration fixtures
-from `editions/golden/`, and the imported `json_enumvalue_options.proto` from
-`src/google/protobuf/`. Dispatch and Any registries use the generated companions.
+from `editions/golden/`. The Edition 2026 fixture imports the vendored
+`google/protobuf/json_enumvalue_options.proto`. Dispatch and Any registries use
+the generated companions.
 The runner uses `--maximum_edition 2026` and skips the unstable edition.
 Editions 2024 and 2026 also have separate end-to-end fixtures. `summary.tsv`
 reports outcomes by family and output format.
