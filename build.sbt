@@ -644,7 +644,7 @@ lazy val benchmarkSettings = Seq(
   // Use the same schema for both generators. Older generators ignore unknown ScalaPB options.
   Compile / PB.includePaths += (LocalRootProject / baseDirectory).value / "protobuf",
   Compile / PB.targets := Seq(
-    PB.gens.java(benchmarkProtocVersion)      -> (Compile / sourceManaged).value,
+    PB.gens.java(benchmarkProtocVersion)       -> (Compile / sourceManaged).value,
     genModule("scalapb.ScalaPbCodeGenerator$") -> (Compile / sourceManaged).value
   ),
   libraryDependencies ++= Seq(protobufJava, protobufJava % "protobuf"),
