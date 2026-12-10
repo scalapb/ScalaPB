@@ -9,8 +9,10 @@ build provides two JVM project matrices, each for Scala 2.12, 2.13, and 3:
 
 The baseline has no dependency on the local runtime. Both matrices use the same
 Scala version, schemas, protoc, and protobuf-java version so comparisons isolate
-ScalaPB changes. The baseline compiler runs on Scala 2.13 regardless of the
-Scala version of its generated code.
+ScalaPB changes. Both use protoc 4.36.2 for Java code generation so the generated
+benchmark classes can initialize the descriptors from the released ScalaPB
+runtime. Both use the build's protobuf-java runtime. The baseline ScalaPB
+compiler runs on Scala 2.13 regardless of the Scala version of its generated code.
 
 `MergeFragmentsTest` parses repeated wire occurrences of one singular message
 field. Each fragment appends one repeated integer; `fragments` controls the

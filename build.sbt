@@ -635,13 +635,16 @@ lazy val benchmarkCompiler = (project in file("benchmarks/compiler"))
     libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % benchmarkBaselineVersion
   )
 
+// protoc 37 Java output requires descriptor helpers absent from the released ScalaPB runtime.
+val benchmarkProtocVersion = "4.36.2"
+
 lazy val benchmarkSettings = Seq(
-  publish / skip             := true,
-  Compile / PB.protocVersion := protobufCompilerVersion,
+  publish / skip   := true,
+  PB.protocVersion := benchmarkProtocVersion,
   // Use the same schema for both generators. Older generators ignore unknown ScalaPB options.
   Compile / PB.includePaths += (LocalRootProject / baseDirectory).value / "protobuf",
   Compile / PB.targets := Seq(
-    PB.gens.java(protobufCompilerVersion)      -> (Compile / sourceManaged).value,
+    PB.gens.java(benchmarkProtocVersion)      -> (Compile / sourceManaged).value,
     genModule("scalapb.ScalaPbCodeGenerator$") -> (Compile / sourceManaged).value
   ),
   libraryDependencies ++= Seq(protobufJava, protobufJava % "protobuf"),
