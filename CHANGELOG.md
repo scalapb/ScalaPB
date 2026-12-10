@@ -15,6 +15,7 @@ Maintenance branches mirror the corresponding entries from this file.
   accessible teal link colors, and consistent light and dark themes. Upgrade
   Docusaurus to 3.10.2 and serve fonts locally.
 - Serialize maps with built-in key/value types directly, avoiding temporary map-entry messages. Regenerate sources to enable this optimization.
+- Avoid intermediate size collections when computing the serialized size of unknown fields.
 - Refresh documentation examples, proto3 presence guidance and migration instructions;
   organize customization guides and preserve links to moved sections.
 - Include missing required-field names in binary parse errors, including fields required through auxiliary ScalaPB options.

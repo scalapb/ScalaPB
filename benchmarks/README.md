@@ -98,3 +98,8 @@ The narrower integration and parameterized workloads were inspired by @ak0rz's
 `ScalarMapTest` and `MessageMapTest` exercise map parsing, repeated serialization
 with cached parent sizes, and fresh parse/serialize round trips. Use `-p size=1000`
 and `-prof gc` to expose temporary entry-message allocation.
+
+`UnknownFieldsTest` (local matrix) measures uncached unknown-field sizing,
+writing into a reusable output array, and parse/serialize round trips. Its
+`layout` parameter exercises homogeneous varints and mixed wire types, and
+`size` controls the occurrence count. Use `-prof gc` to compare allocation.
