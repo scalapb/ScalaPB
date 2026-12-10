@@ -648,7 +648,10 @@ lazy val benchmarkSettings = Seq(
     genModule("scalapb.ScalaPbCodeGenerator$") -> (Compile / sourceManaged).value
   ),
   libraryDependencies ++= Seq(protobufJava, protobufJava % "protobuf"),
-  Jmh / parallelExecution := false
+  Jmh / parallelExecution := false,
+  // sbt-jmh 0.4.9 moved generated classes out of Compile's class directory.
+  // Compile them locally so a pre-upgrade cache entry cannot restore them to the old location.
+  Jmh / compile / cacheStores := Nil
 )
 
 lazy val benchmarkLocal = (projectMatrix in file("benchmarks"))
