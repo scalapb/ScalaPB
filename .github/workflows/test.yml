@@ -117,7 +117,7 @@ jobs:
         conformance/run.sh
       shell: bash
 
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       if: always()
       with:
         name: conformance-results

@@ -244,18 +244,20 @@ final case class Bytes10(
 
 object Bytes10 extends scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.Bytes10] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.perf.protos.Bytes10] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.Bytes10 = {
-    var __s1: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s2: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s3: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s4: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s5: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s6: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s7: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s8: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s9: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var __s10: _root_.com.google.protobuf.ByteString = _root_.com.google.protobuf.ByteString.EMPTY
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.Bytes10 = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.scalapb.perf.protos.Bytes10, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.perf.protos.Bytes10 = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.perf.protos.Bytes10]): _root_.scalapb.perf.protos.Bytes10 = {
+    var __s1: _root_.com.google.protobuf.ByteString = if (_base__.isEmpty) _root_.com.google.protobuf.ByteString.EMPTY else _base__.get.s1
+    var __s2: _root_.com.google.protobuf.ByteString = if (_base__.isEmpty) _root_.com.google.protobuf.ByteString.EMPTY else _base__.get.s2
+    var __s3: _root_.com.google.protobuf.ByteString = if (_base__.isEmpty) _root_.com.google.protobuf.ByteString.EMPTY else _base__.get.s3
+    var __s4: _root_.com.google.protobuf.ByteString = if (_base__.isEmpty) _root_.com.google.protobuf.ByteString.EMPTY else _base__.get.s4
+    var __s5: _root_.com.google.protobuf.ByteString = if (_base__.isEmpty) _root_.com.google.protobuf.ByteString.EMPTY else _base__.get.s5
+    var __s6: _root_.com.google.protobuf.ByteString = if (_base__.isEmpty) _root_.com.google.protobuf.ByteString.EMPTY else _base__.get.s6
+    var __s7: _root_.com.google.protobuf.ByteString = if (_base__.isEmpty) _root_.com.google.protobuf.ByteString.EMPTY else _base__.get.s7
+    var __s8: _root_.com.google.protobuf.ByteString = if (_base__.isEmpty) _root_.com.google.protobuf.ByteString.EMPTY else _base__.get.s8
+    var __s9: _root_.com.google.protobuf.ByteString = if (_base__.isEmpty) _root_.com.google.protobuf.ByteString.EMPTY else _base__.get.s9
+    var __s10: _root_.com.google.protobuf.ByteString = if (_base__.isEmpty) _root_.com.google.protobuf.ByteString.EMPTY else _base__.get.s10
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

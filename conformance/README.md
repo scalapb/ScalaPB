@@ -1,8 +1,8 @@
 # Protobuf conformance
 
-The runner and fixtures target [protobuf v36.2](https://github.com/protocolbuffers/protobuf/releases/tag/v36.2)
-(stable release published 2026-09-17). The runner uses upstream's Bazel 8.6.0.
-This does not upgrade ScalaPB's published protobuf runtime dependency.
+The runner, fixtures, protoc and JVM runtime target
+[Protobuf v37.0](https://github.com/protocolbuffers/protobuf/releases/tag/v37.0).
+The runner uses upstream's Bazel 8.6.0.
 
 ```sh
 conformance/build_test_runner.sh
@@ -35,11 +35,14 @@ The proto2 fixture includes the upstream `GroupField` extension. Known and unkno
 groups are supported in binary and text format. The text type registry includes
 the extension payload companion so bracketed extension names can be resolved.
 
-`upstream/editions/` preserves and compiles the unmodified upstream 2023
-schema and proto2/proto3 migration fixtures. Dispatch and Any registries use
-all three actual generated companions. Only the unstable edition is skipped.
-The runner uses `--maximum_edition 2026`; Editions 2024 and 2026 have separate
-end-to-end fixtures. `summary.tsv` reports outcomes by family and output format.
+`upstream/editions/` contains the unmodified upstream Edition 2023 and 2026
+schemas from `conformance/test_protos/`, the proto2/proto3 migration fixtures
+from `editions/golden/`. The Edition 2026 fixture imports the vendored
+`google/protobuf/json_enumvalue_options.proto`. Dispatch and Any registries use
+the generated companions.
+The runner uses `--maximum_edition 2026` and skips the unstable edition.
+Editions 2024 and 2026 also have separate end-to-end fixtures. `summary.tsv`
+reports outcomes by family and output format.
 
 The release pair is ScalaPB `1.0.0-alpha.8` and scalapb-json4s
 `1.0.0-alpha.4`, including both Java-parity fixes and Editions feature handling.
@@ -54,10 +57,9 @@ the proto2 fixtures enable the option and dispatch successfully. Detailed enum
 semantics and Java interoperability are covered by `ClosedEnumsSpec` and
 `ClosedEnumsJavaSpec` in e2e.
 
-The Java oracle is generated from the same fixtures with the project's pinned
-protoc/runtime. It compares semantic
-messages, not serialization order. These tests do not assert that the project's
-Java runtime is v36.2; the independent C++ runner supplies the v36.2 oracle.
+The Java oracle uses the same fixtures and the project's pinned protoc and
+runtime to compare parsed messages. The independent C++ runner supplies the
+upstream v37.0 conformance oracle.
 
 `PortableWireRegressionSpec` lives in runtime's shared test sources and runs
 unchanged on JVM, JS, and Native. Small regressions that do not require Java or
@@ -76,16 +78,15 @@ in the groups, enums, UTF-8, JSON/text, and other parser work must remove their
 now-passing entries. Framing and recursion-limit changes belong to their own
 workstreams; this PR does not change their policies.
 
-The remaining binary/JSON limitation is oversized tags (six legacy cases plus
-six Editions cases), which reach the project's Java `CodedInputStream.readTag`.
-Unknown values sharing a field number retain their occurrence order across wire
-types, including mixed packed/unpacked values. Text format ignores reserved names,
-including nested message and list values. Expanded Any type-URL prefixes accept
-the specified punctuation and valid percent escapes.
+The v37.0 run records 5,734 binary/JSON passes, 84 expected failures and four
+unstable-edition skips. All 909 text-format cases pass. Binary expectations
+cover oversized tags and lengths and duplicate MessageSet fields. JSON
+expectations cover quoted numbers with non-ASCII digits, malformed timestamps
+and Edition 2026 custom enum names in scalapb-json4s.
 
 ## Java parity
 
-The same v36.2 runner was also run against upstream's unmodified
+For the v36.2 baseline, the runner was also run against upstream's unmodified
 `//conformance:conformance_java`, built from the verified v36.2 archive, with its
 own upstream failure lists and `--maximum_edition 2023 --enforce_recommended`.
 Comparison is by exact test name and actual runner outcome, not just membership

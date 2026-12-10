@@ -24,7 +24,7 @@ private[compiler] class ParseFromGenerator(
       targetName: String,
       typeName: String,
       default: String,
-      accessor: String,
+      accessor: String => String,
       builder: String,
       isRepeated: Boolean
   )
@@ -39,7 +39,8 @@ private[compiler] class ParseFromGenerator(
           field.scalaName.asSymbol,
           s"_root_.scala.Option[${field.baseSingleScalaTypeName}]",
           C.None,
-          s"_root_.scala.Some(${toBaseTypeExpr(field)(s"_message__.${field.scalaName.asSymbol}", EnclosingType.None)})",
+          base =>
+            s"_root_.scala.Some(${toBaseTypeExpr(field)(s"$base.${field.scalaName.asSymbol}", EnclosingType.None)})",
           toCustomTypeExpr(field)(
             s"__${field.scalaName}.getOrElse(${field.getMessageType.scalaType.fullName}.defaultInstance)",
             EnclosingType.None
@@ -52,7 +53,7 @@ private[compiler] class ParseFromGenerator(
           field.scalaName.asSymbol,
           field.baseSingleScalaTypeName,
           defaultValueForGet(field, uncustomized = true),
-          toBaseTypeExpr(field)(s"_message__.${field.scalaName.asSymbol}", EnclosingType.None),
+          base => toBaseTypeExpr(field)(s"$base.${field.scalaName.asSymbol}", EnclosingType.None),
           toCustomTypeExpr(field)(s"__${field.scalaName}", EnclosingType.None),
           field.isRepeated
         )
@@ -62,21 +63,23 @@ private[compiler] class ParseFromGenerator(
         field.scalaName.asSymbol,
         field.scalaTypeName,
         defaultValueForDefaultInstance(field),
-        s"_message__.${field.scalaName.asSymbol}",
+        base => s"$base.${field.scalaName.asSymbol}",
         s"__${field.scalaName}",
         field.isRepeated
       )
     else {
-      val it =
-        if (field.collection.adapter.isDefined)
-          field.collection.iterator(s"_message__.${field.scalaName.asSymbol}", EnclosingType.None)
-        else s"_message__.${field.scalaName.asSymbol}"
       Field(
         s"__${field.scalaName}",
         field.scalaName.asSymbol,
         field.collection.builderType,
         field.collection.newBuilder,
-        s"${field.collection.newBuilder} ++= $it",
+        base => {
+          val it =
+            if (field.collection.adapter.isDefined)
+              field.collection.iterator(s"$base.${field.scalaName.asSymbol}", EnclosingType.None)
+            else s"$base.${field.scalaName.asSymbol}"
+          s"${field.collection.newBuilder} ++= $it"
+        },
         if (field.collection.adapter.isDefined)
           s"__${field.scalaName}.result().fold(throw _, identity(_))"
         else
@@ -90,7 +93,7 @@ private[compiler] class ParseFromGenerator(
       oneof.scalaName.name.asSymbol,
       oneof.scalaType.fullName,
       oneof.empty.fullName,
-      s"_message__.${oneof.scalaName.nameSymbol}",
+      base => s"$base.${oneof.scalaName.nameSymbol}",
       s"__${oneof.scalaName.name}",
       isRepeated = false
     )
@@ -101,7 +104,8 @@ private[compiler] class ParseFromGenerator(
               "unknownFields",
               "_root_.scalapb.UnknownFieldSet.Builder",
               "null",
-              "new _root_.scalapb.UnknownFieldSet.Builder(_message__.unknownFields)",
+              base =>
+                s"if ($base.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder($base.unknownFields)",
               s"if (_unknownFields__ == null)${message.V.Then} _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()",
               false
             )
@@ -137,7 +141,9 @@ private[compiler] class ParseFromGenerator(
   def generateParseFrom(printer: FunctionalPrinter): FunctionalPrinter = {
     printer
       .add(
-        s"def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = {"
+        s"def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = __parseFrom(_input__, _root_.scala.None)",
+        s"override def merge(`_message__`: $myFullScalaName, `_input__`: _root_.com.google.protobuf.CodedInputStream): $myFullScalaName = __parseFrom(_input__, _root_.scala.Some(_message__))",
+        s"private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[$myFullScalaName]): $myFullScalaName = {"
       )
       .indented(
         _.when(requiredFieldMap.nonEmpty) { fp =>
@@ -149,14 +155,21 @@ private[compiler] class ParseFromGenerator(
             requiredFieldCount - 64 * fullWords
           )
           fp.print(bits.zipWithIndex) { case (fp, (bn, index)) =>
-            fp.add(s"var __requiredFields$index: _root_.scala.Long = $bn")
+            fp.add(
+              s"var __requiredFields$index: _root_.scala.Long = if (_base__.isEmpty)${message.V.Then} $bn else 0L"
+            )
           }
         }
-          .print(fields)((fp, f) =>
+          .print(fields) { (fp, f) =>
+            // An optional seed handles both case classes and generated value classes.
+            // Fresh parsing uses None; merging initializes fields from the existing message.
+            val accessor =
+              f.accessor("_base__.get")
+            val keyword = if (f.isRepeated) "val" else "var"
             fp.add(
-              s"${if (f.isRepeated) "val" else "var"} ${f.name}: ${f.typeName} = ${f.default}"
+              s"$keyword ${f.name}: ${f.typeName} = if (_base__.isEmpty)${message.V.Then} ${f.default} else $accessor"
             )
-          )
+          }
           .when(message.fields.exists(isClosedEnum)) { fp =>
             val fieldNumber =
               if (message.preservesUnknownFields) ", fieldNumber: _root_.scala.Int" else ""
@@ -247,7 +260,12 @@ private[compiler] class ParseFromGenerator(
               } else updateOp
               val body =
                 if (isClosedEnum(field)) readClosedEnum(field, update)
-                else if (field.isMapField && isClosedEnum(field.mapType.valueField)) {
+                else if (
+                  field.isMapField && isClosedEnum(field.mapType.valueField) &&
+                  (field.mapType.keyField.customSingleScalaTypeName.isDefined ||
+                    field.mapType.valueField.customSingleScalaTypeName.isDefined)
+                ) {
+                  // Preserve per-occurrence validation performed by custom type mappers.
                   val entryType   = field.getMessageType.scalaType.fullName
                   val enumType    = field.mapType.valueField.getEnumType.scalaType.fullName
                   val mappedEntry =
@@ -259,6 +277,67 @@ private[compiler] class ParseFromGenerator(
                       .replace("\n", "\n  ")}
                      |} else {
                      |  __${field.scalaName} += $mappedEntry
+                     |}""".stripMargin
+                } else if (field.isMapField && isClosedEnum(field.mapType.valueField)) {
+                  // Decode once, but defer type mappers until the final enum number is known.
+                  // Rejected entries retain their exact wire payload. String validation records
+                  // malformed overwritten keys too, matching the ordinary entry parser.
+                  val key        = field.mapType.keyField
+                  val value      = field.mapType.valueField
+                  val enumType   = value.getEnumType.scalaType.fullName
+                  val stringKey  = key.getType == Type.STRING
+                  val keyDefault =
+                    if (stringKey) "_root_.com.google.protobuf.ByteString.EMPTY"
+                    else defaultValueForGet(key, uncustomized = true)
+                  val keyRead =
+                    if (stringKey) "_entryInput__.readBytes()"
+                    else s"_entryInput__.read${Types.capitalizedType(key.getType)}()"
+                  val keyTag           = (1 << 3) + Types.wireType(key.getType)
+                  val validateKnownKey = stringKey && (
+                    (key.getFile.toProto.getSyntax != "editions" && !key.getFile.scalaOptions.getUseSchemaUtf8Validation) || key
+                      .needsUtf8Check()
+                  )
+                  val validateUnknownKey = stringKey && key.needsUtf8Check()
+                  val checkKey           =
+                    if (validateKnownKey || validateUnknownKey)
+                      "_invalidKey__ = _invalidKey__ || !_key__.isValidUtf8()"
+                    else ""
+                  val validate =
+                    if (validateKnownKey || validateUnknownKey)
+                      s"""if (_invalidKey__ && (${validateUnknownKey} || !_enumValue__.isUnrecognized))${message.V.Then} {
+                         |  throw new _root_.com.google.protobuf.InvalidProtocolBufferException("Protocol message had invalid UTF-8.")
+                         |}""".stripMargin
+                    else ""
+                  val keyValue =
+                    toCustomType(key)(if (stringKey) "_key__.toStringUtf8()" else "_key__")
+                  val enumValue = toCustomType(value)("_enumValue__")
+                  s"""val _entryBytes__ = _input__.readBytes()
+                     |val _entryInput__ = _entryBytes__.newCodedInput()
+                     |var _key__ = $keyDefault
+                     |var _value__ = 0
+                     |${if (validateKnownKey || validateUnknownKey) "var _invalidKey__ = false"
+                    else ""}
+                     |var _entryTag__ = _entryInput__.readTag()
+                     |while (_entryTag__ != 0)${message.V.Do} {
+                     |  _entryTag__ match {
+                     |    case $keyTag =>
+                     |      _key__ = $keyRead
+                     |      $checkKey
+                     |    case 16 => _value__ = _entryInput__.readEnum()
+                     |    case tag =>
+                     |      if (!_entryInput__.skipField(tag))${message.V.Then} {
+                     |        throw new _root_.com.google.protobuf.InvalidProtocolBufferException("Unexpected end-group in map entry.")
+                     |      }
+                     |  }
+                     |  _entryTag__ = _entryInput__.readTag()
+                     |}
+                     |val _enumValue__ = $enumType.fromValue(_value__)
+                     |$validate
+                     |if (_enumValue__.isUnrecognized)${message.V.Then} {
+                     |  ${unknownValue(field, "addLengthDelimited", "_entryBytes__")
+                      .replace("\n", "\n  ")}
+                     |} else {
+                     |  __${field.scalaName} += (($keyValue, $enumValue))
                      |}""".stripMargin
                 } else update
               printer
@@ -333,6 +412,7 @@ private[compiler] class ParseFromGenerator(
 private[compiler] object ParseFromGenerator {
   def generateParseFrom(implicits: DescriptorImplicits, pb: ProtobufGenerator, message: Descriptor)(
       fp: FunctionalPrinter
-  ): FunctionalPrinter =
+  ): FunctionalPrinter = {
     new ParseFromGenerator(implicits, pb, message).generateParseFrom(fp)
+  }
 }

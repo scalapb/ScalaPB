@@ -1,0 +1,13 @@
+syntax = "proto2";
+package scalapb.perf;
+import "scalapb/scalapb.proto";
+option java_outer_classname = "ClosedEnumMaps";
+option (scalapb.options) = {
+  package_name: "scalapb.perf.protos"
+  flat_package: true
+  proto2_closed_enums: true
+};
+message ClosedEnumMap {
+  enum Value { ZERO = 0; ONE = 1; }
+  map<string, Value> entries = 1;
+}

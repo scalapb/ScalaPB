@@ -8,6 +8,7 @@ import com.google.protobuf_test_messages.proto3.test_messages_proto3
 import com.google.protobuf_test_messages.editions.proto2.test_messages_proto2_editions
 import com.google.protobuf_test_messages.editions.proto3.test_messages_proto3_editions
 import com.google.protobuf_test_messages.edition2023.test_messages_edition2023
+import com.google.protobuf_test_messages.editions.test_messages_edition2026
 import scala.util.Try
 import scala.util.control.NonFatal
 import scalapb._
@@ -68,6 +69,7 @@ object ConformanceScala {
     .addMessage[test_messages_proto2_editions.TestAllTypesProto2]
     .addMessage[test_messages_proto3_editions.TestAllTypesProto3]
     .addMessage[test_messages_edition2023.TestAllTypesEdition2023]
+    .addMessage[test_messages_edition2026.TestAllTypesEdition2026]
 
   val JsonParser = JsonFormat.parser.withTypeRegistry(typeRegistry)
 
@@ -84,6 +86,7 @@ object ConformanceScala {
     .addMessage(test_messages_proto2_editions.TestAllTypesProto2)
     .addMessage(test_messages_proto3_editions.TestAllTypesProto3)
     .addMessage(test_messages_edition2023.TestAllTypesEdition2023)
+    .addMessage(test_messages_edition2026.TestAllTypesEdition2026)
 
   def jsonParser(request: ConformanceRequest): scalapb.json4s.Parser = {
     if (request.testCategory.isJsonIgnoreUnknownParsingTest) IgnoringJsonParser
@@ -188,6 +191,8 @@ object ConformanceScala {
         handleTestTyped[test_messages_proto3_editions.TestAllTypesProto3](request)
       case "protobuf_test_messages.editions.TestAllTypesEdition2023" =>
         handleTestTyped[test_messages_edition2023.TestAllTypesEdition2023](request)
+      case "protobuf_test_messages.editions.TestAllTypesEdition2026" =>
+        handleTestTyped[test_messages_edition2026.TestAllTypesEdition2026](request)
       case "protobuf_test_messages.edition_unstable.TestAllTypesEditionUnstable" =>
         ConformanceResponse().withSkipped("Unstable editions are not supported")
       case name =>

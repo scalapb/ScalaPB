@@ -2,6 +2,7 @@ package scalapb.descriptors
 
 import com.google.protobuf.descriptor._
 import com.google.protobuf.descriptor.FeatureSet._
+import com.google.protobuf.util.json_enumvalue_options.JsonEnumvalueOptionsProto
 
 import annotation.tailrec
 
@@ -265,6 +266,10 @@ class EnumValueDescriptor private[descriptors] (
   def number = asProto.getNumber
 
   def name = asProto.getName
+
+  /** The custom ProtoJSON name, or the declared enum value name when no option is set. */
+  lazy val jsonName: String =
+    getOptions.extension(JsonEnumvalueOptionsProto.json).flatMap(_.string).getOrElse(name)
 
   def scalaName: String =
     asProto.getOptions

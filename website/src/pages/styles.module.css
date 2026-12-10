@@ -1,5 +1,5 @@
 .home {
-  padding: 4.5rem 0 0;
+  padding: 3rem 0 0;
 }
 
 .intro {
@@ -10,9 +10,20 @@
   margin-bottom: 3rem;
 }
 
+.heroLogo {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  margin: 0 0 1.5rem -0.5rem;
+}
+
+[data-theme='dark'] .heroLogo {
+  filter: brightness(1.6);
+}
+
 .intro h1 {
   margin: 0;
-  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
   line-height: 1.12;
   letter-spacing: -0.045em;
 }
@@ -43,8 +54,26 @@
 
 .generation {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 1.5rem;
+  grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr);
+  gap: 0 0.75rem;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.generationArrow {
+  align-self: center;
+  color: var(--ifm-color-primary);
+}
+
+.generationArrow svg {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .codePanel {
@@ -110,6 +139,22 @@
   line-height: 1.5;
 }
 
+.guideArt {
+  display: block;
+  width: min(100%, 15rem);
+  height: auto;
+  margin-bottom: 1.25rem;
+  color: var(--ifm-color-primary);
+}
+
+.artWash {
+  fill: var(--ifm-menu-color-background-active);
+}
+
+.artSurface {
+  fill: var(--ifm-background-color);
+}
+
 .moreGuides {
   margin: 1.5rem 0 0;
 }
@@ -168,6 +213,16 @@
   .usage,
   .guideGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .generation {
+    padding: 1rem;
+  }
+
+  .generationArrow {
+    justify-self: center;
+    margin: -0.25rem 0 0.75rem;
+    transform: rotate(90deg);
   }
 
   .intro {

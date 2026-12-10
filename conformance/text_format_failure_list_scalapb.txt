@@ -1,1 +1,1 @@
-# protobuf v36.2 text-format suite: no expected failures.
+# Protobuf v37.0 text-format suite: no expected failures.

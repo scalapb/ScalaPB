@@ -1,8 +1,10 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import CodeBlock from '@theme/CodeBlock';
 import styles from './styles.module.css';
+import GuideArt from '../components/GuideArt';
 
 const sponsors = ['andrew-selvia', 'bikaras'];
 
@@ -40,7 +42,11 @@ export default function Home() {
       <main className={styles.home}>
         <div className="container">
           <header className={styles.intro}>
-            <h1>Protocol buffers.<br />Scala case classes.</h1>
+            <div className={styles.heroIdentity}>
+              <img className={styles.heroLogo} src={useBaseUrl('/img/ScalaPB.png')}
+                width="1221" height="421" alt="ScalaPB" />
+              <h1>Protocol buffers.<br />Scala case classes.</h1>
+            </div>
             <div>
               <p className={styles.lead}>
                 ScalaPB turns your <code>.proto</code> files into Scala case
@@ -60,6 +66,11 @@ export default function Home() {
           <section aria-label="From a protocol buffer definition to Scala" className={styles.generation}>
             <div className={styles.codePanel}>
               <CodeBlock language="protobuf" title="person.proto">{schema}</CodeBlock>
+            </div>
+            <div className={styles.generationArrow} aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" focusable="false">
+                <path d="M8 24h30M27 13l11 11-11 11" />
+              </svg>
             </div>
             <div className={styles.codePanel}>
               <CodeBlock language="scala" title="Person.scala (simplified)">{generated}</CodeBlock>
@@ -90,6 +101,7 @@ export default function Home() {
             <h2 id="build-with-scalapb">Build with ScalaPB</h2>
             <div className={styles.guideGrid}>
               <div>
+                <GuideArt kind="grpc" />
                 <h3><Link to="/docs/grpc">Connect services with gRPC</Link></h3>
                 <p>
                   Generate clients and servers. Use Scala futures or integrations
@@ -97,6 +109,7 @@ export default function Home() {
                 </p>
               </div>
               <div>
+                <GuideArt kind="types" />
                 <h3><Link to="/docs/custom-types">Use your own types</Link></h3>
                 <p>
                   Map fields to domain types, choose collections, and share
@@ -104,10 +117,11 @@ export default function Home() {
                 </p>
               </div>
               <div>
-                <h3><Link to="/docs/scala.js">Share messages with Scala.js</Link></h3>
+                <GuideArt kind="platforms" />
+                <h3><Link to="/docs/generated-code">Share messages across platforms</Link></h3>
                 <p>
-                  Use the same message definitions in the browser, with Scala
-                  case classes, lenses and binary serialization.
+                  Reuse your message definitions and Scala code across JVM, Scala.js
+                  and Scala Native, with case classes, lenses and binary serialization.
                 </p>
               </div>
             </div>
