@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # Keep the runner and vendored schemas on the same release (see README.md).
-PROTOBUF_VERSION=36.2
-PROTOBUF_SHA256=7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530
+PROTOBUF_VERSION=37.0
+PROTOBUF_SHA256=4183b5142e70e8be782db7dcb63b97b6ae2e7583800d850c50d11d40ddf0f58f
 export USE_BAZEL_VERSION=8.6.0
 runner_dir=${CONFORMANCE_RUNNER_DIR:-/tmp/conformance-test-runner}
 work_dir=$(mktemp -d)

@@ -4,11 +4,25 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
+- Upgrade protoc and protobuf-java to 4.37.0 and align the vendored schemas
+  and conformance runner with Protobuf v37.0.
+- Bundle the ProtoJSON option schemas and expose custom enum value names through
+  `EnumValueDescriptor.jsonName`.
+- Restore the homepage hero logo and sponsor acknowledgments, and illustrate gRPC,
+  custom types, and shared Scala code across JVM, Scala.js and Scala Native.
+- Refresh the website with a code-focused homepage, more readable documentation,
+  accessible teal link colors, and consistent light and dark themes. Upgrade
+  Docusaurus to 3.10.2 and serve fonts locally.
+- Serialize maps with built-in key/value types directly, avoiding temporary map-entry messages. Regenerate sources to enable this optimization.
 - Avoid intermediate size collections when computing the serialized size of unknown fields.
+- Refresh documentation examples, proto3 presence guidance and migration instructions;
+  organize customization guides and preserve links to moved sections.
 - Include missing required-field names in binary parse errors, including fields required through auxiliary ScalaPB options.
 - Suppress deprecation warnings inside generated code for deprecated proto fields,
   including Java conversions, and mark their generated lenses as deprecated (#1589).
   Regenerate sources to enable this fix.
+
+- Parse closed-enum maps with built-in key/value types in one pass, retaining rejected payloads without constructing accepted entry messages. Custom mappings retain their per-occurrence validation. Regenerate sources to enable this optimization.
 
 - Avoid descriptor object and output filename collisions with renamed messages,
   including a message named `Option` in `option.proto` (#1462).
@@ -40,6 +54,8 @@ Maintenance branches mirror the corresponding entries from this file.
 - Ignore explicitly reserved field names when parsing protobuf text format.
 
 - Implement gRPC `Drainable` in `ProtoInputStream` to avoid intermediate copying while correctly consuming the stream (#2055).
+
+- Share one generated parser between fresh parsing and message merging, avoiding serialization/reparse amplification without duplicating the tag loop. Merge fragments can reuse required fields from the existing message. The private parser uses a typed optional seed for both ordinary messages and value classes. Regenerate sources to enable this optimization.
 
 - Add message-level `sealed_oneof_style` (`INFER`, `WITH_EMPTY`, `OPTIONAL`) to
   enable sealed oneofs without renaming protobuf oneofs. Existing name-based

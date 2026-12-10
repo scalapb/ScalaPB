@@ -12,10 +12,12 @@ final case class PreprocessorOutput(
     private[this] var __serializedSizeMemoized: _root_.scala.Int = 0
     private[this] def __computeSerializedSize(): _root_.scala.Int = {
       var __size = 0
-      optionsByFile.foreach { __item =>
-        val __value = _root_.scalapb.options.PreprocessorOutput._typemapper_optionsByFile.toBase(__item)
-        __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
-      }
+      optionsByFile.foreach { __entry =>
+        var __entrySize = 0
+        __entrySize += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(1, __entry._1)
+        __entrySize += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__entry._2.serializedSize) + __entry._2.serializedSize
+        __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__entrySize) + __entrySize
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -29,11 +31,16 @@ final case class PreprocessorOutput(
       
     }
     def writeTo(`_output__`: _root_.com.google.protobuf.CodedOutputStream): _root_.scala.Unit = {
-      optionsByFile.foreach { __v =>
-        val __m = _root_.scalapb.options.PreprocessorOutput._typemapper_optionsByFile.toBase(__v)
+      optionsByFile.foreach { __entry =>
+        var __entrySize = 0
+        __entrySize += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(1, __entry._1)
+        __entrySize += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__entry._2.serializedSize) + __entry._2.serializedSize
         _output__.writeTag(1, 2)
-        _output__.writeUInt32NoTag(__m.serializedSize)
-        __m.writeTo(_output__)
+        _output__.writeUInt32NoTag(__entrySize)
+        _output__.writeString(1, __entry._1)
+        _output__.writeTag(2, 2)
+        _output__.writeUInt32NoTag(__entry._2.serializedSize)
+        __entry._2.writeTo(_output__)
       };
       unknownFields.writeTo(_output__)
     }
@@ -61,9 +68,11 @@ final case class PreprocessorOutput(
 
 object PreprocessorOutput extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.PreprocessorOutput] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.PreprocessorOutput] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput = {
-    val __optionsByFile: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions]] = _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.scalapb.options.PreprocessorOutput, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.options.PreprocessorOutput]): _root_.scalapb.options.PreprocessorOutput = {
+    val __optionsByFile: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions]] = if (_base__.isEmpty) _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions] else _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.scalapb.options.ScalaPbOptions] ++= _base__.get.optionsByFile
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -180,10 +189,12 @@ object PreprocessorOutput extends scalapb.GeneratedMessageCompanion[_root_.scala
   
   object OptionsByFileEntry extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry = {
-      var __key: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      var __value: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions] = _root_.scala.None
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry]): _root_.scalapb.options.PreprocessorOutput.OptionsByFileEntry = {
+      var __key: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.key
+      var __value: _root_.scala.Option[_root_.scalapb.options.ScalaPbOptions] = if (_base__.isEmpty) _root_.scala.None else _base__.get.value
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

@@ -30,10 +30,14 @@ final case class Struct(
     private[this] var __serializedSizeMemoized: _root_.scala.Int = 0
     private[this] def __computeSerializedSize(): _root_.scala.Int = {
       var __size = 0
-      fields.foreach { __item =>
-        val __value = _root_.com.google.protobuf.struct.Struct._typemapper_fields.toBase(__item)
-        __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__value.serializedSize) + __value.serializedSize
-      }
+      fields.foreach { __entry =>
+        var __entrySize = 0
+        if (!__entry._1.isEmpty) {
+          __entrySize += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(1, __entry._1)
+        }
+        __entrySize += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__entry._2.serializedSize) + __entry._2.serializedSize
+        __size += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__entrySize) + __entrySize
+      };
       __size += unknownFields.serializedSize
       __size
     }
@@ -47,11 +51,20 @@ final case class Struct(
       
     }
     def writeTo(`_output__`: _root_.com.google.protobuf.CodedOutputStream): _root_.scala.Unit = {
-      fields.foreach { __v =>
-        val __m = _root_.com.google.protobuf.struct.Struct._typemapper_fields.toBase(__v)
+      fields.foreach { __entry =>
+        var __entrySize = 0
+        if (!__entry._1.isEmpty) {
+          __entrySize += _root_.com.google.protobuf.CodedOutputStream.computeStringSize(1, __entry._1)
+        }
+        __entrySize += 1 + _root_.com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(__entry._2.serializedSize) + __entry._2.serializedSize
         _output__.writeTag(1, 2)
-        _output__.writeUInt32NoTag(__m.serializedSize)
-        __m.writeTo(_output__)
+        _output__.writeUInt32NoTag(__entrySize)
+        if (!__entry._1.isEmpty) {
+          _output__.writeString(1, __entry._1)
+        };
+        _output__.writeTag(2, 2)
+        _output__.writeUInt32NoTag(__entry._2.serializedSize)
+        __entry._2.writeTo(_output__)
       };
       unknownFields.writeTo(_output__)
     }
@@ -94,9 +107,11 @@ object Struct extends scalapb.GeneratedMessageCompanion[_root_.com.google.protob
     fields = javaPbSource.getFieldsMap.asScala.iterator.map(__pv => (__pv._1, _root_.com.google.protobuf.struct.Value.fromJavaProto(__pv._2))).toMap,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.Struct = {
-    val __fields: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.com.google.protobuf.struct.Value), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.com.google.protobuf.struct.Value]] = _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.com.google.protobuf.struct.Value]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.Struct = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.com.google.protobuf.struct.Struct, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.Struct = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.struct.Struct]): _root_.com.google.protobuf.struct.Struct = {
+    val __fields: _root_.scala.collection.mutable.Builder[(_root_.scala.Predef.String, _root_.com.google.protobuf.struct.Value), _root_.scala.collection.immutable.Map[_root_.scala.Predef.String, _root_.com.google.protobuf.struct.Value]] = if (_base__.isEmpty) _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.com.google.protobuf.struct.Value] else _root_.scala.collection.immutable.Map.newBuilder[_root_.scala.Predef.String, _root_.com.google.protobuf.struct.Value] ++= _base__.get.fields
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -219,10 +234,12 @@ object Struct extends scalapb.GeneratedMessageCompanion[_root_.com.google.protob
   
   object FieldsEntry extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.struct.Struct.FieldsEntry] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.struct.Struct.FieldsEntry] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.Struct.FieldsEntry = {
-      var __key: _root_.scala.Predef.String = ""
-      var __value: _root_.scala.Option[_root_.com.google.protobuf.struct.Value] = _root_.scala.None
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.Struct.FieldsEntry = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.com.google.protobuf.struct.Struct.FieldsEntry, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.Struct.FieldsEntry = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.struct.Struct.FieldsEntry]): _root_.com.google.protobuf.struct.Struct.FieldsEntry = {
+      var __key: _root_.scala.Predef.String = if (_base__.isEmpty) "" else _base__.get.key
+      var __value: _root_.scala.Option[_root_.com.google.protobuf.struct.Value] = if (_base__.isEmpty) _root_.scala.None else _base__.get.value
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

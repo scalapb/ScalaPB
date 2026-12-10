@@ -1,77 +1,245 @@
-/* stylelint-disable docusaurus/copyright-header */
-
-.heroBanner {
-  padding: 4rem 0 8rem;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  background: white;
+.home {
+  padding: 3rem 0 0;
 }
 
-.heroWave {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100px;
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.heroLogo {
   display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  margin: 0 0 1.5rem -0.5rem;
 }
 
-@media screen and (max-width: 966px) {
-  .heroWave {
-    display: none;
+[data-theme='dark'] .heroLogo {
+  filter: brightness(1.6);
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.lead {
+  max-width: 46ch;
+  margin-bottom: 1.5rem;
+  color: var(--scalapb-text-secondary);
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.actions :global(.button) {
+  padding: 0.8rem 1.3rem;
+}
+
+.secondaryAction {
+  padding: 0.5rem 0;
+  font-weight: 600;
+}
+
+.generation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr);
+  gap: 0 0.75rem;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.generationArrow {
+  align-self: center;
+  color: var(--ifm-color-primary);
+}
+
+.generationArrow svg {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.codePanel {
+  min-width: 0;
+}
+
+.codePanel > div {
+  height: calc(100% - 1rem);
+}
+
+.exampleNote {
+  grid-column: 1 / -1;
+  margin: 0.25rem 0 0;
+  color: var(--scalapb-text-secondary);
+  font-size: 0.95rem;
+}
+
+.usage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+  padding: 4rem 0;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--scalapb-border);
+}
+
+.usageIntro {
+  max-width: 46ch;
+}
+
+.usageIntro h2 {
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+}
+
+.usageIntro p,
+.guideGrid p {
+  color: var(--scalapb-text-secondary);
+}
+
+.usage > div {
+  min-width: 0;
+}
+
+.guides {
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid var(--scalapb-border);
+}
+
+.guides h2 {
+  margin-bottom: 1.75rem;
+}
+
+.guideGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.guideGrid h3 {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.guideArt {
+  display: block;
+  width: min(100%, 15rem);
+  height: auto;
+  margin-bottom: 1.25rem;
+  color: var(--ifm-color-primary);
+}
+
+.artWash {
+  fill: var(--ifm-menu-color-background-active);
+}
+
+.artSurface {
+  fill: var(--ifm-background-color);
+}
+
+.moreGuides {
+  margin: 1.5rem 0 0;
+}
+
+.support {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--scalapb-border);
+  font-size: 0.95rem;
+}
+
+.support p {
+  margin: 0;
+  color: var(--scalapb-text-secondary);
+}
+
+.support h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.sponsorList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.support a {
+  font-weight: 600;
+}
+
+@media (max-width: 996px) {
+  .home {
+    padding-top: 2.5rem;
+  }
+
+  .intro {
+    gap: 2rem;
+  }
+
+  .usage {
+    gap: 1.5rem;
   }
 }
 
-@media screen and (max-width: 966px) {
-  .heroBanner {
-    padding: 2rem;
+@media (max-width: 700px) {
+  .intro,
+  .generation,
+  .usage,
+  .guideGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
-}
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  .generation {
+    padding: 1rem;
+  }
 
-.features {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
-  width: 100%;
-  text-align: center;
-}
+  .generationArrow {
+    justify-self: center;
+    margin: -0.25rem 0 0.75rem;
+    transform: rotate(90deg);
+  }
 
-.featureImage {
-  height: 200px;
-  width: 200px;
-}
+  .intro {
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
 
-.indexCtasGetStartedButton {
-  border: 1px solid var(--ifm-color-primary);
-  display: inline-block;
-  line-height: 1.2em;
-  text-decoration: none !important;
-  text-transform: uppercase;
-  transition: background 0.3s, color 0.3s;
-  border-radius: 8px;
-  border-width: 2px;
-  color: black;
-  font-size: 24px;
-  font-weight: bold;
-  padding: 18px 36px;
-}
+  .usage {
+    padding: 2.5rem 0;
+    margin-top: 2rem;
+  }
 
-.sponsors {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
-  width: 100%;
-  text-align: center;
-  background: #f0f0f0;
-}
+  .guideGrid {
+    gap: 0.75rem;
+  }
 
-.sponsor a {
-  color: #333;
+  .guides {
+    padding-bottom: 2rem;
+  }
 }

@@ -224,19 +224,21 @@ final case class FieldOptions(
 
 object FieldOptions extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.FieldOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.FieldOptions] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.FieldOptions = {
-    var __type: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __scalaName: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __collectionType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __collection: _root_.scala.Option[_root_.scalapb.options.Collection] = _root_.scala.None
-    var __keyType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __valueType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    val __annotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var __mapType: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __noDefaultValueInConstructor: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __noBox: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __required: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.FieldOptions = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.scalapb.options.FieldOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.FieldOptions = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.options.FieldOptions]): _root_.scalapb.options.FieldOptions = {
+    var __type: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.`type`
+    var __scalaName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.scalaName
+    var __collectionType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.collectionType
+    var __collection: _root_.scala.Option[_root_.scalapb.options.Collection] = if (_base__.isEmpty) _root_.scala.None else _base__.get.collection
+    var __keyType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.keyType
+    var __valueType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.valueType
+    val __annotations: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.get.annotations
+    var __mapType: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.mapType
+    var __noDefaultValueInConstructor: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.noDefaultValueInConstructor
+    var __noBox: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.noBox
+    var __required: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.required
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

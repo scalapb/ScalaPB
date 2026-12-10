@@ -1,4 +1,4 @@
-const {themes: prismThemes} = require('prism-react-renderer');
+const prismThemes = require('./prismThemes');
 
 module.exports = {
   title: 'ScalaPB',
@@ -15,6 +15,8 @@ module.exports = {
   organizationName: 'scalapb', // Usually your GitHub org/user name.
   projectName: 'scalapb.github.io',
   themeConfig: {
+    colorMode: {respectPrefersColorScheme: true},
+    docs: {sidebar: {hideable: true}},
     image: 'https://scalapb.github.io/img/scalapb-social-light.png',
     navbar: {
       logo: {
@@ -26,6 +28,11 @@ module.exports = {
           to: 'docs/',
           activeBasePath: 'docs',
           label: 'Docs',
+          position: 'left',
+        },
+        {
+          href: 'https://scalapb.github.io/api/scalapb',
+          label: 'API',
           position: 'left',
         },
         {
@@ -63,10 +70,6 @@ module.exports = {
               href: 'https://stackoverflow.com/questions/tagged/scalapb',
             },
             {
-              label: 'Gitter',
-              href: 'https://gitter.im/ScalaPB/community',
-            },
-            {
               label: 'Google Groups',
               href: 'https://groups.google.com/g/scalapb',
             },
@@ -86,8 +89,8 @@ module.exports = {
     },
     prism: {
       additionalLanguages: ['java', 'scala', 'protobuf'],
-      theme: prismThemes.nightOwlLight,
-      darkTheme: prismThemes.dracula,
+      theme: prismThemes.light,
+      darkTheme: prismThemes.dark,
     },
   },
   presets: [
@@ -96,11 +99,10 @@ module.exports = {
       {
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
-          // mdoc generates to website/docs. The edit url makes it point at
-          // the
+          // Read the documentation rendered by docs/mdoc.
           path: '../docs/target/mdoc',
-          // editUrl:
-          //   'https://github.com/scalapb/ScalaPB/edit/master/docs/',
+          editUrl: ({docPath}) =>
+            `https://github.com/scalapb/ScalaPB/edit/master/docs/src/main/markdown/${docPath}`,
         },
         blog: false,
         theme: {

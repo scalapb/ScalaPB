@@ -3,64 +3,47 @@ title: "Upgrade guide"
 sidebar_label: "Upgrading"
 ---
 
+## Before upgrading
+
+Upgrade the code generator and runtime together. Check that integrations such as
+[JSON](json.md), [Spark](sparksql.md), [validation](validation.md) and
+[Common Protos](common-protos.md) support the ScalaPB release line you select.
+
+Regenerate your Scala sources after changing the generator version. For managed
+sources, run `sbt clean compile`. If you check generated sources into your project,
+regenerate those files too; `sbt clean` does not remove them.
+
+The [changelog](https://github.com/scalapb/ScalaPB/blob/master/CHANGELOG.md)
+lists changes for each release, including maintenance releases and prereleases.
+
+## Migrating to ScalaPB 1.x
+
+ScalaPB 1.x is currently a prerelease line. Review the notes for the particular
+version you are adopting, especially when upgrading between alpha releases.
+
+* **Scala 3 sources:** `scala3Sources = true` now generates Scala 3-only syntax,
+  including named `given` definitions. This output no longer compiles on Scala 2
+  with `-Xsource:3`. When cross-building, enable the option only for Scala 3.
+  Imports of generated contextual instances may need `.given` or an explicit
+  named import. See [Scala 3 settings](sbt-settings.md#scala-3-wildcard-syntax).
+* **Lenses:** regenerate all sources and recompile dependent code. The generated
+  lens base is now `scalapb.lenses.ObjectLens` on both Scala 2 and Scala 3. It is
+  abstract; replace direct `new ObjectLens(lens)` calls with
+  `new ObjectLens(lens) {}` or a named subclass.
+* **Text format:** printing omits implicit scalar defaults and empty optional
+  unboxed messages. Explicitly present defaults are preserved. If you compare
+  text output in tests, review the expected output. See [text format](generated-code.md#ascii-representation).
+* **Editions:** follow the [Editions guide](editions.md) for supported versions,
+  schema features and differences from legacy proto2 behavior.
+* **JavaScript and Native:** the runtime's deprecated `ByteString.bytes` returns
+  a copy. Use `toByteArray()`; code that needs a stable path should first assign
+  the result to a local `val`.
+
 ## Migrating to ScalaPB 0.7.x
 
-From version 0.7.0 and onwards, ScalaPB artifacts are published under the `com.thesamet.scalapb` group id instead of the com.trueaccord.scalapb group id.
-
-In addition, all classes in the `com.trueaccord.scalapb` are moved to the `scalapb` top-level
-package. During 0.7.x, we will keep type aliases and references in the original `com.trueaccord.scalapb`
-location so you may get deprecation warnings, but your code is unlikely to break.
-
-You will need to "sbt clean" and "sbt compile" again, to make sure the old generated classes
-are removed and new ones are generated. The generated code should not yield any deprecation warnings.
-
-Since the artifact name has changed, you will need to make sure all your other ScalaPB
-dependencies, such as `scalapb-json4s` and `sparksql-scalapb`, are updated to 0.7.x. Otherwise,
-they will pull an additional copy of ScalaPB from the old group id name.
+See the [legacy upgrade guide](legacy-upgrading.md#migrating-to-scalapb-07x)
+for the move from `com.trueaccord.scalapb` to `com.thesamet.scalapb`.
 
 ## Migrating from sbt-scalapb to sbt-protoc
 
-In `project/scalapb.proto` or `project/plugins.proto`, remove the library
-dependency on `sbt-scalapb`.
-
-**Add** `sbt-protoc` plugin:
-
-    addSbtPlugin("com.thesamet" % "sbt-protoc" % "@sbt_protoc@")
-
-If you had a dependency on `protoc-jar` it can be removed, since it is now
-provided through `sbt-protoc`.
-
-In `build.sbt`:
-
-**Remove** this line:
-
-    import com.trueaccord.scalapb.{ScalaPbPlugin => PB}
-
-**Remove** this line:
-
-    PB.protobufSettings
-
-If you set up `protoc-jar`, you can also **remove** this setting, since this
-is the default:
-
-    PB.runProtoc in PB.protobufConfig := (args =>
-      com.github.os72.protocjar.Protoc.runProtoc("-v300" +: args.toArray))
-
-**Add** a value to `gen.targets`:
-
-    Compile / PB.targets := Seq(
-      scalapb.gen() -> (Compile / sourceManaged).value
-    )
-
-If you need Java Conversions, flat packages, etc see
-[ScalaPB SBT Settings](sbt-settings.md).
-
-If you are using files like `scalapb.proto` and Google's well-known proto
-change the library dependency from:
-
-    "com.trueaccord.scalapb" %% "scalapb-runtime" % "@scalapb@" % PB.protobufConfig
-
-to:
-
-    "com.thesamet.scalapb" %% "scalapb-runtime" % scalapb.compiler.Version.scalapbVersion % "protobuf"
-
+See the [legacy sbt plugin migration](legacy-upgrading.md#migrating-from-sbt-scalapb-to-sbt-protoc).

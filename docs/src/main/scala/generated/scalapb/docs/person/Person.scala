@@ -101,11 +101,13 @@ final case class Person(
 
 object Person extends scalapb.GeneratedMessageCompanion[_root_.scalapb.docs.person.Person] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.docs.person.Person] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person = {
-    var __name: _root_.scala.Predef.String = ""
-    var __age: _root_.scala.Int = 0
-    val __addresses: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.scalapb.docs.person.Person, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.docs.person.Person]): _root_.scalapb.docs.person.Person = {
+    var __name: _root_.scala.Predef.String = if (_base__.isEmpty) "" else _base__.get.name
+    var __age: _root_.scala.Int = if (_base__.isEmpty) 0 else _base__.get.age
+    val __addresses: _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scalapb.docs.person.Person.Address] ++= _base__.get.addresses
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -300,11 +302,13 @@ object Person extends scalapb.GeneratedMessageCompanion[_root_.scalapb.docs.pers
   
   object Address extends scalapb.GeneratedMessageCompanion[_root_.scalapb.docs.person.Person.Address] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.docs.person.Person.Address] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person.Address = {
-      var __addressType: _root_.scalapb.docs.person.Person.AddressType = _root_.scalapb.docs.person.Person.AddressType.HOME
-      var __street: _root_.scala.Predef.String = ""
-      var __city: _root_.scala.Predef.String = ""
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person.Address = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.scalapb.docs.person.Person.Address, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.docs.person.Person.Address = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.docs.person.Person.Address]): _root_.scalapb.docs.person.Person.Address = {
+      var __addressType: _root_.scalapb.docs.person.Person.AddressType = if (_base__.isEmpty) _root_.scalapb.docs.person.Person.AddressType.HOME else _base__.get.addressType
+      var __street: _root_.scala.Predef.String = if (_base__.isEmpty) "" else _base__.get.street
+      var __city: _root_.scala.Predef.String = if (_base__.isEmpty) "" else _base__.get.city
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()
