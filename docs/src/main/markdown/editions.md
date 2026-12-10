@@ -41,7 +41,7 @@ See [installation](installation.md) for build configuration.
 | 2024 | 32.0 | Option imports, naming and visibility rules, and new Java naming options. |
 | 2026 | 36.0 | Stricter visibility, naming and structure limits, with compatibility overrides. |
 
-ScalaPB's toolchain uses protobuf **36.2**, including protoc, protobuf-java and
+ScalaPB's toolchain uses protobuf **37.0**, including protoc, protobuf-java and
 its bundled descriptors. The minimum versions in the table indicate when
 upstream protoc added each edition's syntax. Generated Java code still requires
 a compatible protobuf-java runtime; see the upstream

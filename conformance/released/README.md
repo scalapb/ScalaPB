@@ -13,12 +13,16 @@ CONFORMANCE_JAR="$PWD/conformance/released/target/scala-2.13/conformance.jar" \
   CONFORMANCE_OUTPUT_DIR=target/released-conformance conformance/run.sh
 ```
 
-The runner enables recommended tests and the maximum supported stable edition,
-2026. The pinned v36.2 runner supplies actual 2023 and migration fixtures; higher
-edition switches do not add 2024/2026 fixtures. This build also compiles and runs
-the actual Edition 2024/2026 e2e-json fixtures against the artifact pair, alongside
-the lazy-string JSON tests. The parent build has additional Java-interoperability
-suites. Expected failures and unstable skips remain explicit.
+The v37.0 runner enables recommended tests through Edition 2026. Build it with
+`conformance/build_test_runner.sh` before running the verifier. The standalone
+build uses protoc 4.36.2 with the default artifact pair and also runs the Edition
+2024/2026 e2e-json and lazy-string JSON tests. The parent build has additional
+Java-interoperability suites.
+
+The default ScalaPB 1.0.0-alpha.8 pair predates fixes for mixed-wire unknown
+fields, reserved names, expanded Any URLs and scalar text extensions. Against
+current expectations, it reports four additional binary failures and 52
+additional text failures with either the v36.2 or v37.0 runner.
 
 Before publication, bootstrap the pair by locally publishing ScalaPB lenses and
 runtime for 2.12/2.13/3 and compilerplugin for 2.12, with

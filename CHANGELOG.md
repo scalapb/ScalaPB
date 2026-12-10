@@ -4,6 +4,8 @@ This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
 ## [1.0.0] (Not yet released)
+- Upgrade protoc and protobuf-java to 4.37.0 and align the vendored schemas
+  and conformance runner with Protobuf v37.0.
 - Restore the homepage hero logo and sponsor acknowledgments, and illustrate gRPC,
   custom types, and shared Scala code across JVM, Scala.js and Scala Native.
 - Refresh the website with a code-focused homepage, more readable documentation,
