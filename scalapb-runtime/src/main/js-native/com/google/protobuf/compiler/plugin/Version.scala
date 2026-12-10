@@ -106,12 +106,14 @@ final case class Version(
 
 object Version extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.compiler.plugin.Version] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.compiler.plugin.Version] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.Version = {
-    var __major: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __minor: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __patch: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __suffix: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.Version = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.com.google.protobuf.compiler.plugin.Version, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.Version = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.compiler.plugin.Version]): _root_.com.google.protobuf.compiler.plugin.Version = {
+    var __major: _root_.scala.Option[_root_.scala.Int] = if (_base__.isEmpty) _root_.scala.None else _base__.get.major
+    var __minor: _root_.scala.Option[_root_.scala.Int] = if (_base__.isEmpty) _root_.scala.None else _base__.get.minor
+    var __patch: _root_.scala.Option[_root_.scala.Int] = if (_base__.isEmpty) _root_.scala.None else _base__.get.patch
+    var __suffix: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.suffix
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

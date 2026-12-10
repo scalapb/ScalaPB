@@ -144,13 +144,15 @@ final case class EnumOptions(
 @scala.annotation.nowarn("cat=deprecation")
 object EnumOptions extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.EnumOptions] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.EnumOptions] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumOptions = {
-    var __allowAlias: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __deprecated: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __deprecatedLegacyJsonFieldConflicts: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var __features: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = _root_.scala.None
-    val __uninterpretedOption: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumOptions = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.EnumOptions, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.EnumOptions = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.EnumOptions]): _root_.com.google.protobuf.descriptor.EnumOptions = {
+    var __allowAlias: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.allowAlias
+    var __deprecated: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.deprecated
+    var __deprecatedLegacyJsonFieldConflicts: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.deprecatedLegacyJsonFieldConflicts
+    var __features: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FeatureSet] = if (_base__.isEmpty) _root_.scala.None else _base__.get.features
+    val __uninterpretedOption: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.UninterpretedOption] ++= _base__.get.uninterpretedOption
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

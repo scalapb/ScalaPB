@@ -102,6 +102,12 @@ lazy val runtime = (projectMatrix in file("scalapb-runtime"))
         PB.gens.java(versions.protobuf) -> (Compile / sourceManaged).value
       ),
       Compile / unmanagedSourceDirectories += (Compile / scalaSource).value.getParentFile / "jvm-native",
+      Compile / packageBin / mappings ++= {
+        val protoRoot = (LocalRootProject / baseDirectory).value / "third_party"
+        val converter = fileConverter.value
+        Seq("google/protobuf/json_options.proto", "google/protobuf/json_enumvalue_options.proto")
+          .map(name => converter.toVirtualFile((protoRoot / name).toPath) -> name)
+      },
       Compile / PB.protoSources := Seq(
         (LocalRootProject / baseDirectory).value / "protobuf"
       )
@@ -516,13 +522,15 @@ lazy val conformance = (projectMatrix in file("conformance"))
   )
   .settings(
     Compile / PB.protoSources += (LocalRootProject / baseDirectory).value / "conformance" / "upstream" / "editions",
+    Compile / PB.includePaths += (LocalRootProject / baseDirectory).value / "third_party",
     Compile / PB.targets := Seq(
       genModule("scalapb.ScalaPbCodeGenerator$") -> (Compile / sourceManaged).value,
       PB.gens.java(versions.protobuf)            -> (Compile / sourceManaged).value
     ),
     codeGenClasspath := (compilerPluginJVM2_13 / Compile / fullClasspath).value,
     libraryDependencies ++= Seq(
-      munit.value              % Test,
+      munit.value % Test,
+      protobufJavaUtil,
       ("com.thesamet.scalapb" %% "scalapb-json4s" % versions.scalapbJson4s).exclude(
         "com.thesamet.scalapb",
         "scalapb-runtime_2.13"
@@ -627,13 +635,16 @@ lazy val benchmarkCompiler = (project in file("benchmarks/compiler"))
     libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % benchmarkBaselineVersion
   )
 
+// protoc 37 Java output requires descriptor helpers absent from the released ScalaPB runtime.
+val benchmarkProtocVersion = "4.36.2"
+
 lazy val benchmarkSettings = Seq(
-  publish / skip             := true,
-  Compile / PB.protocVersion := protobufCompilerVersion,
+  publish / skip   := true,
+  PB.protocVersion := benchmarkProtocVersion,
   // Use the same schema for both generators. Older generators ignore unknown ScalaPB options.
   Compile / PB.includePaths += (LocalRootProject / baseDirectory).value / "protobuf",
   Compile / PB.targets := Seq(
-    PB.gens.java(protobufCompilerVersion)      -> (Compile / sourceManaged).value,
+    PB.gens.java(benchmarkProtocVersion)       -> (Compile / sourceManaged).value,
     genModule("scalapb.ScalaPbCodeGenerator$") -> (Compile / sourceManaged).value
   ),
   libraryDependencies ++= Seq(protobufJava, protobufJava % "protobuf"),

@@ -17,11 +17,12 @@ class ConformanceScalaSpec extends FunSuite {
     assertEquals(FailureSet.parseFrom(response.getProtobufPayload.toByteArray), FailureSet())
   }
 
-  test("stable Edition 2023 fixtures execute while unstable editions remain skipped") {
+  test("stable Editions fixtures execute while unstable editions remain skipped") {
     Seq(
       "protobuf_test_messages.editions.proto2.TestAllTypesProto2",
       "protobuf_test_messages.editions.proto3.TestAllTypesProto3",
-      "protobuf_test_messages.editions.TestAllTypesEdition2023"
+      "protobuf_test_messages.editions.TestAllTypesEdition2023",
+      "protobuf_test_messages.editions.TestAllTypesEdition2026"
     ).foreach { name =>
       assert(
         ConformanceScala.handleTest(request(name, Array.emptyByteArray)).result.isProtobufPayload

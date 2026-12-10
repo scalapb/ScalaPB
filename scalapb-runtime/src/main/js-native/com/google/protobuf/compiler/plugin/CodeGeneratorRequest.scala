@@ -158,13 +158,15 @@ final case class CodeGeneratorRequest(
 
 object CodeGeneratorRequest extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest = {
-    val __fileToGenerate: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-    var __parameter: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    val __protoFile: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto]
-    val __sourceFileDescriptors: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto]
-    var __compilerVersion: _root_.scala.Option[_root_.com.google.protobuf.compiler.plugin.Version] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest]): _root_.com.google.protobuf.compiler.plugin.CodeGeneratorRequest = {
+    val __fileToGenerate: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.get.fileToGenerate
+    var __parameter: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.parameter
+    val __protoFile: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] ++= _base__.get.protoFile
+    val __sourceFileDescriptors: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.FileDescriptorProto] ++= _base__.get.sourceFileDescriptors
+    var __compilerVersion: _root_.scala.Option[_root_.com.google.protobuf.compiler.plugin.Version] = if (_base__.isEmpty) _root_.scala.None else _base__.get.compilerVersion
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

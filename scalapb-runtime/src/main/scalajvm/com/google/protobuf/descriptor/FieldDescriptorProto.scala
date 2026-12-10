@@ -282,19 +282,21 @@ object FieldDescriptorProto extends scalapb.GeneratedMessageCompanion[_root_.com
     proto3Optional = if (javaPbSource.hasProto3Optional) Some(javaPbSource.getProto3Optional.booleanValue) else _root_.scala.None,
     unknownFields = _root_.scalapb.JavaUnknownFields.fromJava(javaPbSource.getUnknownFields)
   )
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldDescriptorProto = {
-    var __name: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __number: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __label: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Label] = _root_.scala.None
-    var __type: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Type] = _root_.scala.None
-    var __typeName: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __extendee: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __defaultValue: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __oneofIndex: _root_.scala.Option[_root_.scala.Int] = _root_.scala.None
-    var __jsonName: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions] = _root_.scala.None
-    var __proto3Optional: _root_.scala.Option[_root_.scala.Boolean] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldDescriptorProto = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.FieldDescriptorProto, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.FieldDescriptorProto = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto]): _root_.com.google.protobuf.descriptor.FieldDescriptorProto = {
+    var __name: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.name
+    var __number: _root_.scala.Option[_root_.scala.Int] = if (_base__.isEmpty) _root_.scala.None else _base__.get.number
+    var __label: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Label] = if (_base__.isEmpty) _root_.scala.None else _base__.get.label
+    var __type: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto.Type] = if (_base__.isEmpty) _root_.scala.None else _base__.get.`type`
+    var __typeName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.typeName
+    var __extendee: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.extendee
+    var __defaultValue: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.defaultValue
+    var __oneofIndex: _root_.scala.Option[_root_.scala.Int] = if (_base__.isEmpty) _root_.scala.None else _base__.get.oneofIndex
+    var __jsonName: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.jsonName
+    var __options: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions] = if (_base__.isEmpty) _root_.scala.None else _base__.get.options
+    var __proto3Optional: _root_.scala.Option[_root_.scala.Boolean] = if (_base__.isEmpty) _root_.scala.None else _base__.get.proto3Optional
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

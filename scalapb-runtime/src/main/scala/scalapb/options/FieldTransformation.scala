@@ -90,11 +90,13 @@ final case class FieldTransformation(
 
 object FieldTransformation extends scalapb.GeneratedMessageCompanion[_root_.scalapb.options.FieldTransformation] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.scalapb.options.FieldTransformation] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.FieldTransformation = {
-    var __when: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] = _root_.scala.None
-    var __matchType: _root_.scala.Option[_root_.scalapb.options.MatchType] = _root_.scala.None
-    var __set: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions] = _root_.scala.None
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.FieldTransformation = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.scalapb.options.FieldTransformation, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.scalapb.options.FieldTransformation = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.scalapb.options.FieldTransformation]): _root_.scalapb.options.FieldTransformation = {
+    var __when: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldDescriptorProto] = if (_base__.isEmpty) _root_.scala.None else _base__.get.when
+    var __matchType: _root_.scala.Option[_root_.scalapb.options.MatchType] = if (_base__.isEmpty) _root_.scala.None else _base__.get.matchType
+    var __set: _root_.scala.Option[_root_.com.google.protobuf.descriptor.FieldOptions] = if (_base__.isEmpty) _root_.scala.None else _base__.get.set
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

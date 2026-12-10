@@ -1,6 +1,7 @@
 package scalapb.descriptors
 
 import munit._
+import scalapb.descriptors.json_enum_names.JsonName
 
 class EnumDescriptorSpec extends FunSuite {
   test("findValueByNumberCreatingIfUnknown should remember unknown instances") {
@@ -9,6 +10,13 @@ class EnumDescriptorSpec extends FunSuite {
     val d1 = sd.findValueByNumberCreatingIfUnknown(1235)
     val d2 = sd.findValueByNumberCreatingIfUnknown(1235)
     assertEquals(d1, d2)
+  }
+
+  test("Edition 2026 enum descriptors expose declared, custom and empty JSON names") {
+    assertEquals(
+      JsonName.scalaDescriptor.values.map(_.jsonName),
+      Vector("JSON_NAME_DECLARED", "wireName", "")
+    )
   }
 
   test("enum openness follows the defining syntax and Edition file/enum features") {

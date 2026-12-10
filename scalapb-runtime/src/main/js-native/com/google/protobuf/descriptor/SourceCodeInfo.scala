@@ -109,9 +109,11 @@ final case class SourceCodeInfo(
 
 object SourceCodeInfo extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.SourceCodeInfo] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.SourceCodeInfo] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo = {
-    val __location: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.com.google.protobuf.descriptor.SourceCodeInfo, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SourceCodeInfo]): _root_.com.google.protobuf.descriptor.SourceCodeInfo = {
+    val __location: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] ++= _base__.get.location
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()
@@ -191,13 +193,39 @@ object SourceCodeInfo extends scalapb.GeneratedMessageCompanion[_root_.com.googl
     *         .options()           // 7
     *         .my_opt()            // 10101
     *  
-    *   Sub-locations corresponding to the interpreted option's corresponding
-    *   `UninterpretedOption` are also appended to the interpreted option, which
-    *   deviates from the actual FileDescriptorProto path. E.g.:
-    *     [ 4, 3, 7, 10101, 2 ]
-    *   refers to the option name `(my_opt)`, and:
-    *     [ 4, 3, 7, 10101, 7 ]
-    *   refers to the "foo" string value of the option.
+    *   Option parts, e.g. name and value are also appended using field numbers
+    *   from `UninterpretedOption`, which deviates from the actual
+    *   FileDescriptorProto path and uses negative values.
+    *   E.g., for `(my_opt) = "foo"` the name `(my_opt)` is:
+    *     [ 4, 3, 7, 10101, -2 ]
+    *   where -2 is negative of `UninterpretedOption.name`.
+    *   The value "foo" is:
+    *     [ 4, 3, 7, 10101, -7 ]
+    *   where -7 is the negative of `UninterpretedOption.string_value`.
+    *  
+    *   For complex options (e.g., "(my_opt) = {a: 100}"), the path
+    *   will include -UninterpretedOption.aggregate_value (field number -8) as a
+    *   marker for each level of nesting.
+    *  
+    *   For example, given:
+    *     option (my_opt) = {a: 100};
+    *  
+    *   The path for the `a` identifier would look like:
+    *     [ 4, 3, 7, 10101, -8, 1, -2 ]
+    *  
+    *   And for the value 100:
+    *     [ 4, 3, 7, 10101, -8, 1, -4 ]
+    *  
+    *   Where:
+    *     -8: UninterpretedOption.aggregate_value marker
+    *      1: The field number of "a" inside "my_opt"
+    *     -2: UninterpretedOption.name
+    *     -4: UninterpretedOption.positive_int_value
+    *  
+    *   We use negative values for UninterpretedOption due to keep it backward
+    *   compatible with pre-existing undocumented behavior where options using
+    *   dot-notation (e.g. `(my_opt).a = 100`) also produce a path like
+    *   [ 4, 3, 7, 10101, 1] that spans the entire option.
     * @param span
     *   Always has exactly three or four elements: start line, start column,
     *   end line (optional, otherwise assumed same as start line), end column.
@@ -387,13 +415,15 @@ object SourceCodeInfo extends scalapb.GeneratedMessageCompanion[_root_.com.googl
   
   object Location extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] {
     implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location] = this
-    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location = {
-      val __path: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int]
-      val __span: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int]
-      var __leadingComments: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      var __trailingComments: _root_.scala.Option[_root_.scala.Predef.String] = _root_.scala.None
-      val __leadingDetachedComments: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String]
-      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+    def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location = __parseFrom(_input__, _root_.scala.None)
+    override def merge(`_message__`: _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location = __parseFrom(_input__, _root_.scala.Some(_message__))
+    private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.descriptor.SourceCodeInfo.Location]): _root_.com.google.protobuf.descriptor.SourceCodeInfo.Location = {
+      val __path: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _base__.get.path
+      val __span: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Int] ++= _base__.get.span
+      var __leadingComments: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.leadingComments
+      var __trailingComments: _root_.scala.Option[_root_.scala.Predef.String] = if (_base__.isEmpty) _root_.scala.None else _base__.get.trailingComments
+      val __leadingDetachedComments: _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] else new _root_.scala.collection.immutable.VectorBuilder[_root_.scala.Predef.String] ++= _base__.get.leadingDetachedComments
+      var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
       var _done__ = false
       while (!_done__) {
         val _tag__ = _input__.readTag()

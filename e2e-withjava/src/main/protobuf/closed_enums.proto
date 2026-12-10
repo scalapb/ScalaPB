@@ -29,6 +29,7 @@ message RequiredClosedEnum {
 }
 
 message MappedClosedEnums {
+  map<int32, ClosedEnums.Value> non_negative_entries = 5 [(scalapb.field).value_type = "com.thesamet.pb.NonNegativeClosedEnum"];
   optional ClosedEnums.Value singular = 1 [(scalapb.field).type = "com.thesamet.pb.KnownClosedEnum"];
   repeated ClosedEnums.Value repeated = 2 [(scalapb.field).type = "com.thesamet.pb.KnownClosedEnum"];
   oneof choice { ClosedEnums.Value selected = 3 [(scalapb.field).type = "com.thesamet.pb.KnownClosedEnum"]; }

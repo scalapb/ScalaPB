@@ -66,9 +66,11 @@ final case class ListValue(
 
 object ListValue extends scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.struct.ListValue] {
   implicit def messageCompanion: scalapb.GeneratedMessageCompanion[_root_.com.google.protobuf.struct.ListValue] = this
-  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.ListValue = {
-    val __values: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.struct.Value] = new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.struct.Value]
-    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = null
+  def parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.ListValue = __parseFrom(_input__, _root_.scala.None)
+  override def merge(`_message__`: _root_.com.google.protobuf.struct.ListValue, `_input__`: _root_.com.google.protobuf.CodedInputStream): _root_.com.google.protobuf.struct.ListValue = __parseFrom(_input__, _root_.scala.Some(_message__))
+  private def __parseFrom(`_input__`: _root_.com.google.protobuf.CodedInputStream, `_base__`: _root_.scala.Option[_root_.com.google.protobuf.struct.ListValue]): _root_.com.google.protobuf.struct.ListValue = {
+    val __values: _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.struct.Value] = if (_base__.isEmpty) new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.struct.Value] else new _root_.scala.collection.immutable.VectorBuilder[_root_.com.google.protobuf.struct.Value] ++= _base__.get.values
+    var `_unknownFields__`: _root_.scalapb.UnknownFieldSet.Builder = if (_base__.isEmpty) null else if (_base__.get.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder(_base__.get.unknownFields)
     var _done__ = false
     while (!_done__) {
       val _tag__ = _input__.readTag()

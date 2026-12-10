@@ -39,9 +39,9 @@ See [installation](installation.md) for build configuration.
 | --- | --- | --- |
 | 2023 | 27.0 | Feature settings for presence, enums, encoding and UTF-8 validation. |
 | 2024 | 32.0 | Option imports, naming and visibility rules, and new Java naming options. |
-| 2026 | 36.0 | Stricter visibility, naming and structure limits, with compatibility overrides. |
+| 2026 | 36.0 | Stricter visibility, naming and structure limits, and custom enum value names in ProtoJSON. |
 
-ScalaPB's toolchain uses protobuf **36.2**, including protoc, protobuf-java and
+ScalaPB's toolchain uses protobuf **37.0**, including protoc, protobuf-java and
 its bundled descriptors. The minimum versions in the table indicate when
 upstream protoc added each edition's syntax. Generated Java code still requires
 a compatible protobuf-java runtime; see the upstream
@@ -137,6 +137,10 @@ are shared across JVM, Scala.js and Scala Native. The following registration req
 - Binary extensions remain in unknown fields until interpreted. String extension
   accessors enforce the schema's UTF-8 policy when reading a value; parsing a
   message alone does not validate every extension occurrence.
+- ScalaPB ships `google/protobuf/json_options.proto` and
+  `google/protobuf/json_enumvalue_options.proto`. `EnumValueDescriptor.jsonName`
+  exposes the configured `(pb.enumvalue.json).string` or the declared name.
+  scalapb-json4s 1.0.0-alpha.4 uses declared names when parsing and printing.
 - Required submessages are validated per occurrence when parsing repeated
   occurrences of a singular message field, before all occurrences are merged.
 
