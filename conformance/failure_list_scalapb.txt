@@ -1,4 +1,4 @@
-# Verified against protobuf v36.2; see README.md for prerequisites and triage.
+# Verified against Protobuf v37.0; see README.md for prerequisites and triage.
 # Exact names only. Inline diagnostics are checked by the upstream runner.
 
 # Binary oversized tags: Java readTag truncates these varints
@@ -14,3 +14,85 @@ Required.Proto3.ProtobufInput.BadTag_FieldNumberTooHigh # Should have failed to 
 Required.Editions_Proto3.ProtobufInput.BadTag_FieldNumberTooHigh # Should have failed to parse, but didn't.
 Required.Proto3.ProtobufInput.BadTag_OverlongVarint # Should have failed to parse, but didn't.
 Required.Editions_Proto3.ProtobufInput.BadTag_OverlongVarint # Should have failed to parse, but didn't.
+
+# Oversized binary lengths: Java readRawVarint32 truncates the length
+Required.Editions_Proto2.ProtobufInput.BadLength_Varint32BitOverflow # Should have failed to parse, but didn't.
+Required.Editions_Proto3.ProtobufInput.BadLength_Varint32BitOverflow # Should have failed to parse, but didn't.
+Required.Proto2.ProtobufInput.BadLength_Varint32BitOverflow # Should have failed to parse, but didn't.
+Required.Proto3.ProtobufInput.BadLength_Varint32BitOverflow # Should have failed to parse, but didn't.
+
+# MessageSet items with repeated type IDs or repeated payloads
+Recommended.Proto2.ProtobufInput.ValidMessageSetEncoding.DuplicateDifferentTypeId.ProtobufOutput # Output was not equivalent to reference message
+Recommended.Proto2.ProtobufInput.ValidMessageSetEncoding.DuplicateValue.ProtobufOutput # Output was not equivalent to reference message
+Recommended.Proto2.ProtobufInput.ValidMessageSetEncoding.DuplicateValueOutOfOrder.ProtobufOutput # Output was not equivalent to reference message
+
+# Non-ASCII digits in quoted JSON numbers: json4s accepts the digits
+Required.Editions_Proto2.JsonInput.DoubleFieldStringValueArabicIndicDigits # Should have failed to parse, but didn't.
+Required.Editions_Proto2.JsonInput.DoubleFieldStringValueFullwidthDigits # Should have failed to parse, but didn't.
+Required.Editions_Proto2.JsonInput.Int32FieldStringValueArabicIndicDigits # Should have failed to parse, but didn't.
+Required.Editions_Proto2.JsonInput.Int64FieldStringValueFullwidthDigits # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.DoubleFieldStringValueArabicIndicDigits # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.DoubleFieldStringValueFullwidthDigits # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.Int32FieldStringValueArabicIndicDigits # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.Int64FieldStringValueFullwidthDigits # Should have failed to parse, but didn't.
+Required.Proto2.JsonInput.DoubleFieldStringValueArabicIndicDigits # Should have failed to parse, but didn't.
+Required.Proto2.JsonInput.DoubleFieldStringValueFullwidthDigits # Should have failed to parse, but didn't.
+Required.Proto2.JsonInput.Int32FieldStringValueArabicIndicDigits # Should have failed to parse, but didn't.
+Required.Proto2.JsonInput.Int64FieldStringValueFullwidthDigits # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.DoubleFieldStringValueArabicIndicDigits # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.DoubleFieldStringValueFullwidthDigits # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.Int32FieldStringValueArabicIndicDigits # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.Int64FieldStringValueFullwidthDigits # Should have failed to parse, but didn't.
+
+# Invalid JSON timestamps: json4s accepts malformed dates, offsets, or precision
+Required.Editions_Proto3.JsonInput.TimestampJsonInputDayTooLarge # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputDayTooShort # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputDayZero # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputHourTooLarge # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputHourTooLarge25 # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputInvalidNanos # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputInvalidOffsetHour # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputInvalidOffsetMinute # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputMinuteTooLarge # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputMonthTooLarge # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputMonthTooShort # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputMonthZero # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputNonLeapFeb29 # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputSecondTooLarge # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputYearTooLong # Should have failed to parse, but didn't.
+Required.Editions_Proto3.JsonInput.TimestampJsonInputYearTooShort # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputDayTooLarge # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputDayTooShort # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputDayZero # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputHourTooLarge # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputHourTooLarge25 # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputInvalidNanos # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputInvalidOffsetHour # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputInvalidOffsetMinute # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputMinuteTooLarge # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputMonthTooLarge # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputMonthTooShort # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputMonthZero # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputNonLeapFeb29 # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputSecondTooLarge # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputYearTooLong # Should have failed to parse, but didn't.
+Required.Proto3.JsonInput.TimestampJsonInputYearTooShort # Should have failed to parse, but didn't.
+
+# Edition 2026 custom enum JSON names: json4s uses the declared enum names
+Required.Edition2026.JsonInput.EnumValueAliasCustomJsonName.JsonOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.EnumValueAliasCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.EnumValueAliasCustomJsonNameOutput.JsonOutput # JSON payload validation failed.
+Required.Edition2026.JsonInput.EnumValueCustomJsonName.JsonOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.EnumValueCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.EnumValueCustomJsonNameOutput.JsonOutput # JSON payload validation failed.
+Required.Edition2026.JsonInput.EnumValueEmptyCustomJsonName.JsonOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.EnumValueEmptyCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.EnumValueEmptyCustomJsonNameOutput.JsonOutput # JSON payload validation failed.
+Required.Edition2026.JsonInput.EnumValueEscapedCustomJsonName.JsonOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.EnumValueEscapedCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.EnumValueEscapedCustomJsonNameOutput.JsonOutput # JSON payload validation failed.
+Required.Edition2026.JsonInput.EnumValueNumericCustomJsonNameOutput.JsonOutput # JSON payload validation failed.
+Required.Edition2026.JsonInput.MapEnumValueCustomJsonName.JsonOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.MapEnumValueCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.RepeatedEnumValueCustomJsonName.JsonOutput # Failed to parse input or produce output.
+Required.Edition2026.JsonInput.RepeatedEnumValueCustomJsonName.ProtobufOutput # Failed to parse input or produce output.

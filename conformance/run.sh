@@ -12,8 +12,8 @@ if [[ ${#testee_jars[@]} != 1 || ! -f ${testee_jars[0]} ]]; then
   echo 'Build one conformance assembly or set CONFORMANCE_JAR to its path.' >&2
   exit 1
 fi
-if [[ $(cat "$runner_dir/version") != 36.2 ]]; then
-  echo 'Rebuild the protobuf v36.2 runner with conformance/build_test_runner.sh' >&2
+if [[ $(cat "$runner_dir/version") != 37.0 ]]; then
+  echo 'Rebuild the protobuf v37.0 runner with conformance/build_test_runner.sh' >&2
   exit 1
 fi
 mkdir -p "$output_dir"
