@@ -8,8 +8,9 @@ Maintenance branches mirror the corresponding entries from this file.
   and conformance runner with Protobuf v37.0.
 - Bundle the ProtoJSON option schemas and expose custom enum value names through
   `EnumValueDescriptor.jsonName`.
-- Restore the homepage hero logo and sponsor acknowledgments, and illustrate gRPC,
-  custom types, and shared Scala code across JVM, Scala.js and Scala Native.
+- Restore the homepage hero logo and illustrate gRPC, custom types, and shared
+  Scala code across JVM, Scala.js and Scala Native.
+- Acknowledge active sponsors andrew-selvia and bikaras on the homepage.
 - Refresh the website with a code-focused homepage, more readable documentation,
   accessible teal link colors, and consistent light and dark themes. Upgrade
   Docusaurus to 3.10.2 and serve fonts locally.
