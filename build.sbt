@@ -102,6 +102,12 @@ lazy val runtime = (projectMatrix in file("scalapb-runtime"))
         PB.gens.java(versions.protobuf) -> (Compile / sourceManaged).value
       ),
       Compile / unmanagedSourceDirectories += (Compile / scalaSource).value.getParentFile / "jvm-native",
+      Compile / packageBin / mappings ++= {
+        val protoRoot = (LocalRootProject / baseDirectory).value / "third_party"
+        val converter = fileConverter.value
+        Seq("google/protobuf/json_options.proto", "google/protobuf/json_enumvalue_options.proto")
+          .map(name => converter.toVirtualFile((protoRoot / name).toPath) -> name)
+      },
       Compile / PB.protoSources := Seq(
         (LocalRootProject / baseDirectory).value / "protobuf"
       )
@@ -516,13 +522,15 @@ lazy val conformance = (projectMatrix in file("conformance"))
   )
   .settings(
     Compile / PB.protoSources += (LocalRootProject / baseDirectory).value / "conformance" / "upstream" / "editions",
+    Compile / PB.includePaths += (LocalRootProject / baseDirectory).value / "third_party",
     Compile / PB.targets := Seq(
       genModule("scalapb.ScalaPbCodeGenerator$") -> (Compile / sourceManaged).value,
       PB.gens.java(versions.protobuf)            -> (Compile / sourceManaged).value
     ),
     codeGenClasspath := (compilerPluginJVM2_13 / Compile / fullClasspath).value,
     libraryDependencies ++= Seq(
-      munit.value              % Test,
+      munit.value % Test,
+      protobufJavaUtil,
       ("com.thesamet.scalapb" %% "scalapb-json4s" % versions.scalapbJson4s).exclude(
         "com.thesamet.scalapb",
         "scalapb-runtime_2.13"

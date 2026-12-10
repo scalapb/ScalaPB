@@ -15,8 +15,9 @@ CONFORMANCE_JAR="$PWD/conformance/released/target/scala-2.13/conformance.jar" \
 
 The v37.0 runner enables recommended tests through Edition 2026. Build it with
 `conformance/build_test_runner.sh` before running the verifier. The standalone
-build uses protoc 4.36.2 with the default artifact pair and also runs the Edition
-2024/2026 e2e-json and lazy-string JSON tests. The parent build has additional
+build uses the protoc version from its selected ScalaPB compiler, which is
+4.36.2 for the default artifact pair. It also runs the Edition 2024/2026
+e2e-json and lazy-string JSON tests. The parent build has additional
 Java-interoperability suites.
 
 The default ScalaPB 1.0.0-alpha.8 pair predates fixes for mixed-wire unknown
