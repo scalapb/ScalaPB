@@ -105,7 +105,7 @@ private[compiler] class ParseFromGenerator(
               "_root_.scalapb.UnknownFieldSet.Builder",
               "null",
               base =>
-                s"if ($base.unknownFields.isEmpty) null else new _root_.scalapb.UnknownFieldSet.Builder($base.unknownFields)",
+                s"if ($base.unknownFields.isEmpty)${message.V.Then} null else new _root_.scalapb.UnknownFieldSet.Builder($base.unknownFields)",
               s"if (_unknownFields__ == null)${message.V.Then} _root_.scalapb.UnknownFieldSet.empty else _unknownFields__.result()",
               false
             )
