@@ -1043,15 +1043,15 @@ class DescriptorImplicits private[compiler] (
       scalaPackage / objectName
     }
 
-    def protoSyntax: FileDescriptor.Syntax = file.toProto.getSyntax match {
-      case "" | "proto2" => FileDescriptor.Syntax.PROTO2
-      case "proto3"      => FileDescriptor.Syntax.PROTO3
-      case _             => FileDescriptor.Syntax.UNKNOWN
+    def protoSyntax: String = file.toProto.getSyntax match {
+      case "" | "proto2" => "PROTO2"
+      case "proto3"      => "PROTO3"
+      case _             => "UNKNOWN"
     }
 
-    def isProto2 = protoSyntax == FileDescriptor.Syntax.PROTO2
+    def isProto2 = protoSyntax == "PROTO2"
 
-    def isProto3 = protoSyntax == FileDescriptor.Syntax.PROTO3
+    def isProto3 = protoSyntax == "PROTO3"
 
     def findLocationByPath(path: Seq[Int]): Option[SourceCodeInfo.Location] = {
       file.toProto.getSourceCodeInfo.getLocationList.asScala.find(_.getPathList.asScala == path)
