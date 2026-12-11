@@ -15,15 +15,15 @@ object CommonProtos {
   def row(libName: String, version: String): String = {
     s"### $libName\n" +
       dependencies(libName, version, "0.11", "ScalaPB 0.11.x") +
-      dependencies(libName, version, "1.0", "ScalaPB 1.0 prereleases (experimental)")
+      dependencies(libName, version, "1.0", "ScalaPB 1.0")
   }
 
   def table: String = {
     Seq(
-      ("proto-google-common-protos", "2.78.0-0"),
-      ("proto-google-cloud-pubsub-v1", "1.157.0-0"),
-      ("proto-google-cloud-dataproc-v1", "4.96.0-0"),
-      ("pgv-proto", "1.3.3-0")
+      ("proto-google-common-protos", "2.78.0-2"),
+      ("proto-google-cloud-pubsub-v1", "1.157.0-1"),
+      ("proto-google-cloud-dataproc-v1", "4.96.0-1"),
+      ("pgv-proto", "1.3.3-2")
     ).map((row _).tupled).mkString("\n")
   }
 

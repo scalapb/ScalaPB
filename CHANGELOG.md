@@ -3,7 +3,7 @@
 This file on `master` is the authoritative changelog for all release lines.
 Maintenance branches mirror the corresponding entries from this file.
 
-## [1.0.0] (Not yet released)
+## [1.0.0]
 - Honor the configured protobuf input recursion limit when parsing embedded
   messages, groups, and MessageSet items. Restore the caller's limit after each read.
 - Upgrade protoc and protobuf-java to 4.37.0 and align the vendored schemas

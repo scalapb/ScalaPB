@@ -42,15 +42,22 @@ scalapb-validate supports all the rules available in protoc-gen-validate and is 
 
 ## Installation
 
-Add the following to your `project/plugins.sbt`:
+Add sbt-protoc and the compiler and validator versions for your ScalaPB line
+to `project/plugins.sbt`.
 
 ```scala
 addSbtPlugin("com.thesamet" % "sbt-protoc" % "@sbt_protoc@")
 
-// For ScalaPB 0.11.x:
+// For ScalaPB 1.0:
 libraryDependencies ++= Seq(
     "com.thesamet.scalapb" %% "compilerplugin"           % "@scalapb@",
     "com.thesamet.scalapb" %% "scalapb-validate-codegen" % "@scalapb_validate@"
+)
+
+// For ScalaPB 0.11.x:
+libraryDependencies ++= Seq(
+    "com.thesamet.scalapb" %% "compilerplugin"           % "0.11.22",
+    "com.thesamet.scalapb" %% "scalapb-validate-codegen" % "0.3.6"
 )
 
 // For ScalaPB 0.10.x:
