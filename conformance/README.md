@@ -75,14 +75,14 @@ Keep exact test names in failure lists, grouped by observed limitation. Never
 copy all failing tests into the lists without reviewing their diagnostics.
 The runner fails on unexpected failures and stale expected failures, so fixes
 in the groups, enums, UTF-8, JSON/text, and other parser work must remove their
-now-passing entries. Framing and recursion-limit changes belong to their own
-workstreams; this PR does not change their policies.
+now-passing entries. The runtime and end-to-end suites cover binary framing
+and recursion limits.
 
-The v37.0 run records 5,734 binary/JSON passes, 84 expected failures and four
-unstable-edition skips. All 909 text-format cases pass. Binary expectations
-cover oversized tags and lengths and duplicate MessageSet fields. JSON
-expectations cover quoted numbers with non-ASCII digits, malformed timestamps
-and Edition 2026 custom enum names in scalapb-json4s.
+The v37.0 run with the matched ScalaPB and scalapb-json4s 1.0.0-RC1 artifacts
+records 5,751 binary and JSON passes, 67 expected failures, and four unstable
+edition skips. All 909 text-format cases pass. Binary expectations cover
+oversized tags and lengths and duplicate MessageSet fields. JSON expectations
+include quoted numbers with non-ASCII digits and malformed timestamps.
 
 ## Java parity
 
