@@ -86,9 +86,9 @@ class LiteParserSpec extends FunSuite {
   }
 
   test("embedded messages consume the input budget and restore it on return") {
-    val data = framed(Int32Value(1), Int32Value(2))
+    val data  = framed(Int32Value(1), Int32Value(2))
     val input = CodedInputStream.newInstance(data)
-    val _ = input.setRecursionLimit(1)
+    val _     = input.setRecursionLimit(1)
     assertEquals(LiteParser.readMessage(input)(Int32Value), Int32Value(1))
     assertEquals(LiteParser.readMessage(input, Int32Value(3))(Int32Value), Int32Value(2))
     assertEquals(input.setRecursionLimit(0), 1)
@@ -96,7 +96,7 @@ class LiteParserSpec extends FunSuite {
 
   test("delimited roots can be read with a zero embedded-message budget") {
     val input = CodedInputStream.newInstance(framed(Int32Value(1)))
-    val _ = input.setRecursionLimit(0)
+    val _     = input.setRecursionLimit(0)
     intercept[InvalidProtocolBufferException](LiteParser.readMessage(input)(Int32Value))
     assertEquals(Int32Value.parseDelimitedFrom(input), Some(Int32Value(1)))
   }

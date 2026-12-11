@@ -215,7 +215,7 @@ trait GeneratedMessageCompanion[A <: GeneratedMessage] extends Serializable {
   /** Merges the given message with the additional fields in the stream. */
   def merge(a: A, input: CodedInputStream): A = {
     val merged = CodedInputStream.newInstance(a.toByteArray ++ parseFrom(input).toByteArray)
-    val _ = merged.setRecursionLimit(LiteParser.recursionLimit(input))
+    val _      = merged.setRecursionLimit(LiteParser.recursionLimit(input))
     parseCompleteMessage(merged)
   }
 

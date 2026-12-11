@@ -28,7 +28,7 @@ object LiteParser {
 
   private[scalapb] def recursionLimit(input: CodedInputStream): Int = {
     val limit = input.setRecursionLimit(0)
-    val _ = input.setRecursionLimit(limit)
+    val _     = input.setRecursionLimit(limit)
     limit
   }
 

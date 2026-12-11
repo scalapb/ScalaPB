@@ -266,9 +266,10 @@ private[compiler] class ParseFromGenerator(
                     field.mapType.valueField.customSingleScalaTypeName.isDefined)
                 ) {
                   // Preserve per-occurrence validation performed by custom type mappers.
-                  val entryType   = field.getMessageType.scalaType.fullName
-                  val enumType    = field.mapType.valueField.getEnumType.scalaType.fullName
-                  val entryInput = "_root_.scalapb.ClosedEnumMapEntry.inputFor(_entryBytes__, _input__)"
+                  val entryType  = field.getMessageType.scalaType.fullName
+                  val enumType   = field.mapType.valueField.getEnumType.scalaType.fullName
+                  val entryInput =
+                    "_root_.scalapb.ClosedEnumMapEntry.inputFor(_entryBytes__, _input__)"
                   val mappedEntry =
                     toCustomType(field)(s"$entryType.parseFrom($entryInput)")
                   val validateKeyUtf8 = field.mapType.keyField.needsUtf8Check()
