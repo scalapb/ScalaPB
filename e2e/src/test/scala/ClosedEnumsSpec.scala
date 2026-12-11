@@ -97,10 +97,10 @@ class ClosedEnumsSpec extends AnyFlatSpec with Matchers {
     )
     for (message <- Seq(regular, mapped)) {
       val input = CodedInputStream.newInstance(message.toByteArray)
-      val _ = input.setRecursionLimit(0)
+      assert(input.setRecursionLimit(0) > 0)
       intercept[InvalidProtocolBufferException](message.companion.parseFrom(input))
       val accepted = CodedInputStream.newInstance(message.toByteArray)
-      val _ = accepted.setRecursionLimit(1)
+      assert(accepted.setRecursionLimit(1) > 0)
       message.companion.parseFrom(accepted) mustBe message
       accepted.setRecursionLimit(0) mustBe 1
     }
