@@ -16,8 +16,8 @@ Changes since [0.11.21](https://github.com/scalapb/ScalaPB/releases/tag/v0.11.21
   including a message named `Option` in `option.proto` (#1462).
 - Omit unused JavaConverters imports from generated gRPC services (#358).
 - Upgrade protobuf-runtime-scala to 0.9.0 for corrected strict UTF-8 validation.
-- Upgrade gRPC to 1.86.0 and protobuf-java/runtime protoc to 3.25.9, retaining the
-  protobuf 3 API. The compiler plugin's protobuf dependency remains 3.19.6.
+- Upgrade gRPC to 1.86.0 and align the runtime and compiler plugin on
+  protobuf-java and protoc 3.25.9, retaining the protobuf 3 API.
 - Upgrade protoc-gen and protoc-cache-coursier to 0.10.0; retain Coursier's required
   scala-xml dependency and Scala 2.12 CLI support with Coursier 2.1.24.
 - Update security-sensitive transitive dependencies: Netty 4.2.21.Final for gRPC,
