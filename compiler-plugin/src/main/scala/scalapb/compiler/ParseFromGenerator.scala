@@ -268,11 +268,12 @@ private[compiler] class ParseFromGenerator(
                   // Preserve per-occurrence validation performed by custom type mappers.
                   val entryType   = field.getMessageType.scalaType.fullName
                   val enumType    = field.mapType.valueField.getEnumType.scalaType.fullName
+                  val entryInput = "_root_.scalapb.ClosedEnumMapEntry.inputFor(_entryBytes__, _input__)"
                   val mappedEntry =
-                    toCustomType(field)(s"$entryType.parseFrom(_entryBytes__.toByteArray())")
+                    toCustomType(field)(s"$entryType.parseFrom($entryInput)")
                   val validateKeyUtf8 = field.mapType.keyField.needsUtf8Check()
                   s"""val _entryBytes__ = _input__.readBytes()
-                     |if (_root_.scalapb.ClosedEnumMapEntry.isUnknown(_entryBytes__, $enumType, $validateKeyUtf8))${message.V.Then} {
+                     |if (_root_.scalapb.ClosedEnumMapEntry.isUnknown($entryInput, $enumType, $validateKeyUtf8))${message.V.Then} {
                      |  ${unknownValue(field, "addLengthDelimited", "_entryBytes__")
                       .replace("\n", "\n  ")}
                      |} else {
@@ -312,7 +313,7 @@ private[compiler] class ParseFromGenerator(
                     toCustomType(key)(if (stringKey) "_key__.toStringUtf8()" else "_key__")
                   val enumValue = toCustomType(value)("_enumValue__")
                   s"""val _entryBytes__ = _input__.readBytes()
-                     |val _entryInput__ = _entryBytes__.newCodedInput()
+                     |val _entryInput__ = _root_.scalapb.ClosedEnumMapEntry.inputFor(_entryBytes__, _input__)
                      |var _key__ = $keyDefault
                      |var _value__ = 0
                      |${if (validateKnownKey || validateUnknownKey) "var _invalidKey__ = false"

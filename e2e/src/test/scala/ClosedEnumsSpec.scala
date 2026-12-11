@@ -1,6 +1,6 @@
 import closed.enums.closed_enums.{ClosedEnums, RequiredClosedEnum}
 import closed.editions.edition_enums.EditionEnums
-import com.google.protobuf.{ByteString, CodedOutputStream, InvalidProtocolBufferException}
+import com.google.protobuf.{ByteString, CodedInputStream, CodedOutputStream, InvalidProtocolBufferException}
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.must.Matchers
 
@@ -88,6 +88,22 @@ class ClosedEnumsSpec extends AnyFlatSpec with Matchers {
       Seq(ByteString.copyFrom(rejected), ByteString.copyFrom(entry(8, -2)))
     )
     ClosedEnums.parseFrom(m.toByteArray) must be(m)
+  }
+
+  it should "count closed enum map entries against the input recursion limit" in {
+    val regular = ClosedEnums(entries = Map(7 -> ClosedEnums.Value.ONE))
+    val mapped = closed.enums.closed_enums.MappedClosedEnums.parseFrom(
+      wire(_.writeByteArray(4, entry(7, 1)))
+    )
+    for (message <- Seq(regular, mapped)) {
+      val input = CodedInputStream.newInstance(message.toByteArray)
+      val _ = input.setRecursionLimit(0)
+      intercept[InvalidProtocolBufferException](message.companion.parseFrom(input))
+      val accepted = CodedInputStream.newInstance(message.toByteArray)
+      val _ = accepted.setRecursionLimit(1)
+      message.companion.parseFrom(accepted) mustBe message
+      accepted.setRecursionLimit(0) mustBe 1
+    }
   }
 
   it should "use the final map value and reject malformed entries" in {
