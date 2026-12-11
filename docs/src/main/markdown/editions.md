@@ -42,7 +42,13 @@ See [installation](installation.md) for build configuration.
 | 2026 | 36.0 | Stricter visibility, naming and structure limits, and custom enum value names in ProtoJSON. |
 
 ScalaPB's toolchain uses protobuf **37.0**, including protoc, protobuf-java and
-its bundled descriptors. The minimum versions in the table indicate when
+its bundled descriptors. For sbt, select that protoc release in `build.sbt`.
+
+```scala
+PB.protocVersion := "@protoc@"
+```
+
+The minimum versions in the table indicate when
 upstream protoc added each edition's syntax. Generated Java code still requires
 a compatible protobuf-java runtime; see the upstream
 [version support guidance](https://protobuf.dev/support/version-support/).

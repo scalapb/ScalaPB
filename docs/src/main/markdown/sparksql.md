@@ -26,31 +26,31 @@ your Spark and ScalaPB versions.
 
 ```scala
 // Spark 4.3 and ScalaPB 1.0 (Scala 2.13)
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql43-scalapb1_0" % "@sparksql_scalapb_1_0@"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql43-scalapb1_0" % "@sparksql_scalapb@"
 
 // Spark 4.2 and ScalaPB 1.0 (Scala 2.13)
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql42-scalapb1_0" % "@sparksql_scalapb_1_0@"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql42-scalapb1_0" % "@sparksql_scalapb@"
 
 // Spark 4.1 and ScalaPB 1.0 (Scala 2.13)
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql41-scalapb1_0" % "@sparksql_scalapb_1_0@"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql41-scalapb1_0" % "@sparksql_scalapb@"
 
 // Spark 4.0 and ScalaPB 1.0 (Scala 2.13)
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql40-scalapb1_0" % "@sparksql_scalapb_1_0@"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql40-scalapb1_0" % "@sparksql_scalapb@"
 
 // Spark 3.5 and ScalaPB 1.0 (Scala 2.12 or 2.13)
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql35-scalapb1_0" % "@sparksql_scalapb_1_0@"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql35-scalapb1_0" % "@sparksql_scalapb@"
 
 // Spark 4.3 and ScalaPB 0.11 (Scala 2.13)
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql43-scalapb0_11" % "@sparksql_scalapb_1_0@"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql43-scalapb0_11" % "@sparksql_scalapb@"
 
 // Spark 4.2 and ScalaPB 0.11 (Scala 2.13)
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql42-scalapb0_11" % "@sparksql_scalapb_1_0@"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql42-scalapb0_11" % "@sparksql_scalapb@"
 
 // Spark 4.1 and ScalaPB 0.11 (Scala 2.13)
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql41-scalapb0_11" % "1.0.6"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql41-scalapb0_11" % "@sparksql_scalapb@"
 
 // Spark 4.0 and ScalaPB 0.11 (Scala 2.13)
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql40-scalapb0_11" % "1.0.6"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql40-scalapb0_11" % "@sparksql_scalapb@"
 
 // Spark 3.5 and ScalaPB 0.11
 libraryDependencies += "com.thesamet.scalapb" %% "sparksql35-scalapb0_11" % "@sparksql_scalapb@"
@@ -64,20 +64,32 @@ libraryDependencies += "com.thesamet.scalapb" %% "sparksql33-scalapb0_11" % "@sp
 // Spark 3.2 and ScalaPB 0.11
 libraryDependencies += "com.thesamet.scalapb" %% "sparksql32-scalapb0_11" % "@sparksql_scalapb@"
 
-// Spark 3.1 and ScalaPB 0.11
+// Spark 3.1 and ScalaPB 0.11 (Scala 2.12)
 libraryDependencies += "com.thesamet.scalapb" %% "sparksql31-scalapb0_11" % "@sparksql_scalapb@"
+```
 
+Use ScalaPB `0.11.22` with the ScalaPB 0.11 modules. The Spark 3.2 through
+3.5 modules for ScalaPB 0.11 are available for Scala 2.12 and 2.13. Use
+Spark 3.2.3 with the Spark 3.2 modules in this release. Spark 3.2.0 uses
+incompatible internal APIs.
+
+### Earlier release combinations
+
+Use the combinations above for `sparksql-scalapb` `@sparksql_scalapb@`. The
+following coordinates cover earlier Spark and ScalaPB releases.
+
+```scala
 // Spark 3.0 and ScalaPB 0.11
 libraryDependencies += "com.thesamet.scalapb" %% "sparksql30-scalapb0_11" % "1.0.1"
 
 // Spark 3.3 and ScalaPB 0.10
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql33-scalapb0_10" % "@sparksql_scalapb@"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql33-scalapb0_10" % "1.0.4"
 
 // Spark 3.2 and ScalaPB 0.10
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql32-scalapb0_10" % "@sparksql_scalapb@"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql32-scalapb0_10" % "1.0.4"
 
 // Spark 3.1 and ScalaPB 0.10
-libraryDependencies += "com.thesamet.scalapb" %% "sparksql31-scalapb0_10" % "@sparksql_scalapb@"
+libraryDependencies += "com.thesamet.scalapb" %% "sparksql31-scalapb0_10" % "1.0.4"
 
 // Spark 3.0 and ScalaPB 0.10
 libraryDependencies += "com.thesamet.scalapb" %% "sparksql30-scalapb0_10" % "1.0.1"
@@ -88,12 +100,6 @@ libraryDependencies += "com.thesamet.scalapb" %% "sparksql-scalapb" % "0.10.4"
 // Spark 2.x and ScalaPB 0.9
 libraryDependencies += "com.thesamet.scalapb" %% "sparksql-scalapb" % "0.9.3"
 ```
-
-Spark 4 artifacts use Scala 2.13 and support ScalaPB 0.11 and 1.0.
-Choose the artifact for your Spark minor version.
-
-Known issue: Spark 3.2.1 is binary incompatible with Spark 3.2.0 in some of its internal
-APIs being used. If you use Spark 3.2.0, please stick to sparksql-scalapb 1.0.0-M1.
 
 Spark ships with an old version of Google's Protocol Buffers runtime that is not compatible with
 the current version. In addition, it comes with incompatible versions of scala-collection-compat

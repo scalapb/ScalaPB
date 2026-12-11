@@ -26,9 +26,10 @@ they will pull an additional copy of ScalaPB from the old group id name.
 In `project/scalapb.sbt` or `project/plugins.sbt`, remove the library
 dependency on `sbt-scalapb`.
 
-**Add** `sbt-protoc` plugin:
+**Add** the `sbt-protoc` plugin and ScalaPB compiler:
 
     addSbtPlugin("com.thesamet" % "sbt-protoc" % "@sbt_protoc@")
+    libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "@scalapb@"
 
 If you had a dependency on `protoc-jar`, it can be removed. sbt-protoc downloads
 and invokes protoc itself.
@@ -60,7 +61,7 @@ If you need Java Conversions, flat packages, etc see
 If you are using files like `scalapb.proto` and Google's well-known proto
 change the library dependency from:
 
-    "com.trueaccord.scalapb" %% "scalapb-runtime" % "@scalapb@" % PB.protobufConfig
+    "com.trueaccord.scalapb" %% "scalapb-runtime" % "0.6.7" % PB.protobufConfig
 
 to:
 

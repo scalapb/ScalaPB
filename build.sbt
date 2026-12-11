@@ -607,14 +607,13 @@ lazy val docs = project
     docusaurusCreateSite     := docusaurusCreateSite.dependsOn(Compile / unidoc).value,
     docusaurusPublishGhpages := docusaurusPublishGhpages.dependsOn(Compile / unidoc).value,
     mdocVariables            := Map(
-      "scalapb"              -> "1.0.0",
-      "scalapb_latest"       -> "1.0.0",
-      "scala3"               -> Dependencies.Scala3,
-      "sbt_protoc"           -> "1.1.0",
-      "protoc"               -> versions.protobuf,
-      "sparksql_scalapb"     -> "1.0.4",
-      "sparksql_scalapb_1_0" -> "1.1.0",
-      "scalapb_validate"     -> "0.4.0"
+      "scalapb"          -> "1.0.0",
+      "scalapb_latest"   -> "1.0.0",
+      "scala3"           -> Dependencies.Scala3,
+      "sbt_protoc"       -> "1.1.0",
+      "protoc"           -> versions.protobuf,
+      "sparksql_scalapb" -> "1.1.0",
+      "scalapb_validate" -> "0.4.0"
     ),
     // scalameta tree's uses ScalaPB 0.10.x, which is "sufficiently binary compatible".
     libraryDependencySchemes += "com.thesamet.scalapb" %% "scalapb-runtime" % "always"
