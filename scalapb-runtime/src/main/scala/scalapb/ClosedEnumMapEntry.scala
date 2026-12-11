@@ -13,7 +13,7 @@ object ClosedEnumMapEntry {
   def inputFor(bytes: ByteString, parent: CodedInputStream): CodedInputStream = {
     parent.checkRecursionLimit()
     val input = bytes.newCodedInput()
-    val _ = input.setRecursionLimit(LiteParser.recursionLimit(parent) - 1)
+    val _     = input.setRecursionLimit(LiteParser.recursionLimit(parent) - 1)
     input
   }
 
