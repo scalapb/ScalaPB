@@ -39,6 +39,10 @@ kind-projector compiler settings such as those enabled by sbt-typelevel.
 ScalaPB will look for protocol buffer (`.proto`) files under `src/main/protobuf`, which can be customized. Running the `compile` command in sbt will generate Scala
 sources for your protos and compile them.
 
+Use sbt 1.9.9 or newer on the sbt 1 line, or sbt 2.1.0 or newer on the sbt 2
+line, with sbt-protoc @sbt_protoc@. See the [upgrade guide](upgrading.md) when
+migrating from ScalaPB 0.11.
+
 For additional configuration options, see
 [ScalaPB SBT Settings](sbt-settings.md).
 

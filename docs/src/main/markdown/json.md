@@ -13,8 +13,8 @@ Choose a version of `scalapb-json4s` that matches your ScalaPB release line.
 In `build.sbt`, add **one** dependency matching your ScalaPB release line:
 
 ```scala
-// For ScalaPB 1.0.0-alpha.8 (experimental):
-libraryDependencies += "com.thesamet.scalapb" %% "scalapb-json4s" % "1.0.0-alpha.4"
+// For ScalaPB 1.0.0:
+libraryDependencies += "com.thesamet.scalapb" %% "scalapb-json4s" % "1.0.0"
 
 // For ScalaPB 0.11.x (json4s 4.x, released for Scala 3):
 libraryDependencies += "com.thesamet.scalapb" %% "scalapb-json4s" % "0.12.0"

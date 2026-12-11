@@ -2,11 +2,11 @@
 scalaVersion := "2.13.18"
 name := "scalapb-released-conformance"
 publish / skip := true
-val defaultScalapbVersion = "1.0.0-alpha.8"
+val defaultScalapbVersion = "1.0.0"
 val scalapbVersion = sys.props.getOrElse("scalapb.version", defaultScalapbVersion)
 val protobufJavaVersion = scalapb.compiler.Version.protobufVersion
 val protobufJavaUtil = "com.google.protobuf" % "protobuf-java-util" % protobufJavaVersion
-val jsonVersion = sys.props.getOrElse("scalapb.json4s.version", "1.0.0-alpha.4")
+val jsonVersion = sys.props.getOrElse("scalapb.json4s.version", "1.0.0")
 libraryDependencies ++= Seq(
   "com.thesamet.scalapb" %% "scalapb-runtime" % scalapbVersion,
   "com.thesamet.scalapb" %% "scalapb-runtime" % scalapbVersion % "protobuf",

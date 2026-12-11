@@ -11,15 +11,16 @@ Upgrade the code generator and runtime together. Check that integrations such as
 
 Regenerate your Scala sources after changing the generator version. For managed
 sources, run `sbt clean compile`. If you check generated sources into your project,
-regenerate those files too; `sbt clean` does not remove them.
+regenerate those files too.
 
 The [changelog](https://github.com/scalapb/ScalaPB/blob/master/CHANGELOG.md)
 lists changes for each release, including maintenance releases and prereleases.
 
 ## Migrating to ScalaPB 1.x
 
-ScalaPB 1.x is currently a prerelease line. Review the notes for the particular
-version you are adopting, especially when upgrading between alpha releases.
+Use ScalaPB 1.0.0 for both generation and runtime. Regenerate all sources and
+recompile their consumers. With sbt, use sbt-protoc 1.1.0 and follow the
+[installation guide](installation.md) to align protoc and protobuf-java.
 
 * **Scala 3 sources:** `scala3Sources = true` now generates Scala 3-only syntax,
   including named `given` definitions. This output no longer compiles on Scala 2
@@ -33,6 +34,15 @@ version you are adopting, especially when upgrading between alpha releases.
 * **Text format:** printing omits implicit scalar defaults and empty optional
   unboxed messages. Explicitly present defaults are preserved. If you compare
   text output in tests, review the expected output. See [text format](generated-code.md#ascii-representation).
+* **Descriptors and unknown fields.** Recompile code that uses generated
+  descriptor case classes such as `FeatureSet` and `FeatureSupport`. Update
+  pattern matches for their new arities and for the fifth field in
+  `UnknownFieldSet.Field`, which carries group data.
+* **Proto3 extensions.** Singular proto3 extensions now have presence. Their
+  generated Scala accessors return an `Option`.
+* **Binary parsing.** Embedded messages and groups honor the configured input
+  recursion limit. If an application sets a limit, check that it covers the
+  depth of the valid messages it expects to read.
 * **Editions:** follow the [Editions guide](editions.md) for supported versions,
   schema features and differences from legacy proto2 behavior.
 * **JavaScript and Native:** the runtime's deprecated `ByteString.bytes` returns

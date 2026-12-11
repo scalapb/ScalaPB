@@ -28,8 +28,8 @@ With the default ScalaPB options, both fields have explicit presence and are
 represented as `Option[String]` and `Option[Int]`. This lets you distinguish an
 unset `age` from an explicitly set value of `0`.
 
-Use ScalaPB `1.0.0-alpha.8` for both the generator and runtime. If you use
-[JSON support](json.md), pair it with scalapb-json4s `1.0.0-alpha.4`.
+Use ScalaPB `1.0.0` for both the generator and runtime. If you use
+[JSON support](json.md), pair it with scalapb-json4s `1.0.0`.
 Upgrade the generator and runtime together, then regenerate your Scala sources.
 See [installation](installation.md) for build configuration.
 
@@ -140,7 +140,8 @@ are shared across JVM, Scala.js and Scala Native. The following registration req
 - ScalaPB ships `google/protobuf/json_options.proto` and
   `google/protobuf/json_enumvalue_options.proto`. `EnumValueDescriptor.jsonName`
   exposes the configured `(pb.enumvalue.json).string` or the declared name.
-  scalapb-json4s 1.0.0-alpha.4 uses declared names when parsing and printing.
+  scalapb-json4s 1.0.0 prints the configured name and accepts both spellings
+  when parsing.
 - Required submessages are validated per occurrence when parsing repeated
   occurrences of a singular message field, before all occurrences are merged.
 

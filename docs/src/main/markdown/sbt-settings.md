@@ -22,7 +22,7 @@ explicitly, add this to `build.sbt`:
 PB.protocVersion := "@protoc@"
 ```
 
-For Editions, choose a protoc version that supports your edition; see
+For Editions, choose a protoc version that supports your edition. See
 [the Editions guide](editions.md#choosing-an-edition-and-protoc-version).
 
 See all available options in [sbt-protoc documentation](https://github.com/thesamet/sbt-protoc).
@@ -34,11 +34,11 @@ pipelines that transfer build artifacts between jobs, a fresh checkout or archiv
 extraction can change timestamps without changing file contents, causing protoc
 to run again unnecessarily.
 
-With **sbt-protoc 1.1.0-RC3** (a release candidate), you can opt into content-hash
-caching. Set the plugin version in `project/plugins.sbt`:
+With **sbt-protoc 1.1.0**, you can opt into content-hash caching. Set the
+plugin version in `project/plugins.sbt`.
 
 ```scala
-addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0-RC3")
+addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0")
 ```
 
 Then add this to `build.sbt`:
@@ -64,11 +64,13 @@ for the setting reference.
 
 ## Java Conversions
 
-To enable Java conversions add the following to your build.sbt:
+To enable Java conversions, set the protoc version and enable both generation
+targets. This example uses the protobuf-java version shipped with ScalaPB.
 
 ```scala
+PB.protocVersion := "@protoc@"
 Compile / PB.targets := Seq(
-  PB.gens.java -> (Compile / sourceManaged).value,
+  PB.gens.java("@protoc@") -> (Compile / sourceManaged).value,
   scalapb.gen(javaConversions=true) -> (Compile / sourceManaged).value
 )
 ```

@@ -10,6 +10,10 @@ Maintenance branches mirror the corresponding entries from this file.
   and conformance runner with Protobuf v37.0.
 - Bundle the ProtoJSON option schemas and expose custom enum value names through
   `EnumValueDescriptor.jsonName`.
+- Pair with scalapb-json4s 1.0.0 for Protobuf 37 enum JSON names and sbt-protoc
+  1.1.0 for sbt 1 and sbt 2 builds. Upgrade the generator and runtime together,
+  regenerate Scala sources, and recompile their consumers. See the
+  [upgrade guide](docs/src/main/markdown/upgrading.md) for source and runtime changes.
 - Restore the homepage hero logo and illustrate gRPC, custom types, and shared
   Scala code across JVM, Scala.js and Scala Native.
 - Acknowledge active sponsors andrew-selvia and bikaras on the homepage.
