@@ -29,7 +29,7 @@ class GroupParsingSpec extends munit.FunSuite {
   test("known and preserved groups honor the configured nesting budget") {
     val companion = com.google.protobuf.struct.Value
     val known = CodedInputStream.newInstance(bytes(44))
-    val _ = known.setRecursionLimit(0)
+    assert(known.setRecursionLimit(0) > 0)
     intercept[InvalidProtocolBufferException](LiteParser.readGroup(known, 5)(companion))
     assertEquals(known.setRecursionLimit(1), 0)
     assertEquals(LiteParser.readGroup(known, 5)(companion), companion.defaultInstance)
@@ -38,10 +38,10 @@ class GroupParsingSpec extends munit.FunSuite {
     val field = UnknownFieldSet.Field(group = Seq(UnknownFieldSet.empty))
     val value = companion.defaultInstance.withUnknownFields(UnknownFieldSet(Map(50 -> field)))
     val unknown = value.toByteString.newCodedInput()
-    val _ = unknown.setRecursionLimit(0)
+    assert(unknown.setRecursionLimit(0) > 0)
     intercept[InvalidProtocolBufferException](companion.parseFrom(unknown))
     val accepted = value.toByteString.newCodedInput()
-    val _ = accepted.setRecursionLimit(1)
+    assert(accepted.setRecursionLimit(1) > 0)
     assertEquals(companion.parseFrom(accepted), value)
     assertEquals(accepted.setRecursionLimit(0), 1)
   }
