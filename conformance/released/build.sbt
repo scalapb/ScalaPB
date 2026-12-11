@@ -2,8 +2,7 @@
 scalaVersion := "2.13.18"
 name := "scalapb-released-conformance"
 publish / skip := true
-val defaultScalapbVersion = "1.0.0"
-val scalapbVersion = sys.props.getOrElse("scalapb.version", defaultScalapbVersion)
+val scalapbVersion = sys.props.getOrElse("scalapb.version", "1.0.0")
 val protobufJavaVersion = scalapb.compiler.Version.protobufVersion
 val protobufJavaUtil = "com.google.protobuf" % "protobuf-java-util" % protobufJavaVersion
 val jsonVersion = sys.props.getOrElse("scalapb.json4s.version", "1.0.0")
@@ -15,9 +14,9 @@ libraryDependencies ++= Seq(
   "org.scalameta" %% "munit" % "1.3.1" % Test,
   "org.scalatest" %% "scalatest" % "3.2.20" % Test
 )
-// The default release predates the ScalaPB runtime classes for the JSON options.
+// ScalaPB 1.0.0-alpha.8 predates the bundled Scala classes for the JSON options.
 libraryDependencies ++= {
-  if (scalapbVersion == defaultScalapbVersion)
+  if (scalapbVersion == "1.0.0-alpha.8")
     Seq((protobufJavaUtil % "protobuf-src").intransitive())
   else
     Seq(protobufJavaUtil, (protobufJavaUtil % "protobuf").intransitive())
