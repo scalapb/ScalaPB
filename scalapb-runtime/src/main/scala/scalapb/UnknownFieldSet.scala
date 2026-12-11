@@ -73,7 +73,10 @@ final case class UnknownFieldSet(
 object UnknownFieldSet {
   val empty = UnknownFieldSet()
 
-  private[scalapb] def readGroup(input: CodedInputStream, expectedEndTag: Int): UnknownFieldSet = {
+  private[scalapb] def readGroup(input: CodedInputStream, expectedEndTag: Int): UnknownFieldSet =
+    LiteParser.withRecursionLimit(input)(readGroupContents(input, expectedEndTag))
+
+  private def readGroupContents(input: CodedInputStream, expectedEndTag: Int): UnknownFieldSet = {
     val builder = new Builder
     var tag     = input.readTag()
     while (tag != 0 && !WireType.isEndGroup(tag)) {
@@ -85,7 +88,7 @@ object UnknownFieldSet {
   }
 
   private def fromByteString(bytes: ByteString): UnknownFieldSet =
-    readGroup(bytes.newCodedInput(), 0)
+    readGroupContents(bytes.newCodedInput(), 0)
 
   implicit class UnknownFieldSetLens[UpperPB](
       lens: _root_.scalapb.lenses.Lens[UpperPB, UnknownFieldSet]
@@ -341,21 +344,22 @@ object UnknownFieldSet {
     }
 
     /** Normalize item groups and ordinary extension fields into the same ordered payload list. */
-    def parseMessageSetItem(input: CodedInputStream): Unit = {
-      var typeId              = 0
-      var payload: ByteString = null
-      var done                = false
-      while (!done) {
-        input.readTag() match {
-          case 16     => typeId = input.readUInt32()
-          case 26     => payload = input.readBytes()
-          case 0 | 12 => done = true
-          case tag    => if (!input.skipField(tag)) done = true
+    def parseMessageSetItem(input: CodedInputStream): Unit =
+      LiteParser.withRecursionLimit(input) {
+        var typeId              = 0
+        var payload: ByteString = null
+        var done                = false
+        while (!done) {
+          input.readTag() match {
+            case 16     => typeId = input.readUInt32()
+            case 26     => payload = input.readBytes()
+            case 0 | 12 => done = true
+            case tag    => if (!input.skipField(tag)) done = true
+          }
         }
+        input.checkLastTagWas(12)
+        if (typeId != 0 && payload != null) addLengthDelimited(typeId, payload)
       }
-      input.checkLastTagWas(12)
-      if (typeId != 0 && payload != null) addLengthDelimited(typeId, payload)
-    }
 
     def parseField(tag: Int, input: CodedInputStream) = {
       val fieldNumber = WireType.getTagFieldNumber(tag)

@@ -212,9 +212,13 @@ trait GeneratedMessageCompanion[A <: GeneratedMessage] extends Serializable {
 
   def parseFrom(s: Array[Byte]): A = parseCompleteMessage(CodedInputStream.newInstance(s))
 
-  /** Merges the given message with the additional fields in the steam. */
+  /** Merges the given message with the additional fields in the stream. */
   def merge(a: A, input: CodedInputStream): A = {
-    parseFrom(a.toByteArray ++ parseFrom(input).toByteArray)
+    val merged = CodedInputStream.newInstance(a.toByteArray ++ parseFrom(input).toByteArray)
+    val recursionLimit = input.setRecursionLimit(0)
+    val _ = input.setRecursionLimit(recursionLimit)
+    val _ = merged.setRecursionLimit(recursionLimit)
+    parseCompleteMessage(merged)
   }
 
   def validate(s: Array[Byte]): Try[A] = Try(parseFrom(s))

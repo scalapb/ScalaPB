@@ -13,18 +13,29 @@ object LiteParser {
 
   def readGroup[A <: GeneratedMessage](input: CodedInputStream, fieldNumber: Int)(implicit
       cmp: GeneratedMessageCompanion[A]
-  ): A = {
-    val result = cmp.parseFrom(input)
-    input.checkLastTagWas((fieldNumber << 3) | WireType.WIRETYPE_END_GROUP)
-    result
-  }
+  ): A = readEmbeddedGroup(input, fieldNumber)(cmp.parseFrom(input))
 
   def readGroup[A <: GeneratedMessage](input: CodedInputStream, fieldNumber: Int, message: A)(
       implicit cmp: GeneratedMessageCompanion[A]
-  ): A = {
-    val result = cmp.merge(message, input)
-    input.checkLastTagWas((fieldNumber << 3) | WireType.WIRETYPE_END_GROUP)
-    result
+  ): A = readEmbeddedGroup(input, fieldNumber)(cmp.merge(message, input))
+
+  private def readEmbeddedGroup[A](input: CodedInputStream, fieldNumber: Int)(parse: => A): A =
+    withRecursionLimit(input) {
+      val result = parse
+      input.checkLastTagWas((fieldNumber << 3) | WireType.WIRETYPE_END_GROUP)
+      result
+    }
+
+  private[scalapb] def withRecursionLimit[A](input: CodedInputStream)(parse: => A): A = {
+    input.checkRecursionLimit()
+    val previousLimit = input.setRecursionLimit(0)
+    try {
+      // Reserve a level for ScalaPB while retaining any nesting tracked by the input itself.
+      val _ = input.setRecursionLimit(previousLimit - 1)
+      parse
+    } finally {
+      val _ = input.setRecursionLimit(previousLimit)
+    }
   }
 
   /** Builds required-field diagnostics only after parsing has failed. Mask bits follow declaration
@@ -53,17 +64,17 @@ object LiteParser {
 
   def readMessage[A <: GeneratedMessage](input: CodedInputStream, message: A)(implicit
       cmp: GeneratedMessageCompanion[A]
-  ): A = {
-    val length = input.readRawVarint32()
-    readDelimitedMessage(input, length)(cmp.merge(message, input))
-  }
+  ): A = readEmbeddedMessage(input)(cmp.merge(message, input))
 
   def readMessage[A <: GeneratedMessage](input: CodedInputStream)(implicit
       cmp: GeneratedMessageCompanion[A]
-  ): A = {
-    val length = input.readRawVarint32()
-    readDelimitedMessage(input, length)(cmp.parseFrom(input))
-  }
+  ): A = readEmbeddedMessage(input)(cmp.parseFrom(input))
+
+  private def readEmbeddedMessage[A](input: CodedInputStream)(parse: => A): A =
+    withRecursionLimit(input) {
+      val length = input.readRawVarint32()
+      readDelimitedMessage(input, length)(parse)
+    }
 
   private def checkFrameSize(size: Int, maxFrameSize: Int): Unit = {
     if (size < 0)
