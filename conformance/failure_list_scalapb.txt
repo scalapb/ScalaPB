@@ -79,20 +79,3 @@ Required.Proto3.JsonInput.TimestampJsonInputYearTooLong # Should have failed to 
 Required.Proto3.JsonInput.TimestampJsonInputYearTooShort # Should have failed to parse, but didn't.
 
 # Edition 2026 custom enum JSON names: json4s uses the declared enum names
-Required.Edition2026.JsonInput.EnumValueAliasCustomJsonName.JsonOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.EnumValueAliasCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.EnumValueAliasCustomJsonNameOutput.JsonOutput # JSON payload validation failed.
-Required.Edition2026.JsonInput.EnumValueCustomJsonName.JsonOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.EnumValueCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.EnumValueCustomJsonNameOutput.JsonOutput # JSON payload validation failed.
-Required.Edition2026.JsonInput.EnumValueEmptyCustomJsonName.JsonOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.EnumValueEmptyCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.EnumValueEmptyCustomJsonNameOutput.JsonOutput # JSON payload validation failed.
-Required.Edition2026.JsonInput.EnumValueEscapedCustomJsonName.JsonOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.EnumValueEscapedCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.EnumValueEscapedCustomJsonNameOutput.JsonOutput # JSON payload validation failed.
-Required.Edition2026.JsonInput.EnumValueNumericCustomJsonNameOutput.JsonOutput # JSON payload validation failed.
-Required.Edition2026.JsonInput.MapEnumValueCustomJsonName.JsonOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.MapEnumValueCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.RepeatedEnumValueCustomJsonName.JsonOutput # Failed to parse input or produce output.
-Required.Edition2026.JsonInput.RepeatedEnumValueCustomJsonName.ProtobufOutput # Failed to parse input or produce output.
