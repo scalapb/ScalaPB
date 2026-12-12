@@ -250,9 +250,6 @@ object SchemaGenerators {
     println("[DONE]")
   }
 
-  type CompanionWithJavaSupport[A <: GeneratedMessage] =
-    GeneratedMessageCompanion[A] with JavaProtoSupport[A, ?]
-
   case class CompiledSchema(rootNode: RootNode, rootDir: File) {
     lazy val classLoader =
       URLClassLoader.newInstance(Array[URL](rootDir.toURI.toURL), this.getClass.getClassLoader)
@@ -273,12 +270,12 @@ object SchemaGenerators {
         .asInstanceOf[com.google.protobuf.Message]
     }
 
-    def scalaObject(m: MessageNode): CompanionWithJavaSupport[GeneratedMessage] = {
+    def scalaObject(m: MessageNode): GeneratedMessageCompanion[GeneratedMessage] = {
       val klass = Class.forName(rootNode.scalaObjectName(m) + "$", true, classLoader)
       klass
         .getField("MODULE$")
         .get(null)
-        .asInstanceOf[CompanionWithJavaSupport[GeneratedMessage]]
+        .asInstanceOf[GeneratedMessageCompanion[GeneratedMessage]]
     }
   }
 
