@@ -43,21 +43,10 @@ jobs:
         java-version: 17
         distribution: temurin
 
-    - uses: sbt/setup-sbt@v1
-
-    - name: Mount caches
-      uses: actions/cache@v6
+    - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       with:
-        path: |
-          ~/.sbt
-          ~/.cache/sbt
-          ~/.ivy2/cache
-          ~/.cache/coursier
-        key: ${{ runner.os }}-sbt-${{matrix.scala}}-${{matrix.script}}${{ matrix.future_version }}-${{ hashFiles('**/*.sbt', '**/build.properties', 'project/**/*.scala') }}
-        # Keep existing artifacts when a dependency update changes the exact key.
-        restore-keys: |
-          ${{ runner.os }}-sbt-${{matrix.scala}}-${{matrix.script}}${{ matrix.future_version }}-
-          ${{ runner.os }}-sbt-
+        scope: scala-${{ matrix.future_version || matrix.scala }}
+    - uses: sbt/setup-sbt@v1
 
     # Bootstrap in the foreground so cold downloads do not hit sbtn's 300s timeout.
     - name: Bootstrap sbt
@@ -96,6 +85,9 @@ jobs:
       with:
         java-version: 17
         distribution: temurin
+    - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
+      with:
+        scope: scala-2_13
     - uses: sbt/setup-sbt@v1
 
     # Build conformance_test_runner on a cache miss
@@ -110,18 +102,6 @@ jobs:
     - run: conformance/build_test_runner.sh
       if: steps.conformance-cache.outputs.cache-hit != 'true'
 
-    - uses: actions/cache@v6
-      with:
-        path: |
-          ~/.sbt
-          ~/.cache/sbt
-          ~/.ivy2/cache
-          ~/.cache/coursier
-        key: ${{ runner.os }}-sbt-conformance-${{ hashFiles('**/*.sbt', '**/build.properties', 'project/**/*.scala') }}
-        # Keep existing artifacts when a dependency update changes the exact key.
-        restore-keys: |
-          ${{ runner.os }}-sbt-conformance-
-          ${{ runner.os }}-sbt-
     - run: |
         sbt --server --batch "conformanceJVM2_13/test; conformanceJVM2_13/assembly"
         conformance/run.sh
@@ -146,18 +126,10 @@ jobs:
       with:
         java-version: 17
         distribution: temurin
-    - uses: sbt/setup-sbt@v1
-    - uses: actions/cache@v6
+    - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       with:
-        path: |
-          ~/.sbt
-          ~/.cache/sbt
-          ~/.ivy2/cache
-          ~/.cache/coursier
-        key: ${{ runner.os }}-sbt-benchmarks-${{matrix.scala}}-${{ hashFiles('**/*.sbt', '**/build.properties', 'project/**/*.scala') }}
-        restore-keys: |
-          ${{ runner.os }}-sbt-benchmarks-${{matrix.scala}}-
-          ${{ runner.os }}-sbt-
+        scope: scala-${{ matrix.scala }}
+    - uses: sbt/setup-sbt@v1
     - name: Compile and smoke-test local and released benchmarks
       env:
         SCALA_VERSION: ${{matrix.scala}}
