@@ -12,18 +12,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Scala caches
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.sbt
-            ~/.ivy2/cache
-            ~/.cache/coursier
-          key: ${{ runner.os }}-sbt-docs-${{ hashFiles('**/*.sbt') }}
       - uses: actions/setup-java@v6
         with:
           java-version: 17
           distribution: temurin
+      - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       - uses: sbt/setup-sbt@v1
       - uses: actions/setup-node@v7
         with:
@@ -47,18 +40,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Scala caches
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.sbt
-            ~/.ivy2/cache
-            ~/.cache/coursier
-          key: ${{ runner.os }}-sbt-docs-${{ hashFiles('**/*.sbt') }}
       - uses: actions/setup-java@v6
         with:
           java-version: 17
           distribution: temurin
+      - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       - uses: sbt/setup-sbt@v1
       - uses: actions/setup-node@v7
         with:
@@ -89,6 +75,7 @@ jobs:
         with:
           java-version: 17
           distribution: temurin
+      - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       - uses: sbt/setup-sbt@v1
       - run: |
           sbt scalapbcJVM2_12/Universal/packageBin
@@ -117,6 +104,7 @@ jobs:
         with:
           java-version: '17'
           distribution: graalvm-community
+      - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       - uses: sbt/setup-sbt@v1
       - name: Asset name
         id: vars
@@ -126,14 +114,14 @@ jobs:
           else
             RELEASE_VERSION=SNAPSHOT
           fi
-          echo "ASSET=protoc-gen-scala-${RELEASE_VERSION}-${{matrix.arch}}" >> $GITHUB_ENV
+          echo "ASSET=protoc-gen-scala-${RELEASE_VERSION}-${{matrix.arch}}" >> "$GITHUB_ENV"
 
       - name: build native image
         run: |
           set -x
           ./make_reflect_config.sh
           sbt protocGenScalaNativeImage/nativeImage
-          zip -j $ASSET.zip target/protoc-gen-scala
+          zip -j "$ASSET.zip" target/protoc-gen-scala
 
       - uses: actions/upload-artifact@v7
         with:

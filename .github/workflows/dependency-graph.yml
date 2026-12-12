@@ -26,6 +26,7 @@ jobs:
       with:
         java-version: 17
         distribution: temurin
+    - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
     - uses: sbt/setup-sbt@v1
     - name: Keep matrix projects distinct in the snapshot
       # The submission plugin names manifests by Maven coordinates without the

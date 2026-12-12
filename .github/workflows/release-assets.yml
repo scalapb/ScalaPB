@@ -47,6 +47,7 @@ jobs:
         with:
           java-version: '17'
           distribution: graalvm-community
+      - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       - uses: sbt/setup-sbt@v1
       - name: Build tagged native image
         run: |
@@ -70,6 +71,7 @@ jobs:
         with:
           java-version: 17
           distribution: temurin
+      - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       - uses: sbt/setup-sbt@v1
       - run: sbt scalapbcJVM2_12/Universal/packageBin
       - uses: actions/upload-artifact@v7
