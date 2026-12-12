@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SCALA_VERSION: ${{matrix.scala}}
+      SCALA_FUTURE_VERSION: ${{ matrix.future_version }}
     strategy:
       fail-fast: false
       # Limit simultaneous dependency downloads when caches lack new versions.
@@ -24,6 +25,15 @@ jobs:
           script: examples_and_formatting
         - scala: 3
           script: scala3_compat_test
+        - scala: 3
+          script: scala3_compat_test
+          future_version: 3.8.4
+        - scala: 3
+          script: scala3_compat_test
+          future_version: 3.9.0
+        - scala: 3
+          script: scala3_compat_test
+          future_version: 3.10.1
 
     steps:
     - uses: actions/checkout@v7
@@ -43,10 +53,10 @@ jobs:
           ~/.cache/sbt
           ~/.ivy2/cache
           ~/.cache/coursier
-        key: ${{ runner.os }}-sbt-${{matrix.scala}}-${{matrix.script}}-${{ hashFiles('**/*.sbt', '**/build.properties', 'project/**/*.scala') }}
+        key: ${{ runner.os }}-sbt-${{matrix.scala}}-${{matrix.script}}${{ matrix.future_version }}-${{ hashFiles('**/*.sbt', '**/build.properties', 'project/**/*.scala') }}
         # Keep existing artifacts when a dependency update changes the exact key.
         restore-keys: |
-          ${{ runner.os }}-sbt-${{matrix.scala}}-${{matrix.script}}-
+          ${{ runner.os }}-sbt-${{matrix.scala}}-${{matrix.script}}${{ matrix.future_version }}-
           ${{ runner.os }}-sbt-
 
     # Bootstrap in the foreground so cold downloads do not hit sbtn's 300s timeout.
