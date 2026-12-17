@@ -16,7 +16,7 @@ object Dependencies {
     val annotationApi           = "1.3.2"
     val cats                    = "2.6.1"
     val mockito                 = "5.25.0"
-    val munit                   = "1.3.6"
+    val munit                   = "1.3.7"
     val munitScalaCheck         = "1.3.1"
     val scalaTest               = "3.2.20"
     val scalaTestPlusMockito    = "3.1.0.0"
