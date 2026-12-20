@@ -24,6 +24,6 @@ addSbtPlugin("org.scalameta" % "sbt-mdoc" % "2.10.0")
 
 addSbtPlugin("org.scalameta" % "sbt-native-image" % "0.7.0")
 
-addSbtPlugin("com.thesamet" % "sbt-protoc-gen-project" % "0.2.0")
+addSbtPlugin("com.thesamet" % "sbt-protoc-gen-project" % "0.2.1")
 
 addSbtPlugin("com.github.sbt" % "sbt-jmh" % "0.4.9")
