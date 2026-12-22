@@ -20,7 +20,7 @@ addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0")
 
 addSbtPlugin("com.github.sbt" % "sbt-ci-release" % "1.12.1")
 
-addSbtPlugin("com.thesamet" % "sbt-protoc-gen-project" % "0.2.1")
+addSbtPlugin("com.thesamet" % "sbt-protoc-gen-project" % "0.3.0")
 
 addSbtPlugin("com.eed3si9n" % "sbt-projectmatrix" % "0.11.0")
 
